@@ -54,7 +54,7 @@ const K={};let keyE=0,st='title',t=0,dt=.016,msg='',msgT=0,shake=0,shotT=0,fireT
 let P,cars=[],peds=[],cops=[],bul=[],parts=[],decals=[],pk=[],cam={x:0,y:0,z:1};
 addEventListener('keydown',e=>{if(e.repeat&&e.code!='Space')return;K[e.code]=1;
 if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
-if(e.code=='KeyE'||e.code=='Enter')keyE=1;if(e.code=='KeyM'&&st=='play'&&!inter){mapOpen=!mapOpen;if(mapOpen)mapImgs=null}if(e.code=='KeyR'&&st=='play'&&armed)startReload();if(e.code=='KeyB'&&st=='play')bribe();if(st=='play'&&P&&(e.code=='Digit1'||e.code=='Numpad1'))armed=false;if(st=='play'&&P&&!P.car&&(e.code=='Digit2'||e.code=='Numpad2'))armed=true;if(e.code=='KeyH'&&P&&P.car)sfx('horn');
+if(e.code=='KeyE'||e.code=='Enter')keyE=1;if(e.code=='KeyM'&&st=='play'&&!inter){mapOpen=!mapOpen;if(mapOpen)mapImgs=null}if(e.code=='KeyR'&&st=='play'&&armed)startReload();if(e.code=='KeyZ'&&st=='play')bribe();if(e.code=='KeyX'&&st=='play')surrender();if(st=='play'&&P&&(e.code=='Digit1'||e.code=='Numpad1'))armed=false;if(st=='play'&&P&&!P.car&&(e.code=='Digit2'||e.code=='Numpad2'))armed=true;if(e.code=='KeyH'&&P&&P.car)sfx('horn');
 menuKey(e)});
 addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0});
 let ac;function sfx(k){try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.connect(v);v.connect(ac.destination);
@@ -72,13 +72,13 @@ const c=mkCar(x,y,d,kind,kind=='cop'?'#fff':PAL[ri(0,8)]);if(kind=='cop'){c.ai=f
 const mkPed=(x,y)=>{const b=Math.random()<.08;return{x,y,a:rnd(0,6.28),col:b?'#8b1a1a':PC[ri(0,6)],t:0,fl:0,brave:b,f:0,fight:0,v:0,goal:null,idle:rnd(0,3),stuck:0,thr:null}};
 function spawnPed(min,max){for(let n=0;n<20;n++){const s=sidewalk();const d=P?dist(s,P):9999;if(d>=min&&d<=max&&!inAP(s.x,s.y)){peds.push(mkPed(s.x,s.y));return}}}
 function respawn(){inter=null;armed=false;ammo=12;reserve=Math.max(reserve,24);rl=0;reloadT=0;rob=null;P={x:2*B+50,y:2*B+200,a:-PI/2,hp:100,car:null};heat=0;cops=[];bul=[];cars=cars.filter(c=>c.kind!='cop'&&c.occ!==undefined);cam.x=P.x;cam.y=P.y}
-function newGame(){mapOpen=false;inter=null;armed=false;ap=[];ammo=12;reserve=48;rl=0;reloadT=0;custOpen=false;setCity(0);cash=0;robT={};rob=null;score=0;lives=3;cars=[];peds=[];pk=[];decals=[];parts=[];P=null;respawn();
+function newGame(){mapOpen=false;inter=null;armed=false;rec=0;jail=null;ap=[];ammo=12;reserve=48;rl=0;reloadT=0;custOpen=false;setCity(0);cash=0;robT={};rob=null;score=0;lives=3;cars=[];peds=[];pk=[];decals=[];parts=[];P=null;respawn();
 const y=mkCar(2*B+75,2*B+270,3,'civ','#f2d21b');y.ai=false;y.occ=false;cars.push(y);airportPlanes();
 for(let i=0;i<24;i++)spawnCar(250,2000);for(let i=0;i<70;i++)spawnPed(120,1500);
 for(let i=0;i<36;i++){const s=sidewalk();pk.push({x:s.x,y:s.y,t:0})}st='play';say('AIRPORT ON THE NORTH EDGE - ENTER ON FOOT THROUGH THE GATE')}
 function burst(x,y,n,cols,sp,l){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(10,sp);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.2,l),c:cols[ri(0,cols.length-1)],s:rnd(2,5)})}}
 function killPed(p,by){peds.splice(peds.indexOf(p),1);decals.push({x:p.x,y:p.y,l:25});burst(p.x,p.y,8,['#a00','#c11'],90,.5);sfx('hit');
-if(by){addScore(100);heat+=cops.length||cars.some(c=>c.kind=='cop'&&dist(c,p)<500)?30:12;say('+'+100*(1+wanted()))}}
+if(by){rec+=1;addScore(100);heat+=cops.length||cars.some(c=>c.kind=='cop'&&dist(c,p)<500)?30:12;say('+'+100*(1+wanted()))}}
 function explode(c){const i=cars.indexOf(c);if(i<0)return;cars.splice(i,1);burst(c.x,c.y,50,['#f80','#fc0','#555','#f33'],220,.9);sfx('boom');shake=18;
 const d=dist(c,P);if(P.car===c){P.hp=0;P.car=null}else if(d<85)P.hp-=60;
 for(const p of peds.slice())if(dist(p,c)<90)killPed(p,d<500);for(const o of cops.slice())if(dist(o,c)<90){cops.splice(cops.indexOf(o),1);addScore(500)}
@@ -113,7 +113,7 @@ let b=null,bd=44;for(const c of cars){const d=dist(c,P)-(c.kind=='plane'?20:0);i
 if(b.occ&&b.kind=='civ'){const p=mkPed(b.x+Math.sin(b.a)*28,b.y-Math.cos(b.a)*28);p.fl=5;peds.push(p);b.occ=false;say('CAR JACKED!')}
 if(b.kind=='cop'){heat=Math.max(heat,45);b.chase=0}b.ai=false;b.v=0;P.car=b;armed=false;sfx('pick')}
 function hurtP(n){if(P.car){P.car.hp-=n*.5}else P.hp-=n;hitT=.15}
-function update(){if(inter&&st=='play'){t+=dt;msgT-=dt;interTick();return}if(mapOpen&&st=='play'){t+=dt;return}t+=dt;msgT-=dt;hitT-=dt;shake*=Math.pow(.02,dt);shotT=Math.max(0,shotT-dt);fireT-=dt;
+function update(){if(st=='jail'){t+=dt;msgT-=dt;jail.t-=dt;if(jail.t<=0)release();return}if(inter&&st=='play'){t+=dt;msgT-=dt;interTick();return}if(mapOpen&&st=='play'){t+=dt;return}t+=dt;msgT-=dt;hitT-=dt;shake*=Math.pow(.02,dt);shotT=Math.max(0,shotT-dt);fireT-=dt;
 if(st=='dead'){deadT-=dt;if(deadT<=0){if(lives<=0){st='over';overT=t}else{respawn();st='play'}}}
 if(st=='play'){const car=P.car,th=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0),s=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0);
 if(car){if(car.kind=='plane')plane(car,th,s,dt);else{drive(car,th,s,K.Space,dt);carWorld(car)}P.x=car.x;P.y=car.y;P.a=car.a}
@@ -144,11 +144,11 @@ for(const o of cops.slice()){const dx=P.x-o.x,dy=P.y-o.y,d=Math.hypot(dx,dy);o.a
 if(w&&st=='play'){if(o.am===0&&o.rs<=0){o.x-=dx/d*80*dt;o.y-=dy/d*80*dt}else if(d>140){o.x+=dx/d*95*dt;o.y+=dy/d*95*dt}
 o.f-=dt;if(d<420&&o.f<=0&&copAmmo(o)){o.f=rnd(.7,1.2);const a=o.a+rnd(-.12,.12);bul.push({x:o.x,y:o.y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,l:.9,own:0});sfx('shot')}}
 else if(d>450)cops.splice(cops.indexOf(o),1);wallPush(o,6);carPush(o,6,90);
-for(const c of cars)if(!(c.z>0)&&Math.hypot(c.vx,c.vy)>90&&dist(c,o)<c.r+5){cops.splice(cops.indexOf(o),1);burst(o.x,o.y,8,['#a00'],90,.5);addScore(500);heat+=20;break}}
+for(const c of cars)if(!(c.z>0)&&Math.hypot(c.vx,c.vy)>90&&dist(c,o)<c.r+5){cops.splice(cops.indexOf(o),1);burst(o.x,o.y,8,['#a00'],90,.5);addScore(500);heat+=20;rec+=3;break}}
 if(w&&!cops.some(o=>dist(o,P)<350)&&!cars.some(c=>c.chase&&dist(c,P)<350))heat=Math.max(0,heat-6*dt);else if(!w)heat=0;heat=Math.min(heat,200);if(armed&&!P.car&&heat<39&&peds.some(p=>dist(p,P)<150))heat+=dt*3;
 for(const b of bul.slice()){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;let dead=b.l<=0||wallPush({x:b.x,y:b.y},1);
 if(!dead&&b.own){for(const p of peds)if(Math.hypot(p.x-b.x,p.y-b.y)<9){killPed(p,1);dead=1;break}
-if(!dead)for(const o of cops)if(Math.hypot(o.x-b.x,o.y-b.y)<9){if(--o.hp<=0){cops.splice(cops.indexOf(o),1);ap.push({x:o.x,y:o.y,n:10});addScore(500);heat+=25;burst(o.x,o.y,8,['#a00'],90,.5)}dead=1;break}
+if(!dead)for(const o of cops)if(Math.hypot(o.x-b.x,o.y-b.y)<9){if(--o.hp<=0){cops.splice(cops.indexOf(o),1);ap.push({x:o.x,y:o.y,n:10});addScore(500);rec+=3;heat+=25;burst(o.x,o.y,8,['#a00'],90,.5)}dead=1;break}
 if(!dead)for(const c of cars)if(c!==P.car&&Math.hypot(c.x-b.x,c.y-b.y)<16){c.hp-=7;dead=1;break}}
 else if(!dead&&!b.own&&st=='play'&&Math.hypot(P.x-b.x,P.y-b.y)<(P.car?16:9)){hurtP(7);dead=1;sfx('hit')}
 if(dead)bul.splice(bul.indexOf(b),1)}
@@ -163,8 +163,8 @@ cv.addEventListener('pointermove',e=>{MS.x=e.offsetX;MS.y=e.offsetY;MS.on=true})
 cv.addEventListener('pointerdown',e=>{MS.x=e.offsetX;MS.y=e.offsetY;MS.on=true;if(e.button==0&&st=='play')MS.down=true},true);
 addEventListener('pointerup',()=>{MS.down=false});addEventListener('blur',()=>{MS.down=false});
 function plane(c,th,s,dt){c.z=c.z||0;const air=c.z>0;let sp=c.vx*Math.cos(c.a)+c.vy*Math.sin(c.a);
-if(th>0)sp+=th*(air?110:40)*dt;else if(th<0)sp+=th*(air?90:240)*dt;else sp-=Math.sign(sp)*Math.min(Math.abs(sp),(air?12:70)*dt);
-if(!air&&sp>250)sp-=(sp-250)*3*dt;sp=cl(sp,air?120:-60,430);
+if(th>0)sp+=th*(air?110:40)*dt;else if(th<0)sp+=th*(air?90:110)*dt;else sp-=Math.sign(sp)*Math.min(Math.abs(sp),(air?12:22)*dt);if(!air)sp-=sp*.1*dt;
+if(!air&&sp>250)sp-=(sp-250)*.6*dt;sp=cl(sp,air?120:-60,430);
 c.a+=s*(air?1:cl(sp/110,-1,1)*1.5)*dt;c.vx=Math.cos(c.a)*sp;c.vy=Math.sin(c.a)*sp;c.x+=c.vx*dt;c.y+=c.vy*dt;
 if(air){const stall=sp<210;let vz=0;if(!stall&&K.Space)vz=.5;if(K.ShiftLeft||K.ShiftRight||K.ControlLeft)vz=-.5;if(stall)vz=Math.min(vz,-.3);c.z=cl(c.z+vz*dt,0,1);
 if(c.z<=0){c.z=0;const o={x:c.x,y:c.y};if(c.x<0||c.y<0||c.x>S||c.y>S||wallPush(o,20)||sp>330){c.hp=-1;say('CRASH LANDING!')}else say('TOUCHDOWN')}
@@ -289,7 +289,7 @@ else if(t==3){for(let r=0;r<2;r++)for(let c2=0;c2<2;c2++)P_(x+8+c2*98,y+8+r*98,7
 else if(t==4){P_(x,y+20,192,100,'#9b8f84',10);for(let k=0;k<4;k++)P_(x+10+k*46,y+26,34,88,'#7f746a',2);P_(x+20,y+130,28,28,'#6d6a60',36);P_(x+70,y+130,28,28,'#6d6a60',36);P_(x+120,y+140,60,40,'#aa3333',8)}
 else{P_(x,y,120,110,'#8f8a80',10);P_(x+130,y,62,60,'#a39e92',8);P_(x+130,y+70,62,40,'#6d6a60',8);P_(x+10,y+130,30,30,'#6d6a60',38);P_(x+60,y+130,30,30,'#6d6a60',38);P_(x+110,y+130,30,30,'#6d6a60',38)}
 return{park:false,plaza:false,ind:true,rs:A,i,j}}
-let cash=0,robT={},rob=null,ammo=12,reserve=48,reloadT=0,rl=0,ap=[];
+let cash=0,robT={},rob=null,ammo=12,reserve=48,reloadT=0,rl=0,ap=[],rec=0,jail=null;
 function nearDoor(){const bx=Math.floor(P.x/B),by=Math.floor(P.y/B);for(let i=bx-1;i<=bx+1;i++)for(let j=by-1;j<=by+1;j++){const bb=blk(i,j);if(!bb||!bb.doors)continue;for(let n=0;n<bb.doors.length;n++){const d=bb.doors[n];if(Math.hypot(d.x-P.x,d.y-P.y)<34)return{d,key:CITY+':'+i+','+j+','+n}}}return null}
 function tryRob(){if(rob)return;const nd=nearDoor();if(!nd)return;const cd=robT[nd.key];if(cd&&t<cd){say('ALREADY ROBBED - COME BACK LATER');return}
 enterInt(nd)}
@@ -472,11 +472,12 @@ else{e.t-=dt;if(e.t<=0){e.a+=rnd(-1,1);e.t=rnd(1.5,3)}}
 for(const o of I.obs)pushR(e,4,o);if(e.y>by+bh-4)e.x=cl(e.x,cx-10,cx+10);else{e.x=cl(e.x,bx+6,bx+bw-6);e.y=cl(e.y,by+6,by+bh+30)}}
 for(const b of I.bl.slice()){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;let dead=b.l<=0||b.x<bx||b.x>bx+bw||b.y<by||(b.y>by+bh&&Math.abs(b.x-cx)>12);
 if(!dead)for(const o of I.obs)if(b.x>o.x&&b.x<o.x+o.w&&b.y>o.y&&b.y<o.y+o.h){dead=true;break}
-if(!dead&&b.own){for(const e of I.en)if(Math.hypot(e.x-b.x,e.y-b.y)<7){if(--e.hp<=0){I.en.splice(I.en.indexOf(e),1);addScore(e.cop?500:300);heat=Math.min(200,heat+15)}dead=true;break}
-if(!dead)for(const c of I.cust)if(Math.hypot(c.x-b.x,c.y-b.y)<6){I.cust.splice(I.cust.indexOf(c),1);heat=Math.min(200,heat+25);dead=true;break}}
+if(!dead&&b.own){for(const e of I.en)if(Math.hypot(e.x-b.x,e.y-b.y)<7){if(--e.hp<=0){I.en.splice(I.en.indexOf(e),1);addScore(e.cop?500:300);rec+=e.cop?3:2;heat=Math.min(200,heat+15)}dead=true;break}
+if(!dead)for(const c of I.cust)if(Math.hypot(c.x-b.x,c.y-b.y)<6){I.cust.splice(I.cust.indexOf(c),1);rec+=2;heat=Math.min(200,heat+25);dead=true;break}}
 else if(!dead&&!b.own&&Math.hypot(I.x-b.x,I.y-b.y)<7){P.hp-=8;hitT=.15;sfx('hit');dead=true}
 if(dead)I.bl.splice(I.bl.indexOf(b),1)}
 if(P.hp<=0){inter=null;st='dead';deadT=2.8;lives--;P.car=null;return}
+if(I.rob&&I.rob.t+dt>=I.rob.need&&!I.rob.counted){I.rob.counted=1;rec+=I.bank?(I.rob.tg.lab=='CRACK THE VAULT'?10:8):4}
 let near=null;for(const T of I.tg){if(Math.hypot(T.x-I.x,T.y-I.y)<T.r){near=T;break}}I.near=near;
 if(I.rob){if(!near||near!==I.rob.tg){say('ABORTED - YOU WALKED AWAY');I.rob=null;I.up=false}else{I.rob.t+=dt;heat=Math.min(200,heat+dt*8);if(Math.floor(I.rob.t*2)!=Math.floor((I.rob.t-dt)*2))sfx('horn');if(I.rob.t>=I.rob.need){const amt=ri(near.lo,near.hi);cash+=amt;robT[I.key+near.k]=t+(I.bank?240:150);addScore(Math.round(amt/10));say('+$'+amt.toLocaleString()+' STOLEN!');I.rob=null;I.up=false}}}
 else if(keyE){keyE=0;if(near){const cd=robT[I.key+near.k];if(!armed)say('DRAW YOUR GUN FIRST - PRESS 2');else if(cd&&t<cd)say('NOTHING LEFT - ALREADY ROBBED');else{I.rob={t:0,need:near.need,tg:near};I.alarm=1;heat=Math.max(heat,near.heat);I.up=true;sfx('horn');say(near.lab=='CRACK THE VAULT'?'CRACKING THE VAULT...':'HANDS UP! GIVE ME THE CASH!')}}}
@@ -509,6 +510,18 @@ function startReload(){if(rl||reserve<=0||ammo>=12)return;rl=1;reloadT=1.3;sfx('
 function ammoTick(){if(rl){reloadT-=dt;if(reloadT<=0){rl=0;const n=Math.min(12-ammo,reserve);ammo+=n;reserve-=n}}}
 function pickAmmo(){if(P.car)return;for(let i=ap.length-1;i>=0;i--){if(dist(ap[i],P)<18){reserve=Math.min(120,reserve+ap[i].n);ap.splice(i,1);sfx('pick');say('+AMMO')}}}
 function copAmmo(o){if(o.am===undefined){o.am=10;o.rs=20}if(o.am>0){o.am--;return true}if(o.rs>0){const n=Math.min(10,o.rs);o.rs-=n;o.am=n;o.f=1.8}return false}
+function surrender(){if(st!='play')return;const w=wanted();if(!w){say('NOBODY IS AFTER YOU');return}
+if(P.car&&P.car.z>0){say('YOU CANNOT SURRENDER IN THE AIR');return}
+if(P.car&&Math.hypot(P.car.vx,P.car.vy)>40){say('STOP THE CAR FIRST, THEN PRESS X');return}
+inter=null;rob=null;const fine=700*w;cops=[];bul=[];cars=cars.filter(k=>!k.chase);armed=false;heat=0;
+if(w<=2&&cash>=fine){cash-=fine;say('ARRESTED - FINED $'+fine.toLocaleString());return}
+const sec=Math.min(60,10+w*10);cash=Math.floor(cash/2);ammo=0;reserve=0;rl=0;jail={t:sec,max:sec};st='jail'}
+function release(){st='play';jail=null;heat=0;cops=[];bul=[];cars=cars.filter(k=>!k.chase);if(P.car){P.car.ai=false;P.car=null}P.x=2*B+50;P.y=2*B+200;P.hp=100;cam.x=P.x;cam.y=P.y;armed=false;rec=Math.max(0,rec-3);rob=null;inter=null;say('RELEASED FROM PRISON - WEAPONS CONFISCATED')}
+function jailScreen(){const m=Math.max(.7,Math.min(W,H)/700),f=s=>Math.round(s*m);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(8,8,12,.93)';g.fillRect(0,0,W,H);g.fillStyle='#2a2c33';for(let x=f(20);x<W;x+=f(70))g.fillRect(x,0,f(12),H);
+const c=(s,y,sz,col)=>{g.font=`${f(sz)}px Impact,'Arial Black',sans-serif`;g.textAlign='center';g.lineWidth=f(6);g.strokeStyle='#000';g.strokeText(s,W/2,y);g.fillStyle=col;g.fillText(s,W/2,y)};
+c('BUSTED',H*.28,100,'#ee2233');c('SERVING TIME',H*.42,34,'#ffffff');c(Math.ceil(jail.t)+' s',H*.54,70,'#ffd21f');
+const pw=f(360);g.fillStyle='#000';g.fillRect(W/2-pw/2,H*.6,pw,f(20));g.fillStyle='#ffd21f';g.fillRect(W/2-pw/2+2,H*.6+2,(pw-4)*(1-jail.t/jail.max),f(16));
+c('YOUR GUN AND HALF YOUR CASH WERE CONFISCATED',H*.72,22,'#dddddd');g.textAlign='left'}
 function arms(i,j){const a=[];for(let d=0;d<4;d++){const ni=i+DX[d],nj=j+DY[d];if(ni>=0&&nj>=0&&ni<N&&nj<N&&!closed(i,j,d))a.push(d)}return a}
 function bendDraw(i,j){if(inI(i,j)){g.fillStyle='#5a9a4a';g.fillRect(i*B,j*B,R,R)}if(j>=M-PK+1&&j<=M+PK-1&&i>=M-PK&&i<=M+PK-1){g.fillStyle='#5a9a4a';g.fillRect(i*B+R,j*B,B-R,R)}if(i>=M-PK+1&&i<=M+PK-1&&j>=M-PK&&j<=M+PK-1){g.fillStyle='#5a9a4a';g.fillRect(i*B,j*B+R,R,B-R)}if(isInd(i,j)){g.fillStyle='#9d9b92';g.fillRect(i*B+R+4,j*B+R+4,B-R-8,B-R-8)}if(isHall(i,j)){const px=i*B+R+110,py=j*B+R+150;g.fillStyle='#d8cfb8';g.fillRect(i*B+R+6,j*B+R+6,B-R-12,B-R-12);g.fillStyle='#7cc0dc';g.beginPath();g.arc(px,py,26,0,7);g.fill();g.fillStyle='#e4f4fa';g.beginPath();g.arc(px,py,11,0,7);g.fill()}
 if(isNuke(i,j)&&i==9&&j==18){const x=i*B+R+14,y=j*B+R+14;for(const [cx,cy] of [[x+56,y+56],[x+136,y+136]]){g.fillStyle='#8a8f96';g.beginPath();g.arc(cx,cy,39,0,7);g.fill();g.fillStyle='#bfc3c9';g.beginPath();g.arc(cx,cy,33,0,7);g.fill();g.fillStyle='#6a7078';g.beginPath();g.arc(cx,cy,22,0,7);g.fill();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.arc(cx+Math.sin(t)*3,cy-Math.cos(t*.7)*3,24+Math.sin(t*1.3)*4,0,7);g.fill()}}
@@ -605,7 +618,7 @@ g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=3;g.strokeRect(b.x,b.y,b.w,b.h);
 if(b.store){const stt=STORES[b.stype||0];g.fillStyle='#f2f2f2';g.fillRect(b.x,b.y+b.h-9,b.w,9);g.fillStyle=stt.c;for(let s2=0;s2<b.w;s2+=16)g.fillRect(b.x+s2,b.y+b.h-9,Math.min(8,b.w-s2),9);g.fillStyle='#fff';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText(stt.n,b.x+b.w/2,b.y+b.h-12)}
 if(b.bank){g.fillStyle='#1a1a1a';g.font='bold 15px sans-serif';g.textAlign='center';g.fillText('BANK',b.x+b.w/2,b.y+18)}g.globalAlpha=1}}
 for(const c of cars)if(c.z>0)drawPlane(c,1);if(inter)drawIntW();
-g.setTransform(1,0,0,1,0,0);if(st=='title'){if(custOpen)custom();else home()}else{hud();if(inter)interHud();if(mapOpen&&st=='play')bigMap()}}
+g.setTransform(1,0,0,1,0,0);if(st=='title'){if(custOpen)custom();else home()}else{hud();if(st=='jail')jailScreen();if(inter)interHud();if(mapOpen&&st=='play')bigMap()}}
 function hud(){const m=Math.min(W,H)/700,f=s=>Math.round(s*Math.max(.7,m));g.textAlign='left';
 if(hitT>0){g.fillStyle='rgba(255,0,0,.25)';g.fillRect(0,0,W,H)}
 const tx=(s,x,y,sz,c)=>{g.font=`${f(sz)}px Impact,'Arial Black',sans-serif`;g.lineWidth=f(5);g.strokeStyle='#000';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
@@ -618,6 +631,7 @@ if(P&&P.car&&P.car.kind=='plane'){const c=P.car,sp=Math.round(Math.hypot(c.vx,c.
 g.textAlign='right';tx('$'+cash.toLocaleString(),W-16,f(40),34,'#5fe08a');g.textAlign='left';
 if(P&&!P.car&&st=='play'&&!rob&&!inter){const nd=nearDoor();if(nd){tx('E - ENTER '+(nd.d.kind=='bank'?'THE BANK':STORES[nd.d.type||0].n),W/2-f(130),H*.75,26,'#ffd21f')}}
 if(P&&!P.car&&st=='play')tx((armed?'GUN '+ammo+' / '+reserve+(rl?'  RELOADING':''):'HANDS')+'   [1] hands  [2] gun  [R] reload',16,H-16,18,armed?'#ff8a8a':'#fff');
+if(w>0&&P&&st=='play')tx('[X] surrender   [Z] bribe $'+(1500*w).toLocaleString(),16,H-40,16,'#ffd21f');
 if(rob){const pw=f(240);g.fillStyle='#000';g.fillRect(W/2-pw/2,H*.7,pw,f(18));g.fillStyle='#e33';g.fillRect(W/2-pw/2+2,H*.7+2,(pw-4)*rob.t/rob.need,f(14));tx('ROBBING...',W/2-f(60),H*.7-8,22,'#fff')}
 if(msgT>0)tx(msg,W/2-g.measureText(msg).width/2,H*.2,28,'#fff');
 const ms=Math.min(150,Math.min(W,H)*.3),mx=W-ms-12,my=H-ms-12,q=ms/S;g.fillStyle='rgba(10,12,20,.8)';g.fillRect(mx-2,my-2,ms+4,ms+4);g.textAlign='center';tx(['CRIME CITY','SUNSET ISLE','PEAKVIEW'][CITY],mx+ms/2,my-8,18,'#ffd21f');g.textAlign='left';
@@ -653,7 +667,7 @@ g.fillStyle='rgba(8,8,14,.6)';g.fillRect(0,0,W,H);
 g.fillStyle='#ffd21f';g.fillRect(0,H*.24-f(100),W,f(5));g.fillRect(0,H*.33,W,f(5));
 c('CRIME CITY',H*.24,100,'#ffd21f');
 btn=[];
-if(help){['W A S D  -  move up / left / down / right;  mouse  -  aim','1 hands, 2 gun, R reload (ammo is limited)  -  mouse aims, click or SPACE shoots','E / ENTER  -  get in or out of a car','In a car: W/S gas & brake, A/D steer','Plane: W gas, SPACE take off / climb, SHIFT descend  -  fly EAST to Sunset Isle','H  -  horn    M  -  city map    ESC  -  home page','Rob banks and stores: stand at the door and press E.  B = bribe the cops'].forEach((s,i)=>c(s,H*.46+i*f(38),i==6?24:26,i==6?'#ffd21f':'#fff'));c('PRESS ANY KEY',H*.46+8*f(38),28,'#ffd21f')}
+if(help){['W A S D  -  move up / left / down / right;  mouse  -  aim','1 hands, 2 gun, R reload (ammo is limited)  -  mouse aims, click or SPACE shoots','E / ENTER  -  get in or out of a car','In a car: W/S gas & brake, A/D steer','Plane: W gas, SPACE take off / climb, SHIFT descend  -  fly EAST to Sunset Isle','H  -  horn    M  -  city map    ESC  -  home page','Rob banks/stores: E at the door.  Z = bribe the cops   X = surrender'].forEach((s,i)=>c(s,H*.46+i*f(38),i==6?24:26,i==6?'#ffd21f':'#fff'));c('PRESS ANY KEY',H*.46+8*f(38),28,'#ffd21f')}
 else{ITEMS.forEach((s,i)=>{const y=H*.5+i*f(78),w=f(340),h=f(58),sel=i==menu;btn.push({x:W/2-w/2,y:y-h/2,w,h,i});
 g.fillStyle=sel?'#ffd21f':'rgba(0,0,0,.65)';g.fillRect(W/2-w/2,y-h/2,w,h);g.strokeStyle='#ffd21f';g.lineWidth=3;g.strokeRect(W/2-w/2,y-h/2,w,h);
 c(s,y+f(14),38,sel?'#111':'#fff')});
