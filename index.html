@@ -544,18 +544,53 @@ else{const da=nang(Math.atan2(dy,dx)-c.a),sp=Math.hypot(c.vx,c.vy);let th=sp<(Ma
 c.stk=sp<25?(c.stk||0)+dt:0;if(c.stk>1.2){th=-1;s=-s;if(c.stk>2.4)c.stk=0}
 drive(c,th,s,0,dt);if(!(c.x<3*B+30&&c.y>(N-3)*B))carWorld(c)}
 P.x=c.x;P.y=c.y;P.a=c.a;if(E.t>240)prisonArrive(E.sec)}
-function prisonArrive(sec){const c=P.car;if(c){c.vx=0;c.vy=0;P.car=null}P.x=2*B+200;P.y=(N-2)*B+50;cam.x=P.x;cam.y=P.y;esc=null;jail={t:sec,max:sec,dig:0,g:rnd(8,14),warn:0,fails:0};st='jail'}
-function jailTick(){const J=jail;t+=dt;msgT-=dt;keyE=0;const dig=!!K.KeyE&&!K.Space,ff=(K.Space&&!dig)?8:1,sd=dt*ff;J.t-=sd;
+function prisonArrive(sec){const c=P.car;if(c){c.vx=0;c.vy=0;P.car=null}P.x=2*B+200;P.y=(N-2)*B+50;cam.x=P.x;cam.y=P.y;esc=null;const jb=blk(1,N-2).rs[0],jc=jb.x+50;jail={t:sec,max:sec,dig:0,fails:0,b:jb,fade:0,x:jc+23,y:jb.y+34,a:PI/2,gd:{x:jb.x+20,y:jb.y+78,k:0,wait:0,caught:0},cell:{x0:jb.x+50,y0:jb.y+4,x1:jb.x+96,y1:jb.y+52},warn:0};st='jail';say('PROCESSED - YOU ARE IN CELL 2')}
+function jailTickOld(){const J=jail;t+=dt;msgT-=dt;keyE=0;const dig=!!K.KeyE&&!K.Space,ff=(K.Space&&!dig)?8:1,sd=dt*ff;J.t-=sd;
 if(J.warn>0){J.warn-=sd;if(J.warn<=0){if(dig){J.t+=40;J.dig=Math.max(0,J.dig-.4);J.fails++;sfx('hit');say('CAUGHT DIGGING! +40 SECONDS')}J.g=rnd(10,18)}}else{J.g-=sd;if(J.g<=0)J.warn=2.5}
 if(dig)J.dig=Math.min(1,J.dig+dt/40);if(J.dig>=1){escapePrison();return}if(J.t<=0)release()}
 function escapePrison(){st='play';jail=null;P.car=null;P.x=3*B+50;P.y=(N-2)*B+50;P.hp=100;cam.x=P.x;cam.y=P.y;armed=false;heat=150;rob=null;inter=null;cops=[];say('YOU ESCAPED! THE POLICE ARE AFTER YOU')}
-function jailScreen(){const J=jail,m=Math.max(.7,Math.min(W,H)/700),f=s=>Math.round(s*m);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(8,8,12,.95)';g.fillRect(0,0,W,H);g.fillStyle='#2a2c33';for(let x=f(20);x<W;x+=f(70))g.fillRect(x,0,f(12),H);
+function jailScreenFull(){const J=jail,m=Math.max(.7,Math.min(W,H)/700),f=s=>Math.round(s*m);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(8,8,12,.95)';g.fillRect(0,0,W,H);g.fillStyle='#2a2c33';for(let x=f(20);x<W;x+=f(70))g.fillRect(x,0,f(12),H);
 const c=(s,y,sz,col)=>{g.font=`${f(sz)}px Impact,'Arial Black',sans-serif`;g.textAlign='center';g.lineWidth=f(6);g.strokeStyle='#000';g.strokeText(s,W/2,y);g.fillStyle=col;g.fillText(s,W/2,y)};
 const tm=Math.max(0,Math.ceil(J.t)),mm=Math.floor(tm/60),ss=('0'+(tm%60)).slice(-2);
 c('PRISON',H*.2,90,'#ee2233');c('TIME LEFT  '+mm+':'+ss,H*.33,48,'#ffd21f');
 const pw=f(380);g.fillStyle='#000';g.fillRect(W/2-pw/2,H*.4,pw,f(22));g.fillStyle='#3aa0ff';g.fillRect(W/2-pw/2+2,H*.4+2,(pw-4)*J.dig,f(18));c('ESCAPE TUNNEL  '+Math.floor(J.dig*100)+'%',H*.39,22,'#ffffff');
 if(J.warn>0&&Math.floor(t*6)%2)c('GUARD COMING - STOP DIGGING!',H*.56,40,'#ff4444');else if(K.KeyE&&!K.Space)c('DIGGING...',H*.56,36,'#9fe8ff');else c('(the guards check the cell every so often)',H*.56,20,'#aaaaaa');
 c('HOLD E - DIG YOUR WAY OUT        HOLD SPACE - FAST FORWARD TIME',H*.72,22,'#dddddd');c('IF A GUARD CATCHES YOU DIGGING, THE TUNNEL IS SET BACK AND YOU GET MORE TIME',H*.78,18,'#aaaaaa');g.textAlign='left'}
+function jailTick(){const J=jail,b=J.b,cx=b.x+b.w/2,C=J.cell,G=J.gd;t+=dt;msgT-=dt;keyE=0;
+J.fade=Math.min(1,J.fade+dt*2);cam.x+=(cx-cam.x)*Math.min(1,6*dt);cam.y+=(b.y+b.h/2-cam.y)*Math.min(1,6*dt);cam.z+=(cl(Math.min(W/(b.w*1.5),H/(b.h*1.5)),1.3,5)-cam.z)*Math.min(1,5*dt);
+const e=!!K.KeyE&&!K.Space,th=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0),s=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),l=Math.hypot(s,th);
+if(l&&!e){J.x+=s/l*45*dt;J.y-=th/l*45*dt;J.a=Math.atan2(-th,s)}
+J.x=cl(J.x,C.x0+7,C.x1-7);J.y=cl(J.y,C.y0+8,C.y1-7);
+const dig=e&&J.y<C.y0+18;if(dig)J.a=-PI/2;
+const sd=dt;J.t-=sd;
+const S=[b.x+20,(C.x0+C.x1)/2,b.x+b.w-20,(C.x0+C.x1)/2],front=G.k==1||G.k==3;
+J.warn=front&&(G.wait>0||Math.abs(S[G.k]-G.x)<45)?1:0;
+if(G.wait>0){G.wait-=sd;if(front){G.a=-PI/2;if(dig&&!G.caught){G.caught=1;J.t+=40;J.dig=Math.max(0,J.dig-.4);J.fails++;sfx('hit');say('CAUGHT DIGGING! +40 SECONDS')}}if(G.wait<=0){G.caught=0;G.k=(G.k+1)%4}}
+else{const dx=S[G.k]-G.x;if(Math.abs(dx)<2){G.wait=front?2.8:2}else{G.x+=Math.sign(dx)*18*sd;G.a=dx>0?0:PI}}
+if(dig)J.dig=Math.min(1,J.dig+dt/40);
+if(J.dig>=1){escapePrison();return}if(J.t<=0)release()}
+function jailW(){const J=jail,b=J.b,C=J.cell,G=J.gd,cx=b.x+b.w/2;g.save();g.globalAlpha=J.fade;
+g.fillStyle='#8f8f96';g.fillRect(b.x,b.y,b.w,b.h);
+g.fillStyle='#3a3d45';g.fillRect(b.x-3,b.y-3,b.w+6,3);g.fillRect(b.x-3,b.y-3,3,b.h+6);g.fillRect(b.x+b.w,b.y-3,3,b.h+6);g.fillRect(b.x-3,b.y+b.h,b.w+6,3);
+for(let k=0;k<4;k++){const x0=b.x+4+k*46,y0=b.y+4;g.fillStyle='#a8a89e';g.fillRect(x0,y0,46,48);g.fillStyle='#4a4a52';g.fillRect(x0,y0,2,48);g.fillRect(x0+44,y0,2,48);g.fillRect(x0,y0,46,2);
+g.fillStyle='#6a6a72';g.fillRect(x0+4,y0+8,16,30);g.fillStyle='#c9c9c9';g.fillRect(x0+5,y0+9,14,10);g.fillStyle='#d8d8dc';g.fillRect(x0+32,y0+6,8,8);
+if(k!=1&&k!=3)drawPed({x:x0+30,y:y0+30,a:PI/2},'#e07a1a');
+g.fillStyle='#222';g.fillRect(x0,y0+47,46,2);for(let q=x0+3;q<x0+46;q+=5)g.fillRect(q,y0+40,1.2,9)}
+const hx=(C.x0+C.x1)/2,hy=C.y0+4;g.fillStyle='#3b2f25';g.beginPath();g.arc(hx,hy,2+J.dig*8,0,7);g.fill();
+g.fillStyle='#7a5c3a';g.fillRect(hx-10,hy+6,20,3);
+g.fillStyle='#7a5a3a';g.fillRect(cx-26,b.y+b.h-24,52,10);g.fillStyle='#555';g.fillRect(cx-10,b.y+b.h-3,20,3);
+drawPed(G,'#2a3a5a','#10183a');
+drawPed({x:J.x,y:J.y,a:J.a},'#e07a1a',null,false,LOOK());
+if(J.warn&&Math.floor(t*6)%2){g.fillStyle='#ff4444';g.font='bold 16px sans-serif';g.textAlign='center';g.fillText('!',G.x,G.y-12)}
+g.restore()}
+function jailScreen(){const J=jail;g.setTransform(1,0,0,1,0,0);
+const tx=(s,x,y,sz,c)=>{g.font=`${sz}px Impact,'Arial Black',sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle='#000';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
+const tm=Math.max(0,Math.ceil(J.t)),mm=Math.floor(tm/60),ss=('0'+(tm%60)).slice(-2);
+tx('PRISON',W/2,44,34,'#ee2233');tx('TIME LEFT  '+mm+':'+ss,W/2,84,28,'#ffd21f');
+const pw=300;g.fillStyle='#000';g.fillRect(W/2-pw/2,H-120,pw,20);g.fillStyle='#3aa0ff';g.fillRect(W/2-pw/2+2,H-118,(pw-4)*J.dig,16);tx('ESCAPE TUNNEL  '+Math.floor(J.dig*100)+'%',W/2,H-128,20,'#ffffff');
+if(J.warn&&Math.floor(t*6)%2)tx('GUARD COMING - STOP DIGGING!',W/2,H*.22,36,'#ff4444');
+const atWall=J.y<J.cell.y0+18;tx(atWall?'HOLD E - DIG THE TUNNEL':'WALK TO THE BACK WALL OF THE CELL TO DIG',W/2,H-70,22,'#ffd21f');
+if(msgT>0)tx(msg,W/2,H*.3,26,'#ffffff');g.textAlign='left'}
 function arms(i,j){const a=[];for(let d=0;d<4;d++){const ni=i+DX[d],nj=j+DY[d];if(ni>=0&&nj>=0&&ni<N&&nj<N&&!closed(i,j,d))a.push(d)}return a}
 function bendDraw(i,j){if(isPrison(i,j)){g.fillStyle='#8e8e92';g.fillRect(i*B,j*B,B,B);if(i==1&&j==N-3){g.strokeStyle='#cfcfd4';g.lineWidth=3;g.strokeRect(i*B+40,j*B+60,B-80,B-120);g.beginPath();g.arc(i*B+B/2,j*B+B/2,30,0,7);g.stroke()}}
 if(inI(i,j)){g.fillStyle='#5a9a4a';g.fillRect(i*B,j*B,R,R)}if(j>=M-PK+1&&j<=M+PK-1&&i>=M-PK&&i<=M+PK-1){g.fillStyle='#5a9a4a';g.fillRect(i*B+R,j*B,B-R,R)}if(i>=M-PK+1&&i<=M+PK-1&&j>=M-PK&&j<=M+PK-1){g.fillStyle='#5a9a4a';g.fillRect(i*B,j*B+R,R,B-R)}if(isInd(i,j)){g.fillStyle='#9d9b92';g.fillRect(i*B+R+4,j*B+R+4,B-R-8,B-R-8)}if(isHall(i,j)){const px=i*B+R+110,py=j*B+R+150;g.fillStyle='#d8cfb8';g.fillRect(i*B+R+6,j*B+R+6,B-R-12,B-R-12);g.fillStyle='#7cc0dc';g.beginPath();g.arc(px,py,26,0,7);g.fill();g.fillStyle='#e4f4fa';g.beginPath();g.arc(px,py,11,0,7);g.fill()}
@@ -646,13 +681,13 @@ for(const c of cars)drawCar(c);
 if(P.car==null&&st=='play'&&!inter){drawPed(P,SHIRTS[CH.shirt],null,armed,LOOK());if(armed&&(K.Space||MS.down)&&fireT>.14){g.fillStyle='#ffd21f';g.beginPath();g.arc(P.x+Math.cos(P.a)*19,P.y+Math.sin(P.a)*19,3,0,7);g.fill()}}
 g.strokeStyle='#ffe34a';g.lineWidth=2;for(const b of bul){g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-b.vx*.02,b.y-b.vy*.02);g.stroke()}
 for(const p of parts){g.fillStyle=p.c;g.globalAlpha=cl(p.l*2,0,1);g.fillRect(p.x,p.y,p.s,p.s)}g.globalAlpha=1;
-for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const bb=blk(i,j);for(const b of bb.rs){if(b.water||b.inv||rvNear(b.x,b.y,b.x+b.w+(b.hh||0),b.y+b.h+(b.hh||0),6))continue;g.globalAlpha=(inter&&inter.b===b)?1-.88*inter.fade:1;
+for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const bb=blk(i,j);for(const b of bb.rs){if(b.water||b.inv||rvNear(b.x,b.y,b.x+b.w+(b.hh||0),b.y+b.h+(b.hh||0),6))continue;g.globalAlpha=(inter&&inter.b===b)?1-.88*inter.fade:(jail&&jail.b===b)?1-.88*jail.fade:1;
 g.fillStyle='rgba(0,0,0,.35)';g.fillRect(b.x+b.hh,b.y+b.hh,b.w,b.h);g.fillStyle=b.col;g.fillRect(b.x,b.y,b.w,b.h);
 g.fillStyle='rgba(255,255,255,.14)';g.fillRect(b.x+8,b.y+8,b.w-16,b.h-16);g.fillStyle='rgba(0,0,0,.25)';if(b.w>90&&b.h>90){g.fillRect(b.x+20,b.y+20,26,18);g.fillRect(b.x+b.w-50,b.y+b.h-44,30,24)}
 g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=3;g.strokeRect(b.x,b.y,b.w,b.h);
 if(b.store){const stt=STORES[b.stype||0];g.fillStyle='#f2f2f2';g.fillRect(b.x,b.y+b.h-9,b.w,9);g.fillStyle=stt.c;for(let s2=0;s2<b.w;s2+=16)g.fillRect(b.x+s2,b.y+b.h-9,Math.min(8,b.w-s2),9);g.fillStyle='#fff';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText(stt.n,b.x+b.w/2,b.y+b.h-12)}
 if(b.bank){g.fillStyle='#1a1a1a';g.font='bold 15px sans-serif';g.textAlign='center';g.fillText('BANK',b.x+b.w/2,b.y+18)}g.globalAlpha=1}}
-for(const c of cars)if(c.z>0)drawPlane(c,1);if(inter)drawIntW();
+for(const c of cars)if(c.z>0)drawPlane(c,1);if(inter)drawIntW();if(jail&&st=='jail')jailW();
 g.setTransform(1,0,0,1,0,0);if(st=='title'){if(custOpen)custom();else home()}else{hud();if(st=='jail')jailScreen();if(inter)interHud();if(mapOpen&&st=='play')bigMap()}}
 function hud(){const m=Math.min(W,H)/700,f=s=>Math.round(s*Math.max(.7,m));g.textAlign='left';
 if(hitT>0){g.fillStyle='rgba(255,0,0,.25)';g.fillRect(0,0,W,H)}
