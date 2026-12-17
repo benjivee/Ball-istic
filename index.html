@@ -25,13 +25,17 @@ button:disabled{opacity:.45;cursor:default}
 #home h1{font:900 clamp(40px,9vw,96px)/1 Impact,"Arial Black",sans-serif;margin:0 0 8px;color:#ffd23f;text-shadow:0 6px 0 #2b1d4e;transform:rotate(-3deg)}
 #home button{margin:5px;font-size:18px}#home #play{font-size:30px;padding:10px 48px;background:#ff5d73;color:#fff}
 #shop{z-index:2}
+#maps{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
+#maps .grid{margin-top:16px}
+#travel{display:none;position:fixed;top:28%;left:50%;transform:translateX(-50%);text-align:center;width:min(80%,420px)}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S changes arc. Space fires jets.</div><div id="pw"><i></i></div></div>
 <div id="home"><div><h1>Ballistic Bonkers</h1>Fling it. Sink it. Bolt more nonsense onto it.</div>
-<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button>
+<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button><button id="mapsBtn">Maps</button><div id="maps" class="box" hidden></div>
 <p>Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div></div>
+<div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -80,10 +84,53 @@ const box=(a,b,c)=>new R.BoxGeometry(a,b,c),ball3=r=>new R.SphereGeometry(r,24,1
 const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d');
 cx.fillStyle='#62b84a';cx.fillRect(0,0,128,128);for(let i=0;i<900;i++){cx.fillStyle=i%2?'#57a840':'#72c957';cx.fillRect(Math.random()*128,Math.random()*128,2,4)}
 const tx=new R.CanvasTexture(cv);tx.wrapS=tx.wrapT=R.RepeatWrapping;tx.repeat.set(60,60);
-mesh(new R.PlaneGeometry(400,400),mat(0xffffff,{map:tx})).rotation.x=-Math.PI/2;
+const ground=mesh(new R.PlaneGeometry(400,400),mat(0xffffff,{map:tx}));ground.rotation.x=-Math.PI/2;
 for(let i=0;i<5;i++)mesh(box(.55,.3,4),0xa8743f,-1.6+i*.6,.15,0);
+const n0=scene.children.length;
 for(let i=0;i<70;i++){const x=Math.random()*130-30,z=(i%2?1:-1)*(12+Math.random()*30);mesh(cyl(.25,.4,2),0x6e4626,x,1,z);mesh(new R.ConeGeometry(1.6,3.5,8),0x2f7d45,x,3.5,z)}
 for(let i=0;i<12;i++){const c=new R.Group();scene.add(c);c.position.set(Math.random()*160-30,22+Math.random()*10,Math.random()*140-70);for(let j=0;j<3;j++)mesh(ball3(2+Math.random()),mat(0xffffff,{emissive:0x666666}),j*2.4,0,0,c).castShadow=false}
+// ---------- scenery ----------
+const rnd=(a,b)=>a+Math.random()*(b-a),cone=(r,h,n=10)=>new R.ConeGeometry(r,h,n),anim=[];
+// mountains with snow caps, then rolling hills
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2,x=22+Math.cos(a)*125,z=Math.sin(a)*125,h=rnd(22,42);mesh(cone(h*.9,h,7),0x6f7f9c,x,h/2,z);mesh(cone(h*.27,h*.3,7),0xffffff,x,h*.86,z)}
+for(let i=0;i<18;i++){const a=i/18*Math.PI*2+.2,r=rnd(8,15);mesh(ball3(r),i%2?0x5aa84a:0x78bd55,22+Math.cos(a)*78,-r*.55,Math.sin(a)*70)}
+// pond with lily pads and ducks
+const water=mat(0x3fa9e0,{roughness:.15,metalness:.3});
+mesh(new R.CircleGeometry(8,40),water,20,.03,-20).rotation.x=-Math.PI/2;
+for(let i=0;i<8;i++)mesh(cyl(.5,.5,.05),0x2f8f3a,20+rnd(-5,5),.07,-20+rnd(-5,5));
+for(let i=0;i<3;i++){const d=new R.Group();scene.add(d);mesh(ball3(.45),0xffe135,0,.35,0,d);mesh(ball3(.27),0xffe135,.35,.8,0,d);mesh(cone(.12,.3),0xff7a00,.68,.78,0,d).rotation.z=-1.57;
+anim.push(t=>{const a=t/4000+i*2.1;d.position.set(20+Math.cos(a)*4.5,0,-20+Math.sin(a)*4.5);d.rotation.y=-a-1.57})}
+// castle
+for(const x of[38,52])for(const z of[-30,-44]){mesh(cyl(2,2.2,9),0xb9b3a7,x,4.5,z);mesh(cone(2.6,4),0xd9485f,x,11,z);mesh(box(1.6,.9,.08),0xffd23f,x+.8,13.6,z);mesh(cyl(.07,.07,2),0x555555,x,13.5,z)}
+for(const z of[-30,-44])mesh(box(14,5,1.2),0xa8a296,45,2.5,z);
+for(const x of[38,52])mesh(box(1.2,5,14),0xa8a296,x,2.5,-37);
+mesh(box(3,3.4,.3),0x5a3418,45,1.7,-29.3);
+// windmill
+mesh(cyl(1.4,2.4,9),0xf3ead8,6,4.5,-27);mesh(cone(1.9,2.2),0x8a3b2a,6,10.1,-27);
+const sails=new R.Group();sails.position.set(6,8.5,-25);scene.add(sails);
+for(let i=0;i<4;i++){const s=new R.Group();s.rotation.z=i*Math.PI/2;sails.add(s);mesh(box(.15,5,.12),0x6e4626,0,2.5,0,s);mesh(box(1.1,3.6,.05),0xffffff,.55,3,0,s)}
+anim.push(t=>sails.rotation.z=t/1200);
+// hot air balloons
+[[30,20,-35,0xff5d73],[65,26,20,0x9b35d6],[10,24,45,0xff9d1a]].forEach(([x,y,z,c],i)=>{const g=new R.Group();scene.add(g);mesh(ball3(3),c,0,0,0,g).scale.y=1.2;mesh(new R.TorusGeometry(3.02,.2,8,40),0xffd23f,0,0,0,g).rotation.x=1.57;mesh(box(1,.8,1),0x7a4a22,0,-5,0,g);
+anim.push(t=>g.position.set(x+Math.sin(t/7000+i)*6,y+Math.sin(t/1800+i*2),z))});
+// fences, flowers, rocks, hay bales
+for(const z of[-10,10]){for(let x=-6;x<=48;x+=3)mesh(box(.2,1,.2),0xf5ecd7,x,.5,z);mesh(box(54,.12,.1),0xf5ecd7,21,.75,z)}
+for(let i=0;i<260;i++)mesh(ball3(.09),[0xff5d73,0xffd23f,0xffffff,0xb45cff][i%4],rnd(-12,55),.12,(i%2?1:-1)*rnd(3.5,17)).castShadow=false;
+for(let i=0;i<25;i++)mesh(new R.DodecahedronGeometry(rnd(.3,1.1)),0x8c8f94,rnd(-20,65),.2,(i%2?1:-1)*rnd(11,35));
+for(const[x,z]of[[3,7],[4.6,7.6],[3.8,7.2],[28,-8],[36,8]])mesh(cyl(.7,.7,1.2),0xe0b548,x,.7,z).rotation.x=1.57;
+// ---------- maps ----------
+const MAPS=[['Meadow',0x8fd3ff,0x62b84a,9.8],['Desert',0xffd9a0,0xe5bd72,9.8],['Snowfield',0xcfe4f5,0xf4f8ff,9.8],['Moon (low gravity)',0x070a1c,0x8d8f98,6],['Volcano',0x4a1420,0x3a2b2b,9.8]];
+const meadow=scene.children.slice(n0),far=(i,a=13,b=45)=>(i%2?1:-1)*rnd(a,b);
+const group=f=>{const g=new R.Group();scene.add(g);f((geo,c,x,y,z)=>mesh(geo,c,x,y,z,g));return g};
+const sets=[null,
+group(m=>{for(let i=0;i<30;i++){const x=rnd(-30,75),z=far(i);m(cyl(.4,.4,4),0x3f8f4a,x,2,z);m(box(1.6,.35,.35),0x3f8f4a,x,2.2,z);for(const s of[-.8,.8])m(cyl(.22,.22,1.3),0x3f8f4a,x+s,2.8,z)}for(const[x,z,s]of[[55,-45,16],[75,-20,11],[62,38,13]])m(cone(s,s*1.1,4),0xd9a84e,x,s*.55,z);for(let i=0;i<14;i++)m(ball3(9),0xd9ae62,rnd(-50,100),-7,far(i,40,70))}),
+group(m=>{for(let i=0;i<45;i++){const x=rnd(-30,75),z=far(i);m(cone(1.6,3.6),0x2f6b55,x,2.4,z);m(cone(.9,1.6),0xffffff,x,4,z)}for(const[x,z]of[[10,-13],[25,13],[40,-12]]){m(ball3(1),0xffffff,x,.9,z);m(ball3(.7),0xffffff,x,2.2,z);m(ball3(.45),0xffffff,x,3.1,z);m(cone(.12,.7),0xff7a00,x-.65,3.1,z).rotation.z=1.57}for(const[x,z]of[[18,-24],[50,26]])m(ball3(4),0xe3f2ff,x,0,z);for(let i=0;i<10;i++)m(cone(14,30,6),0xbfd6ee,i*24-60,14,i%2?95:-95)}),
+group(m=>{for(let i=0;i<40;i++)m(new R.TorusGeometry(rnd(.8,3),.3,8,24),0x74767f,rnd(-35,85),0,far(i,12,55)).rotation.x=1.57;for(let i=0;i<250;i++)m(ball3(.25),new R.MeshBasicMaterial({color:0xffffff,fog:false}),rnd(-100,140),rnd(18,80),far(i,50,130));m(ball3(9),new R.MeshBasicMaterial({color:0x3d8bd9,fog:false}),110,38,-30);m(cyl(.1,.1,4),0xdddddd,14,2,-12);m(box(2,1.2,.05),0xff5d73,15,3.4,-12)}),
+group(m=>{for(const[x,z,s]of[[70,-35,20],[80,30,16],[25,-75,24]]){m(cyl(s*.2,s,s,true),0x4b3030,x,s/2,z);m(cyl(s*.21,s*.21,.5),new R.MeshBasicMaterial({color:0xff6a00}),x,s,z)}const lava=new R.MeshBasicMaterial({color:0xff5a0a});for(let i=0;i<22;i++)m(new R.CircleGeometry(rnd(1,4),20),lava,rnd(-25,70),.03,far(i,13,40)).rotation.x=-1.57;for(let i=0;i<45;i++)m(cone(rnd(.5,1.5),rnd(2,6),5),0x241a1c,rnd(-30,80),1,far(i))})];
+let grav=9.8;
+function setMap(i){S.map=i;save();const[,sky,col,g]=MAPS[i];grav=g;scene.background.set(sky);scene.fog.color.set(sky);ground.material.map=i?null:tx;ground.material.color.set(i?col:0xffffff);ground.material.needsUpdate=true;meadow.forEach(o=>o.visible=!i);sets.forEach((s,k)=>s&&(s.visible=k==i))}
+const unlocked=()=>Math.min(MAPS.length,1+Math.floor((S.level-1)/10));
+function drawMaps(){$('maps').innerHTML='<button data-x>Close maps</button><h2>Maps</h2><div class="grid">'+MAPS.map((m,i)=>`<button data-m="${i}" ${i<unlocked()?'':'disabled'}>${i==(S.map||0)?'✓ ':''}${i<unlocked()?m[0]:'Locked until level '+(i*10+1)}</button>`).join('')+'</div>'}
 // ---------- catapult, ball ----------
 let catG,arm,ballM,swing=0;
 const wc=document.createElement('canvas');wc.width=wc.height=128;const wg=wc.getContext('2d');
@@ -157,7 +204,7 @@ const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x88888
 const bits=[];
 function puff(p,c,n=1,s=2){for(let i=0;i<n;i++){if(bits.length>250)return;const m=new R.Mesh(box(.09,.09,.09),new R.MeshBasicMaterial({color:c}));m.position.copy(p);scene.add(m);bits.push({m,t:.9,v:new R.Vector3((Math.random()-.5)*s,Math.random()*s,(Math.random()-.5)*s)})}}
 const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
-let timer;function reset(){clearTimeout(timer);state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();ui()}
+let timer;function reset(){clearTimeout(timer);document.getElementById('travel').style.display='none';state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();ui()}
 function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);V.copy(v);state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
 function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=BALLS[[3,1,2].find(B)||0][4];
 V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:.995);V.addScaledVector(n,-vn*(vn<-1?e:0));
@@ -165,7 +212,7 @@ if(vn<-2){beep(120+Math.random()*80,.07,'triangle');puff(P,0xd9c28a,6);ballM.sca
 if(!hit){hit=true;marker.position.set(P.x,P.y-.2,P.z);marker.visible=true;
 if(B(6)){puff(P,0xff8a00,60,9);beep(90,.4,'sawtooth',0,30);obs=obs.filter(o=>{if(P.distanceTo(o.m.position)<6){lvl.remove(o.m);return false}return true})}}}}
 function step(h){T+=h;const mouth=new R.Vector3(cup.x,cup.y+cup.h+.2,cup.z),to=mouth.sub(P),d=to.length();
-V.y-=9.8*h;
+V.y-=grav*h;
 if(B(4)&&T>.35&&T<.75&&!hit){V.addScaledVector(V.clone().normalize(),6*h);puff(P,0xff8a00)}
 if(B(5)&&thrust&&fly<.7){fly+=h;V.x+=7*h;V.y+=5*h;puff(P,0x8fd8ff)}
 if(B(7)&&d<4)V.addScaledVector(to.normalize(),9*h);
@@ -183,7 +230,7 @@ if(inside){V.x*=1-3*h;V.z*=1-3*h;inCup+=h}else inCup=0;
 still=V.length()<.5?still+h:0;
 if(inside&&(inCup>.7||still>.2))return win();
 if(still>.6||T>14||Math.abs(P.z)>50||P.x<-20||P.x>90)miss()}
-function win(){state='done';const pay=2*S.level;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay;puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));timer=setTimeout(reset,C(6)?1100:2200)}
+function win(){state='done';const pay=2*S.level;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay;puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));const k=(S.level-1)/10;if(Number.isInteger(k)&&k<MAPS.length)timer=setTimeout(()=>{msg.textContent='';const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()},1500);else timer=setTimeout(reset,C(6)?1100:2200)}
 function miss(){state='done';msg.textContent=['So close-ish!','The cup is over there.','Bonk.','Gravity wins.'][Math.random()*4|0];[300,260,200].forEach((f,i)=>beep(f,.3,'sawtooth',i*.25,f*.8));marker.position.set(P.x,Math.max(.1,P.y-.2),P.z);marker.visible=true;timer=setTimeout(reset,C(6)?900:1800)}
 // ---------- UI ----------
 const $=id=>document.getElementById(id),msg=$('msg'),shop=$('shop');
@@ -204,15 +251,18 @@ c.onpointerup=()=>{if(!drag)return;drag=null;if(aim.p>.04){fly=0;launch()}};
 onresize=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
 // ---------- home ----------
 let home=true,sure=false;
-function setHome(v){home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank'}
+function setHome(v){$('maps').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank';drawMaps()}
+$('mapsBtn').onclick=()=>$('maps').hidden=false;
+$('maps').onclick=e=>{if('x' in e.target.dataset){$('maps').hidden=true;return}const i=e.target.dataset.m;if(i===undefined)return;setMap(+i);reset();setHome(true)};
 $('play').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();setHome(false);beep(523,.15)};
 $('homeShop').onclick=()=>{shop.style.display='block';drawShop()};
 $('homeBtn').onclick=()=>{reset();setHome(true)};
 $('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='Erase all progress? Click again';return}
-Object.assign(S,{level:1,money:0,balls:[0],cats:[0],skins:[0],bOn:[],cOn:[],ball:0,cat:0,skin:0});save();buildCat();reset();setHome(false)};
+Object.assign(S,{level:1,money:0,balls:[0],cats:[0],skins:[0],bOn:[],cOn:[],ball:0,cat:0,skin:0});setMap(0);save();buildCat();reset();setHome(false)};
 // ---------- loop ----------
 const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;
+anim.forEach(f=>f(now));
 for(const o of obs)if(o.mv)o.m.position.z=Math.sin(now/900)*3;
 while(acc>1/240){acc-=1/240;if(state=='fly')step(1/240)}
 if(state!='aim'){ballM.position.copy(P);if(S.skin!=2)ballM.rotation.z-=V.x*dt}
@@ -220,7 +270,7 @@ ballM.scale.y+=((S.skin==1?.9:1)-ballM.scale.y)*.15;
 if(swing){arm.rotation.z=Math.max(-.07,arm.rotation.z-12*dt)}else arm.rotation.z=.93+(drag?aim.p*.12:0);
 catG.rotation.y=-aim.yaw;
 const v=vel(aim.p,aim.yaw),n=drag?(S.cat==4?36:18):0;
-dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).addScaledVector(v,t);m.position.y-=4.9*t*t});
+dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).addScaledVector(v,t);m.position.y-=grav/2*t*t});
 $('pw').firstChild.style.width=aim.p*100+'%';
 for(let i=bits.length;i--;){const q=bits[i];q.t-=dt;q.v.y-=5*dt;q.m.position.addScaledVector(q.v,dt);if(q.t<0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();bits.splice(i,1)}}
 let tgt;
@@ -230,5 +280,5 @@ else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
 else{want.set(-7,4.8,0);tgt=[Math.min(cup.x,14),1,0]}
 cam.position.lerp(want,.06);look.lerp(new R.Vector3(...tgt),.1);cam.lookAt(look);
 ren.render(scene,cam);requestAnimationFrame(frame)}
-onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
+setMap(Math.min(S.map||0,unlocked()-1));onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
 </script></body></html>
