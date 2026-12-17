@@ -25,8 +25,10 @@ button:disabled{opacity:.45;cursor:default}
 #home h1{font:900 clamp(40px,9vw,96px)/1 Impact,"Arial Black",sans-serif;margin:0 0 8px;color:#ffd23f;text-shadow:0 6px 0 #2b1d4e;transform:rotate(-3deg)}
 #home button{margin:5px;font-size:18px}#home #play{font-size:30px;padding:10px 48px;background:#ff5d73;color:#fff}
 #shop{z-index:2}
-#maps,#gal{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
-#maps .grid,#gal .grid{margin-top:16px}
+#maps,#gal,#set{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
+#maps .grid,#gal .grid,#set .grid{margin-top:16px}
+#fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:1}
+#wx{line-height:1.25;cursor:pointer;max-width:340px}
 #rbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:none}
 #rtop{position:fixed;top:10px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
 #rctl{position:fixed;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}#rctl button{padding:5px 9px}
@@ -34,15 +36,16 @@ button:disabled{opacity:.45;cursor:default}
 .cheer{position:fixed;max-width:40%;font:900 clamp(16px,3.2vw,30px) Impact,"Arial Black",sans-serif;text-shadow:0 3px 0 #2b1d4e,0 0 6px #2b1d4e;pointer-events:none;opacity:0;animation:pop 2s ease-out both}
 @keyframes pop{0%{opacity:0;transform:scale(.2) rotate(0)}20%{opacity:1;transform:scale(1.25) rotate(var(--r))}75%{opacity:1;transform:scale(1) rotate(var(--r))}100%{opacity:0;transform:translateY(-50px) rotate(var(--r))}}
 </style></head><body>
-<div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
+<div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S changes arc. Space fires jets.</div><div id="pw"><i></i></div></div>
 <div id="home"><div><h1>Ballistic Bonkers</h1>Fling it. Sink it. Bolt more nonsense onto it.</div>
-<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button><button id="mapsBtn">Maps</button><button id="galBtn">Gallery</button><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div>
+<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button><button id="mapsBtn">Maps</button><button id="galBtn">Gallery</button><button id="setBtn">Settings</button><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div>
 <p>Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div></div>
 <div id="rbar" class="box"><button id="rpBtn">REPLAY</button></div>
 <div id="rp" style="display:none"><div id="rtop" class="box">REPLAYING | <span id="rcam"></span> | <span id="rspd"></span></div><div id="rtitle"></div>
 <div id="rctl" class="box"><input id="rsl" type="range" min="0" max="1000" value="0" style="width:100%"><button id="rplay" data-a="play">Pause</button><button data-a="rst">Restart</button><button data-s="0.25">0.25x</button><button data-s="0.5">0.5x</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-a="slo">Auto slow-mo</button><span style="width:100%;text-align:center"><button data-c="0">Follow</button><button data-c="1">Side</button><button data-c="2">Catapult</button><button data-c="3">Cup</button><button data-c="4">Cinematic</button><button data-a="save" id="rsave">Save to gallery</button><button data-a="exit">Exit replay</button></span></div></div>
+<div id="set" class="box" hidden></div><div id="fl"></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -136,7 +139,7 @@ group(m=>{for(let i=0;i<45;i++){const x=rnd(-30,75),z=far(i);m(cone(1.6,3.6),0x2
 group(m=>{for(let i=0;i<40;i++)m(new R.TorusGeometry(rnd(.8,3),.3,8,24),0x74767f,rnd(-35,85),0,far(i,12,55)).rotation.x=1.57;for(let i=0;i<250;i++)m(ball3(.25),new R.MeshBasicMaterial({color:0xffffff,fog:false}),rnd(-100,140),rnd(18,80),far(i,50,130));m(ball3(9),new R.MeshBasicMaterial({color:0x3d8bd9,fog:false}),110,38,-30);m(cyl(.1,.1,4),0xdddddd,14,2,-12);m(box(2,1.2,.05),0xff5d73,15,3.4,-12)}),
 group(m=>{for(const[x,z,s]of[[70,-35,20],[80,30,16],[25,-75,24]]){m(cyl(s*.2,s,s,true),0x4b3030,x,s/2,z);m(cyl(s*.21,s*.21,.5),new R.MeshBasicMaterial({color:0xff6a00}),x,s,z)}const lava=new R.MeshBasicMaterial({color:0xff5a0a});for(let i=0;i<22;i++)m(new R.CircleGeometry(rnd(1,4),20),lava,rnd(-25,70),.03,far(i,13,40)).rotation.x=-1.57;for(let i=0;i<45;i++)m(cone(rnd(.5,1.5),rnd(2,6),5),0x241a1c,rnd(-30,80),1,far(i))})];
 let grav=9.8;
-function setMap(i){S.map=i;save();const[,sky,col,g]=MAPS[i];grav=g;scene.background.set(sky);scene.fog.color.set(sky);ground.material.map=i?null:tx;ground.material.color.set(i?col:0xffffff);ground.material.needsUpdate=true;meadow.forEach(o=>o.visible=!i);sets.forEach((s,k)=>s&&(s.visible=k==i))}
+function setMap(i){S.map=i;save();const[,sky,col,g]=MAPS[i];grav=g;scene.background.set(sky);scene.fog.color.set(sky);ground.material.map=i?null:tx;ground.material.color.set(i?col:0xffffff);ground.material.needsUpdate=true;groundBase.copy(ground.material.color);skyBase.set(sky);meadow.forEach(o=>o.visible=!i);sets.forEach((s,k)=>s&&(s.visible=k==i))}
 const unlocked=()=>Math.min(MAPS.length,1+Math.floor((S.level-1)/10));
 function drawMaps(){$('maps').innerHTML='<button data-x>Close maps</button><h2>Maps</h2><div class="grid">'+MAPS.map((m,i)=>`<button data-m="${i}" ${i<unlocked()?'':'disabled'}>${i==(S.map||0)?'✓ ':''}${i<unlocked()?m[0]:'Locked until level '+(i*10+1)}</button>`).join('')+'</div>'}
 // ---------- catapult, ball ----------
@@ -204,7 +207,7 @@ if(cup.y)mesh(cyl(1.3,1.5,cup.y),0x9a8a78,cup.x,cup.y/2,cup.z,lvl);
 const tin=mat(0xd9e2ea,{metalness:.7,roughness:.3,side:R.DoubleSide});
 mesh(cyl(cup.r,cup.r,cup.h,true),tin,cup.x,cup.y+cup.h/2,cup.z,lvl);
 mesh(new R.TorusGeometry(cup.r,.07,8,40),0xff5d73,cup.x,cup.y+cup.h,cup.z,lvl).rotation.x=1.57;
-mesh(cyl(.04,.04,3),0xffffff,cup.x+cup.r+.3,cup.y+1.5,cup.z,lvl);mesh(box(.9,.5,.05),0xff5d73,cup.x+cup.r+.75,cup.y+2.75,cup.z,lvl);
+mesh(cyl(.04,.04,3),0xffffff,cup.x+cup.r+.3,cup.y+1.5,cup.z,lvl);cupFlag=mesh(box(.9,.5,.05),0xff5d73,cup.x+cup.r+.75,cup.y+2.75,cup.z,lvl);
 const wall=(f,h,z,w,mv)=>{const o={x:d*f,y:h/2,z,sx:.3,sy:h/2,sz:w/2,mv};o.m=mesh(box(.6,h,w),0xc96b3c,o.x,o.y,z,lvl);obs.push(o)};
 if(L==4||(L>10&&L%5==0))wall(.55,1.4,cup.z/2,2.5);
 if(L==6||(L>10&&L%5==1)){wall(.4,1.2,-.8,2);wall(.7,2,cup.z+.8,1.8)}
@@ -217,21 +220,21 @@ const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x88888
 const bits=[];
 function puff(p,c,n=1,s=2){for(let i=0;i<n;i++){if(bits.length>250)return;const m=new R.Mesh(box(.09,.09,.09),new R.MeshBasicMaterial({color:c}));m.position.copy(p);scene.add(m);bits.push({m,t:.9,v:new R.Vector3((Math.random()-.5)*s,Math.random()*s,(Math.random()-.5)*s)})}}
 const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
-let timer;function reset(){clearTimeout(timer);document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();ui()}
-function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);V.copy(v);startRec();state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
+let timer;function reset(){clearTimeout(timer);document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();wxCheck();ui()}
+function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);V.copy(v);startRec();wxLaunch();state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
 function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=BALLS[[3,1,2].find(B)||0][4];
-V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:.995);V.addScaledVector(n,-vn*(vn<-1?e:0));
-if(vn<-2){rec.ev.push([T,ob?'obstacle':'bounce',P.x,P.y,P.z]);beep(120+Math.random()*80,.07,'triangle');puff(P,0xd9c28a,6);ballM.scale.y=.7;
+V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:gDamp);V.addScaledVector(n,-vn*(vn<-1?e*gBnc:0));
+if(vn<-2){rec.ev.push([T,ob?'obstacle':'bounce',P.x,P.y,P.z]);beep(120+Math.random()*80,.07,'triangle');puff(P,gWet>.3?0x9fd4ff:0xd9c28a,6);ballM.scale.y=.7;
 if(!hit){hit=true;marker.position.set(P.x,P.y-.2,P.z);marker.visible=true;
 if(B(6)){puff(P,0xff8a00,60,9);beep(90,.4,'sawtooth',0,30);obs=obs.filter(o=>{if(P.distanceTo(o.m.position)<6){lvl.remove(o.m);rec.gone.push([T,o.m]);return false}return true})}}}}
 function step(h){T+=h;const mouth=new R.Vector3(cup.x,cup.y+cup.h+.2,cup.z),to=mouth.sub(P),d=to.length();
-V.y-=grav*h;
+V.y-=grav*h;windAcc(T);if(P.y>.32){V.x+=WA.x*h;V.z+=WA.z*h}
 if(B(4)&&T>.35&&T<.75&&!hit){V.addScaledVector(V.clone().normalize(),6*h);puff(P,0xff8a00)}
 if(B(5)&&thrust&&fly<.7){fly+=h;V.x+=7*h;V.y+=5*h;puff(P,0x8fd8ff)}
 if(B(7)&&d<4)V.addScaledVector(to.normalize(),9*h);
 if(B(8)&&d<7){V.addScaledVector(to.normalize(),16*h);V.multiplyScalar(1-.8*h);puff(P,0x9b35d6,1,5)}
 P.addScaledVector(V,h);
-if(P.y<.25){P.y=.25;bounce(0,1,0);V.x*=1-1.2*h;V.z*=1-1.2*h}
+if(P.y<.25){P.y=.25;bounce(0,1,0);V.x*=1-gFric*h;V.z*=1-gFric*h}
 if(!B(8))for(const o of obs){const dx=P.x-Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),dy=P.y-Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),dz=P.z-Math.max(o.m.position.z-o.sz,Math.min(P.z,o.m.position.z+o.sz)),l=Math.hypot(dx,dy,dz);
 if(l<.25&&l>0){P.x+=dx/l*(.25-l);P.y+=dy/l*(.25-l);P.z+=dz/l*(.25-l);ob=1;bounce(dx/l,dy/l,dz/l);ob=0}}
 if(cup.y){const dx=P.x-cup.x,dz=P.z-cup.z,r=Math.hypot(dx,dz);if(P.y<cup.y+.25&&r<1.5){if(P.y>cup.y-.2){P.y=cup.y+.25;bounce(0,1,0)}else{const nx=dx/r,nz=dz/r;P.x=cup.x+nx*1.5;P.z=cup.z+nz*1.5;bounce(nx,0,nz)}}}
@@ -246,7 +249,7 @@ if(still>.6||T>14||Math.abs(P.z)>50||P.x<-20||P.x>90)miss()}
 const CHEERS=['BONKTASTIC!','Nothing but bucket!','The ball has a home now.','Physics is furious.','Did you even try? Wow.','YEET SUCCESSFUL','Bucket: 0. You: 1.','Your mum would be proud.','Calculated. Totally.','SPLOOSH (no water)','The crowd goes mild!','A duck somewhere is clapping.','Science cannot explain this.','Ka-plunk!','NASA wants a word.'];
 function cheer(){const pool=[...CHEERS];for(let i=0;i<6;i++){const d=document.createElement('div');d.className='cheer';d.textContent=pool.splice(Math.random()*pool.length|0,1)[0];
 d.style.cssText=`left:${(i%2?56:4)+Math.random()*16}%;top:${14+(i>>1)*24+Math.random()*10}%;color:${['#ffd23f','#ff5d73','#7dffb0','#8fe3ff'][i%4]};--r:${Math.random()*30-15}deg;animation-delay:${i*.12}s`;document.body.append(d);setTimeout(()=>d.remove(),2600)}}
-function win(){state='done';endRec(1);const pay=2*S.level;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay;cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));const k=(S.level-1)/10;if(Number.isInteger(k)&&k<MAPS.length)timer=setTimeout(()=>{msg.textContent='';const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()},1500);else timer=setTimeout(reset,C(6)?3500:5000)}
+function win(){state='done';endRec(1);const base=2*S.level,bon=Math.round(base*(rec.bonus||0)/100),pay=base+bon;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay+(bon?'<br><small>incl. $'+bon+' weather bonus</small>':'');cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));const k=(S.level-1)/10;if(Number.isInteger(k)&&k<MAPS.length)timer=setTimeout(()=>{msg.textContent='';const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()},1500);else timer=setTimeout(reset,C(6)?3500:5000)}
 function miss(){state='done';endRec(0);msg.textContent=['So close-ish!','The cup is over there.','Bonk.','Gravity wins.'][Math.random()*4|0];[300,260,200].forEach((f,i)=>beep(f,.3,'sawtooth',i*.25,f*.8));marker.position.set(P.x,Math.max(.1,P.y-.2),P.z);marker.visible=true;timer=setTimeout(reset,C(6)?3000:4500)}
 // ---------- UI ----------
 const $=id=>document.getElementById(id),msg=$('msg'),shop=$('shop');
@@ -261,7 +264,7 @@ $('reset').onclick=()=>reset();$('cam').onclick=()=>over=!over;
 onkeydown=e=>{const k=e.key.toLowerCase();if(k=='r')reset();if(k=='c')over=!over;if(k=='w')el=Math.min(70,el+2);if(k=='s')el=Math.max(20,el-2);if(k==' '){e.preventDefault();thrust=true}if(k=='w'||k=='s')$('hint').textContent='Arc angle: '+el+'°'};
 onkeyup=e=>{if(e.key==' ')thrust=false};
 const c=ren.domElement;
-c.onpointerdown=e=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(state!='aim'||shop.style.display=='block')return;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointerdown=e=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(state!='aim'||shop.style.display=='block'||!$('set').hidden)return;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(!drag)return;aim.p=Math.max(0,Math.min(1,(e.clientY-drag[1])/(innerHeight*.4)));aim.yaw=Math.max(-.6,Math.min(.6,-(e.clientX-drag[0])*.0018))};
 c.onpointerup=()=>{if(!drag)return;drag=null;if(aim.p>.04){fly=0;launch()}};
 onresize=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
@@ -276,7 +279,7 @@ function apply(t){const F=rec.f,N=F.length/9,i=Math.min(N-1,t*60),a=Math.floor(i
 ballM.position.set(g(0),g(1),g(2));ballM.rotation.z=g(3);ballM.scale.y=g(4);arm.rotation.z=g(5);rec.om.slice(0,3).forEach((m,j)=>m.position.z=g(6+j));rec.gone.forEach(([gt,m])=>m.visible=t<gt);
 $('rtitle').textContent=rec.perfect&&t>=rec.dur-.02?'PERFECT SHOT!':'';$('rsl').value=t/rec.dur*1000}
 function seek(){rp.ei=rec.ev.filter(e=>e[0]<=rp.t).length;apply(rp.t)}
-function lab(){$('rcam').textContent=CAMN[rp.cam]+' camera';$('rspd').textContent=rp.sp+'x'+(rp.slo?', auto slow-mo':'');$('rplay').textContent=rp.play?'Pause':'Play';const sv=$('rsave');sv.style.display=ghost?'none':'';sv.textContent=rec.saved?'Saved ✓':'Save to gallery';sv.disabled=!!rec.saved}
+function lab(){$('rcam').textContent=CAMN[rp.cam]+' camera'+(rec.w?' | '+WXI[rec.w.type]+' '+WXN[rec.w.type]:'');$('rspd').textContent=rp.sp+'x'+(rp.slo?', auto slow-mo':'');$('rplay').textContent=rp.play?'Pause':'Play';const sv=$('rsave');sv.style.display=ghost?'none':'';sv.textContent=rec.saved?'Saved ✓':'Save to gallery';sv.disabled=!!rec.saved}
 function repTick(dt){const b=ballM.position;let k=1;if(rp.slo&&rp.t>.5&&Math.hypot(b.x-cup.x,b.y-cup.y-1,b.z-cup.z)<3.5)k=.4;
 if(rp.play){rp.t=Math.min(rec.dur,rp.t+dt*rp.sp*k);if(rp.t>=rec.dur)rp.play=false}
 while(rp.ei<rec.ev.length&&rec.ev[rp.ei][0]<=rp.t)fire(rec.ev[rp.ei++]);apply(rp.t);lab()}
@@ -285,9 +288,9 @@ if(c==4)c=rp.t<.9?2:Math.hypot(b.x-cup.x,b.z-cup.z)<6?3:(rp.t/1.6|0)%2?1:0;
 if(rec.win&&rp.t>rec.dur-1){want.set(cup.x-2.5,cup.y+2,cup.z+3);return m}
 if(c==1){want.set(cup.x/2,4,cup.x*.9+10);return[cup.x/2,2,0]}
 if(c==2)want.set(-6,3.4,0);else if(c==3)want.set(cup.x+4,cup.y+2.5,cup.z+4);else want.set(b.x-6,b.y+3.5,b.z+4);return[b.x,b.y,b.z]}
-function startReplay(r){rec=r||recs[recs.length-1];if(!rec)return;clearTimeout(timer);$('travel').style.display='none';$('rbar').style.display='none';marker.visible=false;msg.textContent='';
+function startReplay(r){rec=r||recs[recs.length-1];if(!rec)return;wxFreeze(rec.w);clearTimeout(timer);$('travel').style.display='none';$('rbar').style.display='none';marker.visible=false;msg.textContent='';
 rec.gone.forEach(([,m])=>lvl.add(m));state='replay';Object.assign(rp,{t:0,play:true,ei:0,sp:1});$('rp').style.display='block';$('hud').style.visibility=$('info').style.visibility='hidden';seek();lab()}
-function exitUI(){$('rp').style.display='none';$('hud').style.visibility=$('info').style.visibility='visible'}
+function exitUI(){wxUnfreeze();$('rp').style.display='none';$('hud').style.visibility=$('info').style.visibility='visible'}
 function travelPrompt(k){const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()}
 $('rpBtn').onclick=()=>startReplay();
 $('rctl').onclick=e=>{const d=e.target.dataset;if(d.a=='play'){if(!rp.play&&rp.t>=rec.dur-.01){rp.t=0;seek()}rp.play=!rp.play}
@@ -298,18 +301,140 @@ $('rsl').oninput=e=>{rp.t=e.target.value/1000*rec.dur;seek()};
 let GAL=[];try{GAL=JSON.parse(localStorage.getItem('bonkersGallery'))||[]}catch(e){}
 const saveGal=()=>{try{localStorage.setItem('bonkersGallery',JSON.stringify(GAL));return true}catch(e){return false}};
 function saveGallery(){if(ghost||!rec||rec.saved)return;if(GAL.length>=12){flash('Gallery full! Delete one first','#ff5d73');return}
-GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:rec.dur,ev:rec.ev,gone:rec.gone.map(([t,m])=>[t,rec.om.indexOf(m)]),f:rec.f.map(x=>Math.round(x*100)/100),d:new Date().toLocaleDateString()});
+GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:rec.dur,ev:rec.ev,gone:rec.gone.map(([t,m])=>[t,rec.om.indexOf(m)]),f:rec.f.map(x=>Math.round(x*100)/100),d:new Date().toLocaleDateString(),w:rec.w,bonus:rec.bonus});
 if(!saveGal()){GAL.pop();flash('Could not save','#ff5d73');return}rec.saved=true;flash('Saved to gallery!','#7dffb0');lab()}
-function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b><br>${MAPS[g.map][0]}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
+function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b><br>${MAPS[g.map][0]}${g.w?', '+WXN[g.w.type]:''}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
 let stash=null;
 function playSaved(g){stash={level:S.level,map:S.map||0,bOn:S.bOn,cOn:S.cOn,skin:S.skin};ghost=true;S.level=g.lv;S.bOn=g.cfg.bOn;S.cOn=g.cfg.cOn;S.skin=g.cfg.skin;setMap(g.map);buildCat();reset();
 $('home').style.display='none';$('gal').hidden=true;const om=obs.map(o=>o.m);startReplay({...g,om,gone:g.gone.map(([t,i])=>[t,om[i]])})}
 function endGhost(){exitUI();Object.assign(S,stash);ghost=false;setMap(S.map||0);buildCat();reset();setHome(true);drawGal();$('gal').hidden=false}
 $('galBtn').onclick=()=>{drawGal();$('gal').hidden=false};
 $('gal').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gal').hidden=true;return}if(d.w!==undefined)playSaved(GAL[+d.w]);if(d.d!==undefined){GAL.splice(+d.d,1);saveGal();drawGal()}};
+// ---------- weather ----------
+S.set=Object.assign({dyn:true,rnd:true,fx:2,snd:true,force:'auto'},S.set);
+const WXT=['sunny','windy','rainy','snowy','stormy','foggy'],WXN={sunny:'SUNNY',windy:'WINDY',rainy:'RAINY',snowy:'SNOWY',stormy:'STORMY',foggy:'FOGGY'},WXI={sunny:'☀️',windy:'💨',rainy:'🌧️',snowy:'❄️',stormy:'⛈️',foggy:'🌫️'};
+const WXE={sunny:'Normal gameplay',windy:'Wind pushes the ball in flight',rainy:'Wet, slippery ground',snowy:'Slippery snow, long slides',stormy:'Gusty wind, slippery ground',foggy:'Low visibility'};
+const ALLOW=[WXT,['sunny','windy','foggy'],['sunny','windy','snowy','foggy','stormy'],['sunny'],['sunny','windy','stormy','foggy']],FIXED=['windy','rainy','stormy','snowy','foggy'];
+const WDIR=['tailwind','tailwind from the left','crosswind from the left','headwind from the left','headwind','headwind from the right','crosswind from the right','tailwind from the right'];
+const LK=['wx','wz','rain','snow','fog','dark','storm'],NP=()=>({wx:0,wz:0,rain:0,snow:0,fog:0,dark:0,storm:0,cover:0,seed:1});
+const cur=NP(),tgt=NP(),W={key:undefined,nat:'sunny',type:'sunny',from:'sunny',force:'auto',t:30,seed:1};
+let ballMass=1,gFric=1.2,gDamp=.995,gBnc=1,gWet=0,frozen=false,wSave=null,cupFlag=null,lastHud=0,lastCover=-1,lflash=0,lt=4,boltT=0,thT=-1,aT=0,amb=null;
+const WA={x:0,z:0},groundBase=new R.Color(0xffffff),skyBase=new R.Color(0x8fd3ff),tmpC=new R.Color(),STORMC=new R.Color(0x58616e),FOGC=new R.Color(0xc9d1d8),WHITE=new R.Color(0xffffff),dirv=new R.Vector3(),ctr=new R.Vector3();
+const hemi=scene.children.find(o=>o.isHemisphereLight);
+const trees=scene.children.filter(o=>o.geometry&&o.geometry.type=='ConeGeometry'&&o.geometry.parameters.height===3.5&&o.geometry.parameters.radius===1.6);
+trees.forEach(o=>o.userData.c=o.material.color.clone());
+// --- which weather, and how strong ---
+function mk(type){const r=Math.random,a=r()*6.283,t=NP();
+const ws={sunny:.03*r(),windy:.35+.45*r(),rainy:.1+.2*r(),snowy:.1+.25*r(),stormy:.85+.3*r(),foggy:.06*r()}[type];
+t.wx=Math.cos(a)*ws;t.wz=Math.sin(a)*ws;
+t.rain=type=='rainy'?.55+.3*r():type=='stormy'?1:0;t.snow=type=='snowy'?.5+.5*r():0;
+if(type=='stormy'&&(S.map||0)==2){t.rain=0;t.snow=1}
+t.fog=type=='foggy'?.7+.25*r():type=='stormy'?.15:type=='rainy'?.12:type=='snowy'?.2:0;
+t.dark={sunny:0,windy:.15,rainy:.5,snowy:.35,stormy:.85,foggy:.3}[type];t.storm=type=='stormy'?1:0;return t}
+function wxSetType(type,snap){W.from=W.type;W.type=type;Object.assign(tgt,mk(type));tgt.seed=W.seed;cur.seed=W.seed;if(snap){LK.forEach(n=>cur[n]=tgt[n]);W.from=type}}
+function wxPickType(L){const al=ALLOW[S.map||0];if(S.set.force!='auto')return S.set.force;
+if(L<=3||al.length<2)return 'sunny';
+if(L%5==0){const f=FIXED[(L/5-1)%5];return al.includes(f)?f:(al.find(x=>x!='sunny')||'sunny')}
+if(!S.set.rnd){const c=['sunny','windy','sunny','rainy','windy','snowy','foggy','stormy'][(L-4)%8];return al.includes(c)?c:'sunny'}
+const hard=Math.min(1,(L-3)/30),wt={sunny:3*(1-hard)+.7,windy:1,rainy:1,snowy:.8,stormy:2*hard,foggy:.8},l=al.map(x=>[x,wt[x]]);let r=Math.random()*l.reduce((a,b)=>a+b[1],0);
+for(const[x,w]of l){if((r-=w)<=0)return x}return 'sunny'}
+function wxNext(t){const al=ALLOW[S.map||0],m={sunny:['windy','foggy','rainy','windy'],windy:['sunny','stormy','rainy','sunny'],rainy:['stormy','sunny','foggy','windy'],stormy:['rainy','windy','rainy'],snowy:['snowy','foggy','sunny','windy'],foggy:['sunny','rainy','windy']}[t].filter(x=>al.includes(x));return m.length?m[Math.random()*m.length|0]:null}
+// picks new weather only when the level or map changes, never on a plain shot reset (so it cannot be re-rolled for bonuses)
+function wxCheck(){if(ghost||state=='replay')return;const key=S.level+'|'+(S.map||0);
+if(W.key!==key){const first=W.key===undefined;W.key=key;W.seed=Math.random()*100;W.nat=wxPickType(S.level);W.force=S.set.force;W.t=20+Math.random()*25;wxSetType(W.force!='auto'?W.force:W.nat,first);return}
+if(W.force!==S.set.force){W.force=S.set.force;wxSetType(W.force!='auto'?W.force:W.nat,false)}}
+function wxTick(dt){const L=S.level;
+if(S.set.dyn&&S.set.force=='auto'&&!home&&L>3&&L%5!=0&&ALLOW[S.map||0].length>1){W.t-=dt;if(W.t<=0){W.t=25+Math.random()*30;const n=wxNext(W.type);if(n)wxSetType(n,false)}}
+const k=1-Math.exp(-dt/2.5);LK.forEach(n=>cur[n]+=(tgt[n]-cur[n])*k);
+cur.cover=Math.min(1,Math.max(0,cur.cover+(cur.snow>.05?cur.snow*.02:-.012)*dt))}
+function wxBonusPct(){if(S.set.force!='auto'||ghost)return 0;const s=Math.hypot(cur.wx,cur.wz);let b=Math.max(0,s-.25)*.4+cur.rain*.15+cur.snow*.15+cur.fog*.12+cur.storm*.2;if(S.level>=5&&S.level%5==0&&b>.05)b+=.2;return Math.min(75,Math.round(b*20)*5)}
+// --- physics ---
+function windAcc(T){const s=Math.hypot(cur.wx,cur.wz);if(s<.02){WA.x=WA.z=0;return}
+const gA=.12+.55*cur.storm,k=cur.seed,g=1+gA*(.55*Math.sin(1.7*T+k)+.35*Math.sin(3.9*T+2*k)),r=gA*.6*Math.sin(1.1*T+3*k),c=Math.cos(r),sn=Math.sin(r),ux=cur.wx/s,uz=cur.wz/s,a=Math.min(2.4,1.6*s*g)/ballMass;
+WA.x=(ux*c-uz*sn)*a;WA.z=(ux*sn+uz*c)*a}
+function wxLaunch(){const wet=Math.min(1,cur.rain*1.25),sn=Math.max(cur.snow,cur.cover*.8),fm=Math.max(.22,1-.55*wet-.7*sn);
+ballMass=(B(2)?2.2:1)+(B(4)?.15:0)+(B(5)?.2:0)+(B(7)?.1:0)+(B(8)?.3:0);
+gWet=wet;gFric=1.2*fm;gDamp=1-.005*fm;gBnc=1-.12*wet-.18*sn;
+rec.w=Object.assign({type:W.type},cur);rec.bonus=wxBonusPct()}
+// replays show the weather the shot was fired in
+function wxFreeze(w){if(!w||frozen)return;frozen=true;wSave=Object.assign({},cur);Object.assign(cur,w)}
+function wxUnfreeze(){if(!frozen)return;Object.assign(cur,wSave);frozen=false}
+// --- particles (all motion on the GPU, one draw call each, fixed buffers so nothing leaks) ---
+const uT={value:0},uC={value:ctr},PX=Math.min(devicePixelRatio||1,2);
+const BOX='vec3 S=vec3(60.,30.,60.);';
+function mkRand(n,k){const a=new Float32Array(n*k);for(let i=0;i<n;i++){a[i*k]=Math.random()*60;a[i*k+1]=Math.random()*30;a[i*k+2]=Math.random()*60;a[i*k+3]=Math.random()}return a}
+const MAXR=3500,MAXS=3000,MAXP=260;
+const w_rg=new R.BufferGeometry(),w_rp=new Float32Array(MAXR*6),w_ra=new Float32Array(MAXR*8),w_rr=mkRand(MAXR,4);
+for(let i=0;i<MAXR;i++)for(let e=0;e<2;e++){const k=i*2+e;w_rp[k*3]=e;for(let j=0;j<4;j++)w_ra[k*4+j]=w_rr[i*4+j]}
+w_rg.setAttribute('position',new R.BufferAttribute(w_rp,3));w_rg.setAttribute('aP',new R.BufferAttribute(w_ra,4));
+const rainU={uT,uC,uA:{value:0},uV:{value:new R.Vector3(0,-34,0)}};
+const rainL=new R.LineSegments(w_rg,new R.ShaderMaterial({transparent:true,depthWrite:false,uniforms:rainU,
+vertexShader:'attribute vec4 aP;uniform float uT,uA;uniform vec3 uC,uV;varying float vA;void main(){'+BOX+'vec3 p=aP.xyz+uV*uT;p=mod(p-uC+S*.5,S)-S*.5+uC;p-=uV*.012*position.x;vA=(aP.w<uA)?.5*(1.-position.x*.7):0.;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
+fragmentShader:'varying float vA;void main(){if(vA<=0.)discard;gl_FragColor=vec4(.75,.85,.95,vA);}'}));
+const w_sg=new R.BufferGeometry();w_sg.setAttribute('position',new R.BufferAttribute(new Float32Array(MAXS*3),3));w_sg.setAttribute('aP',new R.BufferAttribute(mkRand(MAXS,4),4));
+const snowU={uT,uC,uA:{value:0},uW:{value:new R.Vector2()},uPx:{value:PX}};
+const snowP=new R.Points(w_sg,new R.ShaderMaterial({transparent:true,depthWrite:false,uniforms:snowU,
+vertexShader:'attribute vec4 aP;uniform float uT,uA,uPx;uniform vec3 uC;uniform vec2 uW;varying float vV;void main(){'+BOX+'vec3 p=aP.xyz+vec3(uW.x,-2.4-aP.w*1.4,uW.y)*uT;p=mod(p-uC+S*.5,S)-S*.5+uC;p+=vec3(sin(uT*.8+aP.w*40.),0.,cos(uT*.7+aP.w*30.))*.7;vV=(aP.w<uA)?1.:0.;vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=vV>0.?clamp(uPx*(.7+aP.w)*26./(-mv.z),1.,10.):0.;}',
+fragmentShader:'varying float vV;void main(){if(vV<.5)discard;float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;gl_FragColor=vec4(1.,1.,1.,.9*(1.-d*d));}'}));
+const w_pg=new R.BufferGeometry();w_pg.setAttribute('position',new R.BufferAttribute(new Float32Array(MAXP*3),3));w_pg.setAttribute('aP',new R.BufferAttribute(mkRand(MAXP,4),4));
+const splU={uT,uC,uA:{value:0},uPx:{value:PX}};
+const splP=new R.Points(w_pg,new R.ShaderMaterial({transparent:true,depthWrite:false,uniforms:splU,
+vertexShader:'attribute vec4 aP;uniform float uT,uA,uPx;uniform vec3 uC;varying float vPh;varying float vV;void main(){vec3 o=vec3(uC.x,0.,uC.z);vec3 p=vec3(aP.x,0.,aP.z)-o;p=mod(p+vec3(30.,0.,30.),vec3(60.,1.,60.))-vec3(30.,0.,30.)+o;p.y=.04;float ph=fract(uT*(1.3+aP.w)+aP.w*13.);vPh=ph;vV=(fract(aP.w*7.31)<uA)?1.:0.;vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=vV>0.?clamp(uPx*(.3+ph)*34./(-mv.z),1.,40.):0.;}',
+fragmentShader:'varying float vPh;varying float vV;void main(){if(vV<.5)discard;float d=length(gl_PointCoord-.5)*2.;float r=smoothstep(.14,.0,abs(d-vPh))*(1.-vPh);if(r<.02)discard;gl_FragColor=vec4(.8,.9,1.,r*.8);}'}));
+for(const o of[rainL,snowP,splP]){o.frustumCulled=false;o.visible=false;o.renderOrder=3;scene.add(o)}
+// puddles and a snow layer
+const pudM=new R.MeshBasicMaterial({color:0x7fb2dd,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),puddles=[];
+for(let i=0;i<16;i++){const m=new R.Mesh(new R.CircleGeometry(.6+Math.random()*1.6,20),pudM);m.rotation.x=-Math.PI/2;m.position.set(-4+Math.random()*50,.025,(i%2?1:-1)*(3+Math.random()*14));m.visible=false;scene.add(m);puddles.push(m)}
+const snowL=new R.Mesh(new R.PlaneGeometry(400,400),new R.MeshBasicMaterial({color:0xf4f8ff,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+snowL.rotation.x=-Math.PI/2;snowL.position.set(60,.012,0);snowL.visible=false;scene.add(snowL);
+// lightning (visual and sound only, never harmful)
+const boltG=new R.BufferGeometry();boltG.setAttribute('position',new R.BufferAttribute(new Float32Array(48),3));
+const bolt=new R.Line(boltG,new R.LineBasicMaterial({color:0xeef4ff,fog:false}));bolt.frustumCulled=false;bolt.visible=false;scene.add(bolt);
+function strike(){cam.getWorldDirection(dirv);let x=cam.position.x+dirv.x*(30+Math.random()*50)-dirv.z*(Math.random()*50-25),z=cam.position.z+dirv.z*(30+Math.random()*50)+dirv.x*(Math.random()*50-25);
+const a=boltG.attributes.position.array;for(let i=0;i<16;i++){x+=(Math.random()-.5)*3;z+=(Math.random()-.5)*3;a[i*3]=x;a[i*3+1]=60*(1-i/15);a[i*3+2]=z}
+boltG.attributes.position.needsUpdate=true;bolt.visible=true;boltT=.2;lflash=1;thT=.5+Math.random()*2}
+function thunder(){if(!ac||!S.set.snd)return;const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=220;const g=ac.createGain();g.gain.value=.5;src.connect(f).connect(g).connect(ac.destination);src.start()}
+function ambInit(){if(amb||!ac)return;const mkN=(fq,type)=>{const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+const src=ac.createBufferSource();src.buffer=b;src.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=fq;const g=ac.createGain();g.gain.value=0;src.connect(fl).connect(g).connect(ac.destination);src.start();return{g,fl}};
+amb={wind:mkN(400,'lowpass'),rain:mkN(3500,'highpass')}}
+// --- HUD ---
+function wxHud(){const s=Math.hypot(cur.wx,cur.wz),kmh=Math.round(s*45),ux=cur.wx/(s||1),uz=cur.wz/(s||1),an=Math.atan2(uz,ux);
+const tx=s<.08?'Calm wind':(s<.3?'Light':s<.6?'Moderate':s<.9?'Strong':'Very strong')+' wind, '+kmh+' km/h, '+WDIR[((Math.round(an/.7854)%8)+8)%8];
+const tr=W.from!=W.type&&(Math.abs(cur.rain-tgt.rain)+Math.abs(cur.snow-tgt.snow)+Math.abs(cur.fog-tgt.fog)+Math.hypot(cur.wx-tgt.wx,cur.wz-tgt.wz))>.12,nm=tr?WXN[W.from]+' \u2192 '+WXN[W.type]:WXN[W.type];
+const pct=(state=='fly'||state=='done')&&rec&&rec.bonus!==undefined?rec.bonus:wxBonusPct(),ch=S.level>=5&&S.level%5==0&&S.set.force=='auto';
+$('wx').innerHTML=WXI[W.type]+' <b>'+nm+'</b> \u2013 '+tx+(s<.08?'':' <span style="display:inline-block;transform:rotate('+Math.round(an*57.3)+'deg)">\u2b06</span>')+'<br><small>'+WXE[W.type]+(ch?' | WEATHER CHALLENGE':'')+(S.set.force!='auto'?' | Test weather, no bonus':pct?' | Weather bonus +'+pct+'%':'')+'</small>'}
+// --- per frame ---
+function wxRender(now,dt){if(!frozen&&state!='fly')wxTick(dt);
+const t=(now/1000)%5000,fx=S.set.fx,s=Math.hypot(cur.wx,cur.wz),ux=s>.03?cur.wx/s:1,uz=s>.03?cur.wz/s:0,wet=Math.min(1,cur.rain*1.25);
+tmpC.copy(skyBase).lerp(STORMC,cur.dark*.85).lerp(FOGC,cur.fog*.65);scene.background.copy(tmpC);scene.fog.color.copy(tmpC);
+scene.fog.near=Math.max(4,60*(1-cur.fog*.93));scene.fog.far=Math.max(40,180*(1-cur.fog*.8));
+if(cur.storm>.4&&fx>0){lt-=dt;if(lt<=0){lt=3+Math.random()*8;strike()}}
+lflash=Math.max(0,lflash-dt*3);if(boltT>0){boltT-=dt;if(boltT<=0)bolt.visible=false}if(thT>0){thT-=dt;if(thT<=0)thunder()}
+$('fl').style.opacity=lflash*.4;
+if(hemi)hemi.intensity=.75*(1-.4*cur.dark)+lflash*1.6;sun.intensity=.8*(1-.7*cur.dark)+lflash*.6;
+ground.material.color.copy(groundBase).multiplyScalar(1-.3*wet);ground.material.roughness=.7-.4*wet;
+pudM.opacity=wet*.55;const pv=wet>.02&&fx>0;puddles.forEach(m=>m.visible=pv);
+snowL.visible=cur.cover>.02&&fx>0;snowL.material.opacity=cur.cover*.85;
+if(Math.abs(cur.cover-lastCover)>.01){lastCover=cur.cover;trees.forEach(o=>o.material.color.copy(o.userData.c).lerp(WHITE,cur.cover*.75))}
+cam.getWorldDirection(dirv);ctr.set(cam.position.x+dirv.x*16,12,cam.position.z+dirv.z*16);uT.value=t;
+rainL.visible=fx>0&&cur.rain>.02;if(rainL.visible){rainU.uA.value=cur.rain;rainU.uV.value.set(cur.wx*10,-34,cur.wz*10);w_rg.setDrawRange(0,[0,700,1800,3500][fx]*2)}
+snowP.visible=fx>0&&cur.snow>.02;if(snowP.visible){snowU.uA.value=cur.snow;snowU.uW.value.set(cur.wx*4,cur.wz*4);w_sg.setDrawRange(0,[0,500,1400,3000][fx])}
+splP.visible=fx>1&&cur.rain>.02;if(splP.visible){splU.uA.value=cur.rain;w_pg.setDrawRange(0,[0,0,100,260][fx])}
+const lean=.09*Math.min(1,s);trees.forEach((o,i)=>{const j=Math.sin(t*1.3+i)*(.01+.03*Math.min(1,s));o.rotation.x=uz*lean+j;o.rotation.z=-ux*lean+j})
+if(cupFlag){cupFlag.position.set(cup.x+cup.r+.3+ux*.45,cup.y+2.75,cup.z+uz*.45);cupFlag.rotation.y=-Math.atan2(uz,ux)+Math.sin(t*7)*.18*Math.min(1,s*1.5)}
+if(ac){if(S.set.snd){ambInit();aT+=dt;if(aT>.2){aT=0;const c=ac.currentTime,q=home?0:1;amb.wind.g.gain.setTargetAtTime(q*Math.min(.1,s*.08+cur.storm*.03),c,.4);amb.wind.fl.frequency.setTargetAtTime(250+s*500,c,.4);amb.rain.g.gain.setTargetAtTime(q*(cur.rain*.045+cur.snow*.008),c,.4)}}else if(amb){amb.wind.g.gain.value=0;amb.rain.g.gain.value=0}}
+if(now-lastHud>250){lastHud=now;wxHud()}}
+// --- settings ---
+const SQ=['Off','Low','Medium','High'],FORCE=['auto',...WXT];
+function drawSet(){const o=(k,t,d,v)=>`<div class="item"><b>${t}</b><br>${d}<br><button data-k="${k}">${v}</button></div>`;
+$('set').innerHTML='<button data-x>Close settings</button><h2>Weather settings</h2><div class="grid">'+o('dyn','Dynamic weather','Weather can change during a level.',S.set.dyn?'ON':'OFF')+o('rnd','Random weather','Off means the same fixed weather every time you reach a level.',S.set.rnd?'ON':'OFF')+o('fx','Effects quality','Rain, snow, splashes and lightning.',SQ[S.set.fx])+o('snd','Weather sounds','Wind, rain and thunder.',S.set.snd?'ON':'OFF')+o('force','Test weather','Forces one weather type. No bonus money while it is on.',S.set.force=='auto'?'Auto':WXN[S.set.force])+'</div>'}
+$('set').onclick=e=>{const d=e.target.dataset;if('x' in d){$('set').hidden=true;return}const k=d.k;if(!k)return;
+if(k=='fx')S.set.fx=(S.set.fx+1)%4;else if(k=='force'){S.set.force=FORCE[(FORCE.indexOf(S.set.force)+1)%FORCE.length];wxCheck()}else S.set[k]=!S.set[k];save();drawSet()};
+$('setBtn').onclick=$('wx').onclick=()=>{drawSet();$('set').hidden=false};
 // ---------- home ----------
 let home=true,sure=false;
-function setHome(v){$('maps').hidden=true;$('gal').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank';drawMaps()}
+function setHome(v){$('maps').hidden=true;$('gal').hidden=true;$('set').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank';drawMaps()}
 $('mapsBtn').onclick=()=>$('maps').hidden=false;
 $('maps').onclick=e=>{if('x' in e.target.dataset){$('maps').hidden=true;return}const i=e.target.dataset.m;if(i===undefined)return;setMap(+i);reset();setHome(true)};
 $('play').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();setHome(false);beep(523,.15)};
@@ -337,6 +462,6 @@ else if(over){want.set(cup.x/2,cup.x*.55+8,cup.x*.6+8);tgt=[cup.x/2,0,0]}
 else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
 else{want.set(-7,4.8,0);tgt=[Math.min(cup.x,14),1,0]}
 cam.position.lerp(want,.06);look.lerp(new R.Vector3(...tgt),.1);cam.lookAt(look);
-ren.render(scene,cam);requestAnimationFrame(frame)}
+wxRender(now,dt);ren.render(scene,cam);requestAnimationFrame(frame)}
 setMap(Math.min(S.map||0,unlocked()-1));onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
 </script></body></html>
