@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ballistic Bonkers</title>
+<meta name="claude:search" content="Ballistic Bonkers is a 3D physics catapult game. Drag to aim, fling a ball into a cup, earn money and buy silly balls, catapults and skins. Bright cartoon outdoor style.">
+<style>
+:root{--ink:#2b1d4e;--card:#fff6d8;--pop:#ff5d73;--go:#1f9d68;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#fff1c9;--card:#2d2350}}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#8fd3ff;color:var(--ink);font:600 15px "Trebuchet MS",sans-serif;user-select:none}
+canvas{display:block;touch-action:none}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:7px 12px}
+#hud{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+#info{position:fixed;left:10px;bottom:10px;max-width:70%}
+#pw{width:180px;height:12px;border:2px solid var(--ink);border-radius:9px;margin-top:5px;overflow:hidden}
+#pw i{display:block;height:100%;width:0;background:var(--pop)}
+#msg{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:40px;color:#fff;text-shadow:0 4px 0 #2b1d4e;pointer-events:none}
+#shop{position:fixed;inset:60px 8% 30px;overflow:auto;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.item{border:2px solid var(--ink);border-radius:10px;padding:8px;font-weight:400}
+.dot{width:38px;height:38px;border-radius:50%;font-size:24px;display:grid;place-items:center}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6vh 12px;background:linear-gradient(#2b1d4ecc,#2b1d4e00 40%,#2b1d4e00 65%,#2b1d4ecc);color:#fff;text-align:center}
+#home h1{font:900 clamp(40px,9vw,96px)/1 Impact,"Arial Black",sans-serif;margin:0 0 8px;color:#ffd23f;text-shadow:0 6px 0 #2b1d4e;transform:rotate(-3deg)}
+#home button{margin:5px;font-size:18px}#home #play{font-size:30px;padding:10px 48px;background:#ff5d73;color:#fff}
+#shop{z-index:2}
+</style></head><body>
+<div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
+<div id="msg"></div>
+<div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S changes arc. Space fires jets.</div><div id="pw"><i></i></div></div>
+<div id="home"><div><h1>Ballistic Bonkers</h1>Fling it. Sink it. Bolt more nonsense onto it.</div>
+<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button>
+<p>Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div></div>
+<div class="box" id="shop"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---------- data ----------
+const BALLS=[ // name, price, colour, speed, bounce, description
+['Wooden Ball',0,0xb7793f,1,.5,'Honest, round, average.'],
+['Rubber Coating',15,0xff4f64,1,.75,'Bounces higher. One coating at a time.'],
+['Iron Core',30,0x9aa4b2,.95,.12,'Lands dead. One coating at a time.'],
+['Super Bouncy Coating',50,0x42e66c,1,.92,'Wild bounce. One coating at a time.'],
+['Rocket Booster',100,0xf2f2f2,1,.5,'Automatic mid-flight boost.'],
+['Jet Thrusters',250,0x3f7cff,1,.5,'Hold Space to thrust.'],
+['Explosive Cap',500,0x222222,1,.5,'First impact blasts obstacles away.'],
+['Magnet',750,0xd4202a,1,.5,'Pulls towards the metal cup.'],
+['Black Hole Core',1500,0x2a0a45,1,.5,'Huge pull. Ignores obstacles.'],
+['Gold Plating',2500,0xffc928,1,.5,'Does nothing, expensively.']];
+const CATS=[ // name, price, colour, power, description
+['Wooden Catapult',0,0x8a5a2b,1,'Creaks with pride.'],
+['Reinforced Beams',20,0x6b3f1c,1.15,'+15% power.'],
+['Metal Frame',60,0x8d99a6,1.1,'+10% power, steel frame.'],
+['Double Springs',120,0x2e9e8f,1.15,'+15% power.'],
+['Hydraulic Pistons',200,0xf2b01e,1.1,'+10% power, longer aim guide.'],
+['Rocket Boosters',400,0xd93a3a,1.15,'+15% power.'],
+['Auto Loader',600,0x4666d9,1,'Reloads much faster.'],
+['Giant Counterweight',1000,0x444a55,1.2,'+20% power.'],
+['Experimental Reactor',2000,0x9b35d6,1.25,'+25% power, wobbles by 6%.']];
+const SKINS=[['No skin',0,'⚪'],['Giant Potato',10,'🥔',0xb08a55],['Cheese Wheel',25,'🧀',0xffd23f],['Watermelon',40,'🍉',0x2f8f3a],['Rubber Duck',60,'🦆',0xffe135],['Sunglasses Ball',80,'😎',0xffcc33],['Googly Bowling Ball',120,'👀',0x1d2a6b],['Tiny Planet',300,'🪐',0x3d8bd9]];
+// ---------- save ----------
+let S={level:1,money:0,balls:[0],cats:[0],skins:[0],ball:0,cat:0,skin:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bonkers')))}catch(e){}
+S.bOn=S.bOn||(S.ball?[S.ball]:[]);S.cOn=S.cOn||(S.cat?[S.cat]:[]);
+const B=i=>S.bOn.includes(i),C=i=>S.cOn.includes(i),power=()=>S.cOn.reduce((a,i)=>a*CATS[i][3],1);
+const save=()=>{try{localStorage.setItem('bonkers',JSON.stringify(S))}catch(e){}};
+// ---------- sound ----------
+let ac;
+function beep(f,d=.12,t='square',w=0,to=f){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
+// ---------- world ----------
+const R=THREE,scene=new R.Scene(),cam=new R.PerspectiveCamera(55,1,.1,500),ren=new R.WebGLRenderer({antialias:true});
+ren.shadowMap.enabled=true;ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(ren.domElement);
+scene.background=new R.Color(0x8fd3ff);scene.fog=new R.Fog(0x8fd3ff,60,180);
+scene.add(new R.HemisphereLight(0xffffff,0x4a7a3a,.75));
+const sun=new R.DirectionalLight(0xfff0cc,.8);sun.position.set(-10,30,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:40,bottom:-40});scene.add(sun);
+const mat=(c,o={})=>new R.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o));
+function mesh(g,m,x=0,y=0,z=0,p=scene){const n=new R.Mesh(g,m.isMaterial?m:mat(m));n.position.set(x,y,z);n.castShadow=n.receiveShadow=true;p.add(n);return n}
+const box=(a,b,c)=>new R.BoxGeometry(a,b,c),ball3=r=>new R.SphereGeometry(r,24,16),cyl=(a,b,h,o)=>new R.CylinderGeometry(a,b,h,32,1,o);
+const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d');
+cx.fillStyle='#62b84a';cx.fillRect(0,0,128,128);for(let i=0;i<900;i++){cx.fillStyle=i%2?'#57a840':'#72c957';cx.fillRect(Math.random()*128,Math.random()*128,2,4)}
+const tx=new R.CanvasTexture(cv);tx.wrapS=tx.wrapT=R.RepeatWrapping;tx.repeat.set(60,60);
+mesh(new R.PlaneGeometry(400,400),mat(0xffffff,{map:tx})).rotation.x=-Math.PI/2;
+for(let i=0;i<5;i++)mesh(box(.55,.3,4),0xa8743f,-1.6+i*.6,.15,0);
+for(let i=0;i<70;i++){const x=Math.random()*130-30,z=(i%2?1:-1)*(12+Math.random()*30);mesh(cyl(.25,.4,2),0x6e4626,x,1,z);mesh(new R.ConeGeometry(1.6,3.5,8),0x2f7d45,x,3.5,z)}
+for(let i=0;i<12;i++){const c=new R.Group();scene.add(c);c.position.set(Math.random()*160-30,22+Math.random()*10,Math.random()*140-70);for(let j=0;j<3;j++)mesh(ball3(2+Math.random()),mat(0xffffff,{emissive:0x666666}),j*2.4,0,0,c).castShadow=false}
+// ---------- catapult, ball ----------
+let catG,arm,ballM,swing=0;
+const wc=document.createElement('canvas');wc.width=wc.height=128;const wg=wc.getContext('2d');
+wg.fillStyle='#fff';wg.fillRect(0,0,128,128);
+for(let i=0;i<150;i++){wg.fillStyle=`rgba(70,35,10,${.08+Math.random()*.3})`;wg.fillRect(Math.random()*128,Math.random()*128,1+Math.random()*2,20+Math.random()*60)}
+const grain=new R.CanvasTexture(wc);
+function buildCat(){if(catG)scene.remove(catG);catG=new R.Group();scene.add(catG);
+const wood=C(2)?mat(0x8d99a6,{metalness:.7,roughness:.4}):mat(C(1)?0x7a4a22:0xa9713a,{map:grain,roughness:.9});
+const iron=mat(0x34363c,{metalness:.8,roughness:.45}),rope=mat(0xc9ad78,{roughness:1});
+const add=(g,m,x,y,z,rz=0,p=catG)=>{const n=mesh(g,m,x,y,z,p);n.rotation.z=rz;return n};
+const beam=(x1,y1,x2,y2,z,t=.2)=>add(box(Math.hypot(x2-x1,y2-y1),t,t),wood,(x1+x2)/2,(y1+y2)/2,z,Math.atan2(y2-y1,x2-x1));
+const axle=(r,len,m,x,y,z=0)=>{const n=add(cyl(r,r,len),m,x,y,z);n.rotation.x=Math.PI/2;return n};
+for(const z of[-.75,.75]){beam(-1.5,.55,1.9,.55,z,.28);beam(1.35,.6,1.35,1.8,z,.24);beam(.35,.65,1.3,1.5,z);beam(1.9,.65,1.4,1.5,z);
+for(const x of[-1.1,.6,1.35])add(box(.1,.32,.32),iron,x,.55,z);
+for(const x of[-1.1,1.5]){const w=z*1.35;add(new R.TorusGeometry(.38,.08,8,24),wood,x,.45,w);add(new R.TorusGeometry(.47,.025,6,24),iron,x,.45,w);
+for(let i=0;i<4;i++)add(box(.74,.07,.07),wood,x,.45,w,i*Math.PI/4);axle(.11,.2,iron,x,.45,w)}
+for(const y of[.6,1.75])for(const d of[-.07,.07])add(ball3(.04),iron,1.35+d,y,z+Math.sign(z)*.14)}
+for(const x of[-1.4,-.2,1.8])add(box(.22,.2,1.7),wood,x,.55,0);
+axle(.14,1.9,wood,1.35,1.68);axle(.2,.5,rope,1.35,1.68);
+axle(.17,1.6,rope,1,.7);for(const z of[-.55,-.3,.3,.55])add(new R.TorusGeometry(.18,.04,8,20),rope,1,.7,z);
+for(const z of[-.9,.9])axle(.3,.12,iron,1,.7,z);
+axle(.13,1.8,wood,-1.2,.85);axle(.17,.4,rope,-1.2,.85);
+for(const z of[-1,1])for(let i=0;i<3;i++)add(box(.06,.7,.06),iron,-1.2,.85,z*.95,i*1.05);
+beam(-1.2,.95,-.35,1.15,0,.035);
+arm=new R.Group();arm.position.set(1,.7,0);catG.add(arm);arm.rotation.z=.93;
+add(cyl(.07,.12,1.2),wood,0,.55,0,0,arm);
+for(const y of[.25,.65,1])add(cyl(.125,.125,.07),iron,0,y,0,0,arm);
+const cupG=new R.Group();cupG.position.set(0,1.25,0);cupG.rotation.z=-.93;arm.add(cupG);
+add(new R.SphereGeometry(.31,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),mat(C(2)?0x555a63:0x6b4320,{side:R.DoubleSide,map:grain}),0,.15,0,0,cupG);
+add(new R.TorusGeometry(.31,.03,8,28),iron,0,.15,0,0,cupG).rotation.x=Math.PI/2;
+if(C(1))for(const z of[-.75,.75]){beam(-.6,.6,.45,1.1,z,.14);add(box(3.5,.06,.31),iron,.2,.71,z)}
+if(C(3))for(const z of[-.45,.45])for(let i=0;i<8;i++)add(new R.TorusGeometry(.13,.03,6,16),iron,1.75-i*.04,.75+i*.11,z).rotation.x=1.57;
+if(C(4))for(const z of[-.5,.5]){add(cyl(.11,.11,.8),iron,.1,.85,z,-1);add(cyl(.06,.06,.8),mat(0xf2b01e,{metalness:.6}),.5,1.1,z,-1)}
+if(C(5))for(const z of[-1.15,1.15]){add(cyl(.18,.24,.9),mat(0xd93a3a),.2,.95,z,-1.57);add(new R.ConeGeometry(.18,.35,12),iron,.82,.95,z,-1.57);add(new R.ConeGeometry(.16,.5,10),mat(0xff7a1a,{emissive:0xff5500}),-.5,.95,z,1.57)}
+if(C(6)){add(box(.7,.5,.45),mat(0x4666d9),-.5,.95,-.65);for(let i=0;i<3;i++)add(ball3(.18),mat(0xb7793f),-.7+i*.22,1.35,-.65)}
+if(C(7)){add(box(.8,.8,.8),iron,2.1,1.1,0);beam(1.35,1.7,2.1,1.5,0,.07)}
+if(C(8))add(ball3(.25),mat(0x9b35d6,{emissive:0x7a1fb0}),1.35,2.05,0)}
+function buildBall(){if(ballM)scene.remove(ballM);const k=S.skin,c=k?SKINS[k][3]:BALLS[[9,3,1,2].find(B)||0][2];
+ballM=mesh(ball3(.25),mat(c,{metalness:!k&&(B(2)||B(9))?.85:0,roughness:.35}));
+const add=(g,col,x,y,z)=>mesh(g,col,x,y,z,ballM);
+if(k==1)ballM.scale.set(1.25,.9,.95);
+if(k==2){ballM.geometry=cyl(.27,.27,.3);ballM.rotation.x=1.57}
+if(k==3)for(let i=0;i<5;i++)add(new R.TorusGeometry(.252,.015,6,32),0x14501e,0,0,0).rotation.y=i*.63;
+if(k==4){add(ball3(.17),c,.14,.27,0);add(box(.16,.07,.14),0xff7a00,.33,.26,0)}
+if(k==5)for(const z of[-.09,.09])add(box(.05,.09,.14),0x111111,-.24,.06,z);
+if(k==6)for(const z of[-.1,.1]){add(ball3(.09),0xffffff,-.2,.1,z);add(ball3(.04),0x000000,-.28,.09,z)}
+if(k==7)add(new R.TorusGeometry(.42,.035,8,40),0xf0d9a0,0,0,0).rotation.x=1.3;
+if(B(4))add(cyl(.08,.1,.35),0xff5522,-.28,0,0).rotation.z=1.57;
+if(B(6))add(cyl(.05,.14,.14),0xd4202a,0,.27,0);
+if(B(7))add(new R.TorusGeometry(.11,.04,8,20,Math.PI),0xd4202a,.28,0,0).rotation.z=-1.57;
+if(B(8))add(new R.TorusGeometry(.36,.04,8,32),0x9b35d6,0,0,0).rotation.x=1.9;
+if(B(5))for(const z of[-.27,.27])add(cyl(.07,.09,.3),0x777788,-.05,0,z).rotation.z=1.57}
+// ---------- level ----------
+let lvl=new R.Group(),cup,obs=[];scene.add(lvl);
+function buildLevel(){scene.remove(lvl);lvl=new R.Group();scene.add(lvl);obs=[];const L=S.level,d=Math.min(6+2.2*(L-1),40);
+cup={x:d,z:L<3?0:((L*37)%7-3)*.7,y:L>=7&&(L==7||L%3==1)?2:0,r:L==8||(L>10&&L%4==0)?.55:L<3?1:.8,h:.9};
+if(cup.y)mesh(cyl(1.3,1.5,cup.y),0x9a8a78,cup.x,cup.y/2,cup.z,lvl);
+const tin=mat(0xd9e2ea,{metalness:.7,roughness:.3,side:R.DoubleSide});
+mesh(cyl(cup.r,cup.r,cup.h,true),tin,cup.x,cup.y+cup.h/2,cup.z,lvl);
+mesh(new R.TorusGeometry(cup.r,.07,8,40),0xff5d73,cup.x,cup.y+cup.h,cup.z,lvl).rotation.x=1.57;
+mesh(cyl(.04,.04,3),0xffffff,cup.x+cup.r+.3,cup.y+1.5,cup.z,lvl);mesh(box(.9,.5,.05),0xff5d73,cup.x+cup.r+.75,cup.y+2.75,cup.z,lvl);
+const wall=(f,h,z,w,mv)=>{const o={x:d*f,y:h/2,z,sx:.3,sy:h/2,sz:w/2,mv};o.m=mesh(box(.6,h,w),0xc96b3c,o.x,o.y,z,lvl);obs.push(o)};
+if(L==4||(L>10&&L%5==0))wall(.55,1.4,cup.z/2,2.5);
+if(L==6||(L>10&&L%5==1)){wall(.4,1.2,-.8,2);wall(.7,2,cup.z+.8,1.8)}
+if(L==9||L==10||(L>10&&L%5==3))wall(.65,2.2,0,2,1)}
+// ---------- shot ----------
+const P=new R.Vector3(),V=new R.Vector3(),start=new R.Vector3(0,1.6,0);
+let state='aim',T=0,still=0,inCup=0,hit=false,drag=null,aim={p:0,yaw:0},el=45,thrust=false,over=false,fly=0;
+const marker=mesh(new R.TorusGeometry(.45,.07,8,30),0xff2244);marker.rotation.x=1.57;marker.visible=false;
+const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x888888})));
+const bits=[];
+function puff(p,c,n=1,s=2){for(let i=0;i<n;i++){if(bits.length>250)return;const m=new R.Mesh(box(.09,.09,.09),new R.MeshBasicMaterial({color:c}));m.position.copy(p);scene.add(m);bits.push({m,t:.9,v:new R.Vector3((Math.random()-.5)*s,Math.random()*s,(Math.random()-.5)*s)})}}
+const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
+let timer;function reset(){clearTimeout(timer);state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();ui()}
+function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);V.copy(v);state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
+function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=BALLS[[3,1,2].find(B)||0][4];
+V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:.995);V.addScaledVector(n,-vn*(vn<-1?e:0));
+if(vn<-2){beep(120+Math.random()*80,.07,'triangle');puff(P,0xd9c28a,6);ballM.scale.y=.7;
+if(!hit){hit=true;marker.position.set(P.x,P.y-.2,P.z);marker.visible=true;
+if(B(6)){puff(P,0xff8a00,60,9);beep(90,.4,'sawtooth',0,30);obs=obs.filter(o=>{if(P.distanceTo(o.m.position)<6){lvl.remove(o.m);return false}return true})}}}}
+function step(h){T+=h;const mouth=new R.Vector3(cup.x,cup.y+cup.h+.2,cup.z),to=mouth.sub(P),d=to.length();
+V.y-=9.8*h;
+if(B(4)&&T>.35&&T<.75&&!hit){V.addScaledVector(V.clone().normalize(),6*h);puff(P,0xff8a00)}
+if(B(5)&&thrust&&fly<.7){fly+=h;V.x+=7*h;V.y+=5*h;puff(P,0x8fd8ff)}
+if(B(7)&&d<4)V.addScaledVector(to.normalize(),9*h);
+if(B(8)&&d<7){V.addScaledVector(to.normalize(),16*h);V.multiplyScalar(1-.8*h);puff(P,0x9b35d6,1,5)}
+P.addScaledVector(V,h);
+if(P.y<.25){P.y=.25;bounce(0,1,0);V.x*=1-1.2*h;V.z*=1-1.2*h}
+if(!B(8))for(const o of obs){const dx=P.x-Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),dy=P.y-Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),dz=P.z-Math.max(o.m.position.z-o.sz,Math.min(P.z,o.m.position.z+o.sz)),l=Math.hypot(dx,dy,dz);
+if(l<.25&&l>0){P.x+=dx/l*(.25-l);P.y+=dy/l*(.25-l);P.z+=dz/l*(.25-l);bounce(dx/l,dy/l,dz/l)}}
+if(cup.y){const dx=P.x-cup.x,dz=P.z-cup.z,r=Math.hypot(dx,dz);if(P.y<cup.y+.25&&r<1.5){if(P.y>cup.y-.2){P.y=cup.y+.25;bounce(0,1,0)}else{const nx=dx/r,nz=dz/r;P.x=cup.x+nx*1.5;P.z=cup.z+nz*1.5;bounce(nx,0,nz)}}}
+// cup wall and rim: nearest point on the wall circle
+const dx=P.x-cup.x,dz=P.z-cup.z,r=Math.hypot(dx,dz)||1e-6,qy=Math.max(cup.y,Math.min(P.y,cup.y+cup.h)),a=r-cup.r,c=P.y-qy,l=Math.hypot(a,c);
+if(l<.29&&l>0){const nr=a/l,ny=c/l,push=.29-l;P.x+=dx/r*nr*push;P.z+=dz/r*nr*push;P.y+=ny*push;bounce(dx/r*nr,ny,dz/r*nr)}
+const inside=r<cup.r&&P.y<cup.y+cup.h-.1&&P.y>cup.y;
+if(inside){V.x*=1-3*h;V.z*=1-3*h;inCup+=h}else inCup=0;
+still=V.length()<.5?still+h:0;
+if(inside&&(inCup>.7||still>.2))return win();
+if(still>.6||T>14||Math.abs(P.z)>50||P.x<-20||P.x>90)miss()}
+function win(){state='done';const pay=2*S.level;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay;puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));timer=setTimeout(reset,C(6)?1100:2200)}
+function miss(){state='done';msg.textContent=['So close-ish!','The cup is over there.','Bonk.','Gravity wins.'][Math.random()*4|0];[300,260,200].forEach((f,i)=>beep(f,.3,'sawtooth',i*.25,f*.8));marker.position.set(P.x,Math.max(.1,P.y-.2),P.z);marker.visible=true;timer=setTimeout(reset,C(6)?900:1800)}
+// ---------- UI ----------
+const $=id=>document.getElementById(id),msg=$('msg'),shop=$('shop');
+function ui(){$('lv').textContent='Level '+S.level;$('money').textContent='$'+S.money;$('sel').textContent='Ball parts: '+S.bOn.length+', catapult parts: '+S.cOn.length}
+function drawShop(){shop.innerHTML='<button data-x>Close shop</button> You have $'+S.money+[['Ball add-ons',BALLS,'balls','ball'],['Catapult add-ons',CATS,'cats','cat'],['Cosmetics',SKINS,'skins','skin']].map(([t,list,own,sel])=>'<h3>'+t+'</h3><div class="grid">'+list.map((it,i)=>{if(!i&&sel!='skin')return'';const has=S[own].includes(i),on=sel=='skin'?S.skin==i:sel=='ball'?B(i):C(i),c=sel=='skin'?it[3]||0xffffff:it[2];
+return `<div class="item"><div class="dot" style="background:#${c.toString(16).padStart(6,'0')}">${sel=='skin'?it[2]:sel=='cat'?'🔧':'➕'}</div><b>${it[0]}</b><br>${sel=='skin'?'Looks only.':it[sel=='ball'?5:4]}<br>${has?'Owned':'Locked, $'+it[1]}<br><button data-k="${own},${sel},${i}" ${(sel=='skin'&&on)||(!has&&S.money<it[1])?'disabled':''}>${on?(sel=='skin'?'Equipped':'Remove'):has?(sel=='skin'?'Equip':'Attach'):'Buy'}</button></div>`}).join('')+'</div>').join('')}
+shop.onclick=e=>{const d=e.target.dataset;if('x' in d){shop.style.display='none';return}if(!d.k)return;const[own,sel,i]=d.k.split(','),n=+i,list={ball:BALLS,cat:CATS,skin:SKINS}[sel];
+if(!S[own].includes(n)){if(S.money<list[n][1])return;S.money-=list[n][1];S[own].push(n);beep(880,.15)}
+if(sel=='skin')S.skin=n;else{const k=sel=='ball'?'bOn':'cOn';if(S[k].includes(n))S[k]=S[k].filter(x=>x!=n);else{if(sel=='ball'&&n<4)S.bOn=S.bOn.filter(x=>x>3);S[k].push(n)}}save();buildCat();reset();drawShop()};
+$('shopBtn').onclick=()=>{if(state=='fly')return;shop.style.display='block';drawShop()};
+$('reset').onclick=()=>reset();$('cam').onclick=()=>over=!over;
+onkeydown=e=>{const k=e.key.toLowerCase();if(k=='r')reset();if(k=='c')over=!over;if(k=='w')el=Math.min(70,el+2);if(k=='s')el=Math.max(20,el-2);if(k==' '){e.preventDefault();thrust=true}if(k=='w'||k=='s')$('hint').textContent='Arc angle: '+el+'°'};
+onkeyup=e=>{if(e.key==' ')thrust=false};
+const c=ren.domElement;
+c.onpointerdown=e=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(state!='aim'||shop.style.display=='block')return;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;aim.p=Math.max(0,Math.min(1,(e.clientY-drag[1])/(innerHeight*.4)));aim.yaw=Math.max(-.6,Math.min(.6,-(e.clientX-drag[0])*.0018))};
+c.onpointerup=()=>{if(!drag)return;drag=null;if(aim.p>.04){fly=0;launch()}};
+onresize=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+// ---------- home ----------
+let home=true,sure=false;
+function setHome(v){home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank'}
+$('play').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();setHome(false);beep(523,.15)};
+$('homeShop').onclick=()=>{shop.style.display='block';drawShop()};
+$('homeBtn').onclick=()=>{reset();setHome(true)};
+$('wipe').onclick=()=>{if(!sure){sure=true;$('wipe').textContent='Erase all progress? Click again';return}
+Object.assign(S,{level:1,money:0,balls:[0],cats:[0],skins:[0],bOn:[],cOn:[],ball:0,cat:0,skin:0});save();buildCat();reset();setHome(false)};
+// ---------- loop ----------
+const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;
+for(const o of obs)if(o.mv)o.m.position.z=Math.sin(now/900)*3;
+while(acc>1/240){acc-=1/240;if(state=='fly')step(1/240)}
+if(state!='aim'){ballM.position.copy(P);if(S.skin!=2)ballM.rotation.z-=V.x*dt}
+ballM.scale.y+=((S.skin==1?.9:1)-ballM.scale.y)*.15;
+if(swing){arm.rotation.z=Math.max(-.07,arm.rotation.z-12*dt)}else arm.rotation.z=.93+(drag?aim.p*.12:0);
+catG.rotation.y=-aim.yaw;
+const v=vel(aim.p,aim.yaw),n=drag?(S.cat==4?36:18):0;
+dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).addScaledVector(v,t);m.position.y-=4.9*t*t});
+$('pw').firstChild.style.width=aim.p*100+'%';
+for(let i=bits.length;i--;){const q=bits[i];q.t-=dt;q.v.y-=5*dt;q.m.position.addScaledVector(q.v,dt);if(q.t<0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();bits.splice(i,1)}}
+let tgt;
+if(home){want.set(Math.cos(now/5000)*7,3.6,Math.sin(now/5000)*7);tgt=[0,1,0]}
+else if(over){want.set(cup.x/2,cup.x*.55+8,cup.x*.6+8);tgt=[cup.x/2,0,0]}
+else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
+else{want.set(-7,4.8,0);tgt=[Math.min(cup.x,14),1,0]}
+cam.position.lerp(want,.06);look.lerp(new R.Vector3(...tgt),.1);cam.lookAt(look);
+ren.render(scene,cam);requestAnimationFrame(frame)}
+onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
+</script></body></html>
