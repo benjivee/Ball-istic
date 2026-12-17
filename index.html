@@ -42,15 +42,15 @@ button:disabled{opacity:.45;cursor:default}
 // ---------- data ----------
 const BALLS=[ // name, price, colour, speed, bounce, description
 ['Wooden Ball',0,0xb7793f,1,.5,'Honest, round, average.'],
-['Rubber Coating',15,0xff4f64,1,.75,'Bounces higher. One coating at a time.'],
-['Iron Core',30,0x9aa4b2,.95,.12,'Lands dead. One coating at a time.'],
-['Super Bouncy Coating',50,0x42e66c,1,.92,'Wild bounce. One coating at a time.'],
+['Internal Spring',15,0xb8c0cc,1,.75,'A spring stuffed inside. Bouncier. Swaps with other springs and weights.'],
+['Iron Weight',30,0x9aa4b2,.95,.12,'Bolted on. Lands dead. Swaps with springs.'],
+['Pogo Springs',50,0x42e66c,1,.92,'Springs stuck all over. Wild bounce. Swaps with other springs and weights.'],
 ['Rocket Booster',100,0xf2f2f2,1,.5,'Automatic mid-flight boost.'],
-['Jet Thrusters',250,0x3f7cff,1,.5,'Hold Space to thrust.'],
+['Strap-on Thrusters',250,0x3f7cff,1,.5,'Two thrusters and a belt. Hold Space.'],
 ['Explosive Cap',500,0x222222,1,.5,'First impact blasts obstacles away.'],
 ['Magnet',750,0xd4202a,1,.5,'Pulls towards the metal cup.'],
 ['Black Hole Core',1500,0x2a0a45,1,.5,'Huge pull. Ignores obstacles.'],
-['Gold Plating',2500,0xffc928,1,.5,'Does nothing, expensively.']];
+['Tiny Crown',2500,0xffc928,1,.5,'Does nothing, expensively.']];
 const CATS=[ // name, price, colour, power, description
 ['Wooden Catapult',0,0x8a5a2b,1,'Creaks with pride.'],
 ['Reinforced Beams',20,0x6b3f1c,1.15,'+15% power.'],
@@ -168,8 +168,8 @@ if(C(5))for(const z of[-1.15,1.15]){add(cyl(.18,.24,.9),mat(0xd93a3a),.2,.95,z,-
 if(C(6)){add(box(.7,.5,.45),mat(0x4666d9),-.5,.95,-.65);for(let i=0;i<3;i++)add(ball3(.18),mat(0xb7793f),-.7+i*.22,1.35,-.65)}
 if(C(7)){add(box(.8,.8,.8),iron,2.1,1.1,0);beam(1.35,1.7,2.1,1.5,0,.07)}
 if(C(8))add(ball3(.25),mat(0x9b35d6,{emissive:0x7a1fb0}),1.35,2.05,0)}
-function buildBall(){if(ballM)scene.remove(ballM);const k=S.skin,c=k?SKINS[k][3]:BALLS[[9,3,1,2].find(B)||0][2];
-ballM=mesh(ball3(.25),mat(c,{metalness:!k&&(B(2)||B(9))?.85:0,roughness:.35}));
+function buildBall(){if(ballM)scene.remove(ballM);const k=S.skin,c=k?SKINS[k][3]:BALLS[0][2];
+ballM=mesh(ball3(.25),mat(c,{metalness:0,roughness:.35}));
 const add=(g,col,x,y,z)=>mesh(g,col,x,y,z,ballM);
 if(k==1)ballM.scale.set(1.25,.9,.95);
 if(k==2){ballM.geometry=cyl(.27,.27,.3);ballM.rotation.x=1.57}
@@ -182,7 +182,12 @@ if(B(4))add(cyl(.08,.1,.35),0xff5522,-.28,0,0).rotation.z=1.57;
 if(B(6))add(cyl(.05,.14,.14),0xd4202a,0,.27,0);
 if(B(7))add(new R.TorusGeometry(.11,.04,8,20,Math.PI),0xd4202a,.28,0,0).rotation.z=-1.57;
 if(B(8))add(new R.TorusGeometry(.36,.04,8,32),0x9b35d6,0,0,0).rotation.x=1.9;
-if(B(5))for(const z of[-.27,.27])add(cyl(.07,.09,.3),0x777788,-.05,0,z).rotation.z=1.57}
+const coil=(x,y,z,col)=>{const g=new R.Group(),d=new R.Vector3(x,y,z).normalize();ballM.add(g);g.quaternion.setFromUnitVectors(new R.Vector3(0,1,0),d);for(let i=0;i<4;i++)mesh(new R.TorusGeometry(.08,.018,6,16),col,0,.26+i*.045,0,g).rotation.x=1.57;mesh(cyl(.1,.1,.03),col,0,.44,0,g)};
+if(B(1))coil(.6,.7,0,0xd5dbe5);
+if(B(3))for(const[x,y,z]of[[.7,.5,.5],[-.7,.5,.5],[0,-.5,-1],[0,.8,-.6]])coil(x,y,z,0x42e66c);
+if(B(2)){add(box(.2,.2,.2),0x55585f,-.17,-.2,0);add(ball3(.04),0xd5dbe5,-.28,-.2,0)}
+if(B(9)){add(cyl(.13,.11,.09,true),mat(0xffc928,{metalness:.8,side:R.DoubleSide}),0,.34,0);for(let i=0;i<5;i++)add(new R.ConeGeometry(.035,.1,6),0xffc928,Math.cos(i*1.257)*.12,.43,Math.sin(i*1.257)*.12)}
+if(B(5)){add(new R.TorusGeometry(.262,.028,6,32),0x4a2a14,0,0,0).rotation.x=1.57;for(const z of[-.35,.35]){add(cyl(.1,.1,.42),0x3f7cff,0,0,z).rotation.z=1.57;add(new R.ConeGeometry(.1,.16,12),0xd5dbe5,.29,0,z).rotation.z=-1.57;add(cyl(.06,.09,.1),0x333333,-.26,0,z).rotation.z=1.57;add(box(.07,.22,.04),0x4a2a14,0,0,z*1.29)}}}
 // ---------- level ----------
 let lvl=new R.Group(),cup,obs=[];scene.add(lvl);
 function buildLevel(){scene.remove(lvl);lvl=new R.Group();scene.add(lvl);obs=[];const L=S.level,d=Math.min(6+2.2*(L-1),40);
