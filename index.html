@@ -16,7 +16,7 @@ button:disabled{opacity:.45;cursor:default}
 #info{position:fixed;left:10px;bottom:10px;max-width:70%}
 #pw{width:180px;height:12px;border:2px solid var(--ink);border-radius:9px;margin-top:5px;overflow:hidden}
 #pw i{display:block;height:100%;width:0;background:var(--pop)}
-#msg{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:40px;color:#fff;text-shadow:0 4px 0 #2b1d4e;pointer-events:none}
+#msg,#rtitle{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:40px;color:#fff;text-shadow:0 4px 0 #2b1d4e;pointer-events:none}
 #shop{position:fixed;inset:60px 8% 30px;overflow:auto;display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .item{border:2px solid var(--ink);border-radius:10px;padding:8px;font-weight:400}
@@ -25,16 +25,24 @@ button:disabled{opacity:.45;cursor:default}
 #home h1{font:900 clamp(40px,9vw,96px)/1 Impact,"Arial Black",sans-serif;margin:0 0 8px;color:#ffd23f;text-shadow:0 6px 0 #2b1d4e;transform:rotate(-3deg)}
 #home button{margin:5px;font-size:18px}#home #play{font-size:30px;padding:10px 48px;background:#ff5d73;color:#fff}
 #shop{z-index:2}
-#maps{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
-#maps .grid{margin-top:16px}
+#maps,#gal{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
+#maps .grid,#gal .grid{margin-top:16px}
+#rbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:none}
+#rtop{position:fixed;top:10px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#rctl{position:fixed;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}#rctl button{padding:5px 9px}
 #travel{display:none;position:fixed;top:28%;left:50%;transform:translateX(-50%);text-align:center;width:min(80%,420px)}
+.cheer{position:fixed;max-width:40%;font:900 clamp(16px,3.2vw,30px) Impact,"Arial Black",sans-serif;text-shadow:0 3px 0 #2b1d4e,0 0 6px #2b1d4e;pointer-events:none;opacity:0;animation:pop 2s ease-out both}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(0)}20%{opacity:1;transform:scale(1.25) rotate(var(--r))}75%{opacity:1;transform:scale(1) rotate(var(--r))}100%{opacity:0;transform:translateY(-50px) rotate(var(--r))}}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S changes arc. Space fires jets.</div><div id="pw"><i></i></div></div>
 <div id="home"><div><h1>Ballistic Bonkers</h1>Fling it. Sink it. Bolt more nonsense onto it.</div>
-<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button><button id="mapsBtn">Maps</button><div id="maps" class="box" hidden></div>
+<div><div id="stats"></div><button id="play">Play</button><br><button id="homeShop">Shop</button><button id="wipe">New game</button><button id="mapsBtn">Maps</button><button id="galBtn">Gallery</button><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div>
 <p>Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div></div>
+<div id="rbar" class="box"><button id="rpBtn">REPLAY</button></div>
+<div id="rp" style="display:none"><div id="rtop" class="box">REPLAYING | <span id="rcam"></span> | <span id="rspd"></span></div><div id="rtitle"></div>
+<div id="rctl" class="box"><input id="rsl" type="range" min="0" max="1000" value="0" style="width:100%"><button id="rplay" data-a="play">Pause</button><button data-a="rst">Restart</button><button data-s="0.25">0.25x</button><button data-s="0.5">0.5x</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-a="slo">Auto slow-mo</button><span style="width:100%;text-align:center"><button data-c="0">Follow</button><button data-c="1">Side</button><button data-c="2">Catapult</button><button data-c="3">Cup</button><button data-c="4">Cinematic</button><button data-a="save" id="rsave">Save to gallery</button><button data-a="exit">Exit replay</button></span></div></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -67,7 +75,7 @@ let S={level:1,money:0,balls:[0],cats:[0],skins:[0],ball:0,cat:0,skin:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('bonkers')))}catch(e){}
 S.bOn=S.bOn||(S.ball?[S.ball]:[]);S.cOn=S.cOn||(S.cat?[S.cat]:[]);
 const B=i=>S.bOn.includes(i),C=i=>S.cOn.includes(i),power=()=>S.cOn.reduce((a,i)=>a*CATS[i][3],1);
-const save=()=>{try{localStorage.setItem('bonkers',JSON.stringify(S))}catch(e){}};
+let ghost=false;const save=()=>{if(ghost)return;try{localStorage.setItem('bonkers',JSON.stringify(S))}catch(e){}};
 // ---------- sound ----------
 let ac;
 function beep(f,d=.12,t='square',w=0,to=f){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
@@ -209,13 +217,13 @@ const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x88888
 const bits=[];
 function puff(p,c,n=1,s=2){for(let i=0;i<n;i++){if(bits.length>250)return;const m=new R.Mesh(box(.09,.09,.09),new R.MeshBasicMaterial({color:c}));m.position.copy(p);scene.add(m);bits.push({m,t:.9,v:new R.Vector3((Math.random()-.5)*s,Math.random()*s,(Math.random()-.5)*s)})}}
 const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
-let timer;function reset(){clearTimeout(timer);document.getElementById('travel').style.display='none';state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();ui()}
-function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);V.copy(v);state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
+let timer;function reset(){clearTimeout(timer);document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();ui()}
+function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);V.copy(v);startRec();state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
 function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=BALLS[[3,1,2].find(B)||0][4];
 V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:.995);V.addScaledVector(n,-vn*(vn<-1?e:0));
-if(vn<-2){beep(120+Math.random()*80,.07,'triangle');puff(P,0xd9c28a,6);ballM.scale.y=.7;
+if(vn<-2){rec.ev.push([T,ob?'obstacle':'bounce',P.x,P.y,P.z]);beep(120+Math.random()*80,.07,'triangle');puff(P,0xd9c28a,6);ballM.scale.y=.7;
 if(!hit){hit=true;marker.position.set(P.x,P.y-.2,P.z);marker.visible=true;
-if(B(6)){puff(P,0xff8a00,60,9);beep(90,.4,'sawtooth',0,30);obs=obs.filter(o=>{if(P.distanceTo(o.m.position)<6){lvl.remove(o.m);return false}return true})}}}}
+if(B(6)){puff(P,0xff8a00,60,9);beep(90,.4,'sawtooth',0,30);obs=obs.filter(o=>{if(P.distanceTo(o.m.position)<6){lvl.remove(o.m);rec.gone.push([T,o.m]);return false}return true})}}}}
 function step(h){T+=h;const mouth=new R.Vector3(cup.x,cup.y+cup.h+.2,cup.z),to=mouth.sub(P),d=to.length();
 V.y-=grav*h;
 if(B(4)&&T>.35&&T<.75&&!hit){V.addScaledVector(V.clone().normalize(),6*h);puff(P,0xff8a00)}
@@ -225,18 +233,21 @@ if(B(8)&&d<7){V.addScaledVector(to.normalize(),16*h);V.multiplyScalar(1-.8*h);pu
 P.addScaledVector(V,h);
 if(P.y<.25){P.y=.25;bounce(0,1,0);V.x*=1-1.2*h;V.z*=1-1.2*h}
 if(!B(8))for(const o of obs){const dx=P.x-Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),dy=P.y-Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),dz=P.z-Math.max(o.m.position.z-o.sz,Math.min(P.z,o.m.position.z+o.sz)),l=Math.hypot(dx,dy,dz);
-if(l<.25&&l>0){P.x+=dx/l*(.25-l);P.y+=dy/l*(.25-l);P.z+=dz/l*(.25-l);bounce(dx/l,dy/l,dz/l)}}
+if(l<.25&&l>0){P.x+=dx/l*(.25-l);P.y+=dy/l*(.25-l);P.z+=dz/l*(.25-l);ob=1;bounce(dx/l,dy/l,dz/l);ob=0}}
 if(cup.y){const dx=P.x-cup.x,dz=P.z-cup.z,r=Math.hypot(dx,dz);if(P.y<cup.y+.25&&r<1.5){if(P.y>cup.y-.2){P.y=cup.y+.25;bounce(0,1,0)}else{const nx=dx/r,nz=dz/r;P.x=cup.x+nx*1.5;P.z=cup.z+nz*1.5;bounce(nx,0,nz)}}}
 // cup wall and rim: nearest point on the wall circle
 const dx=P.x-cup.x,dz=P.z-cup.z,r=Math.hypot(dx,dz)||1e-6,qy=Math.max(cup.y,Math.min(P.y,cup.y+cup.h)),a=r-cup.r,c=P.y-qy,l=Math.hypot(a,c);
 if(l<.29&&l>0){const nr=a/l,ny=c/l,push=.29-l;P.x+=dx/r*nr*push;P.z+=dz/r*nr*push;P.y+=ny*push;bounce(dx/r*nr,ny,dz/r*nr)}
 const inside=r<cup.r&&P.y<cup.y+cup.h-.1&&P.y>cup.y;
-if(inside){V.x*=1-3*h;V.z*=1-3*h;inCup+=h}else inCup=0;
+if(inside&&!inCup)rec.ev.push([T,'cup',P.x,P.y,P.z]);if(inside){V.x*=1-3*h;V.z*=1-3*h;inCup+=h}else inCup=0;
 still=V.length()<.5?still+h:0;
 if(inside&&(inCup>.7||still>.2))return win();
 if(still>.6||T>14||Math.abs(P.z)>50||P.x<-20||P.x>90)miss()}
-function win(){state='done';const pay=2*S.level;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay;puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));const k=(S.level-1)/10;if(Number.isInteger(k)&&k<MAPS.length)timer=setTimeout(()=>{msg.textContent='';const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()},1500);else timer=setTimeout(reset,C(6)?1100:2200)}
-function miss(){state='done';msg.textContent=['So close-ish!','The cup is over there.','Bonk.','Gravity wins.'][Math.random()*4|0];[300,260,200].forEach((f,i)=>beep(f,.3,'sawtooth',i*.25,f*.8));marker.position.set(P.x,Math.max(.1,P.y-.2),P.z);marker.visible=true;timer=setTimeout(reset,C(6)?900:1800)}
+const CHEERS=['BONKTASTIC!','Nothing but bucket!','The ball has a home now.','Physics is furious.','Did you even try? Wow.','YEET SUCCESSFUL','Bucket: 0. You: 1.','Your mum would be proud.','Calculated. Totally.','SPLOOSH (no water)','The crowd goes mild!','A duck somewhere is clapping.','Science cannot explain this.','Ka-plunk!','NASA wants a word.'];
+function cheer(){const pool=[...CHEERS];for(let i=0;i<6;i++){const d=document.createElement('div');d.className='cheer';d.textContent=pool.splice(Math.random()*pool.length|0,1)[0];
+d.style.cssText=`left:${(i%2?56:4)+Math.random()*16}%;top:${14+(i>>1)*24+Math.random()*10}%;color:${['#ffd23f','#ff5d73','#7dffb0','#8fe3ff'][i%4]};--r:${Math.random()*30-15}deg;animation-delay:${i*.12}s`;document.body.append(d);setTimeout(()=>d.remove(),2600)}}
+function win(){state='done';endRec(1);const pay=2*S.level;S.money+=pay;S.level++;save();ui();msg.innerHTML='Level completed!<br>+$'+pay;cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));const k=(S.level-1)/10;if(Number.isInteger(k)&&k<MAPS.length)timer=setTimeout(()=>{msg.textContent='';const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()},1500);else timer=setTimeout(reset,C(6)?3500:5000)}
+function miss(){state='done';endRec(0);msg.textContent=['So close-ish!','The cup is over there.','Bonk.','Gravity wins.'][Math.random()*4|0];[300,260,200].forEach((f,i)=>beep(f,.3,'sawtooth',i*.25,f*.8));marker.position.set(P.x,Math.max(.1,P.y-.2),P.z);marker.visible=true;timer=setTimeout(reset,C(6)?3000:4500)}
 // ---------- UI ----------
 const $=id=>document.getElementById(id),msg=$('msg'),shop=$('shop');
 function ui(){$('lv').textContent='Level '+S.level;$('money').textContent='$'+S.money;$('sel').textContent='Ball parts: '+S.bOn.length+', catapult parts: '+S.cOn.length}
@@ -254,9 +265,51 @@ c.onpointerdown=e=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)()
 c.onpointermove=e=>{if(!drag)return;aim.p=Math.max(0,Math.min(1,(e.clientY-drag[1])/(innerHeight*.4)));aim.yaw=Math.max(-.6,Math.min(.6,-(e.clientX-drag[0])*.0018))};
 c.onpointerup=()=>{if(!drag)return;drag=null;if(aim.p>.04){fly=0;launch()}};
 onresize=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+// ---------- replay ----------
+let sc=0,ob=0,rec=null;const recs=[],rp={t:0,play:true,sp:1,cam:0,slo:true,ei:0},CAMN=['Follow','Side','Catapult','Cup','Cinematic'];
+function recF(){rec.f.push(P.x,P.y,P.z,ballM.rotation.z,ballM.scale.y,arm.rotation.z,...[0,1,2].map(i=>rec.om[i]?rec.om[i].position.z:0))}
+function startRec(){rec={f:[],ev:[[0,'launch',start.x,start.y,start.z]],gone:[],om:obs.map(o=>o.m),win:0,dur:0,lv:S.level,map:S.map||0,cfg:{bOn:[...S.bOn],cOn:[...S.cOn],skin:S.skin}};recs.push(rec);if(recs.length>3)recs.shift();sc=0;recF()}
+function endRec(w){if(!rec)return;rec.win=w;rec.dur=T;rec.ev.push([T,w?'win':'miss',P.x,P.y,P.z]);recF();rec.perfect=w&&!rec.ev.some(e=>e[1]=='bounce'||e[1]=='obstacle');$('rbar').style.display='block'}
+function flash(t,c){const d=document.createElement('div');d.className='cheer';d.textContent=t;d.style.cssText=`left:40%;top:38%;color:${c};--r:-6deg`;document.body.append(d);setTimeout(()=>d.remove(),2100)}
+function fire(e){const p=new R.Vector3(e[2],e[3],e[4]);switch(e[1]){case'launch':beep(160,.2,'sawtooth',0,620);break;case'bounce':puff(p,0xd9c28a,6);beep(130,.06,'triangle');break;case'obstacle':puff(p,0xff8a00,20,5);flash('BONK!','#ff8a00');beep(90,.15,'square');break;case'cup':beep(660,.1);break;case'win':puff(p,0xffd23f,60,8);[523,659,784].forEach((f,i)=>beep(f,.15,'square',i*.1));break;case'miss':beep(250,.3,'sawtooth',0,120)}}
+function apply(t){const F=rec.f,N=F.length/9,i=Math.min(N-1,t*60),a=Math.floor(i),fr=i-a,o=a*9,n=Math.min(o+9,F.length-9),g=j=>F[o+j]+(F[n+j]-F[o+j])*fr;
+ballM.position.set(g(0),g(1),g(2));ballM.rotation.z=g(3);ballM.scale.y=g(4);arm.rotation.z=g(5);rec.om.slice(0,3).forEach((m,j)=>m.position.z=g(6+j));rec.gone.forEach(([gt,m])=>m.visible=t<gt);
+$('rtitle').textContent=rec.perfect&&t>=rec.dur-.02?'PERFECT SHOT!':'';$('rsl').value=t/rec.dur*1000}
+function seek(){rp.ei=rec.ev.filter(e=>e[0]<=rp.t).length;apply(rp.t)}
+function lab(){$('rcam').textContent=CAMN[rp.cam]+' camera';$('rspd').textContent=rp.sp+'x'+(rp.slo?', auto slow-mo':'');$('rplay').textContent=rp.play?'Pause':'Play';const sv=$('rsave');sv.style.display=ghost?'none':'';sv.textContent=rec.saved?'Saved ✓':'Save to gallery';sv.disabled=!!rec.saved}
+function repTick(dt){const b=ballM.position;let k=1;if(rp.slo&&rp.t>.5&&Math.hypot(b.x-cup.x,b.y-cup.y-1,b.z-cup.z)<3.5)k=.4;
+if(rp.play){rp.t=Math.min(rec.dur,rp.t+dt*rp.sp*k);if(rp.t>=rec.dur)rp.play=false}
+while(rp.ei<rec.ev.length&&rec.ev[rp.ei][0]<=rp.t)fire(rec.ev[rp.ei++]);apply(rp.t);lab()}
+function repCam(){const b=ballM.position,m=[cup.x,cup.y+1,cup.z];let c=rp.cam;
+if(c==4)c=rp.t<.9?2:Math.hypot(b.x-cup.x,b.z-cup.z)<6?3:(rp.t/1.6|0)%2?1:0;
+if(rec.win&&rp.t>rec.dur-1){want.set(cup.x-2.5,cup.y+2,cup.z+3);return m}
+if(c==1){want.set(cup.x/2,4,cup.x*.9+10);return[cup.x/2,2,0]}
+if(c==2)want.set(-6,3.4,0);else if(c==3)want.set(cup.x+4,cup.y+2.5,cup.z+4);else want.set(b.x-6,b.y+3.5,b.z+4);return[b.x,b.y,b.z]}
+function startReplay(r){rec=r||recs[recs.length-1];if(!rec)return;clearTimeout(timer);$('travel').style.display='none';$('rbar').style.display='none';marker.visible=false;msg.textContent='';
+rec.gone.forEach(([,m])=>lvl.add(m));state='replay';Object.assign(rp,{t:0,play:true,ei:0,sp:1});$('rp').style.display='block';$('hud').style.visibility=$('info').style.visibility='hidden';seek();lab()}
+function exitUI(){$('rp').style.display='none';$('hud').style.visibility=$('info').style.visibility='visible'}
+function travelPrompt(k){const t=$('travel');t.innerHTML=`<h2>New map unlocked: ${MAPS[k][0]}</h2><button id="go">Go there</button> <button id="stay">Stay here</button>`;t.style.display='block';$('go').onclick=()=>{setMap(k);reset()};$('stay').onclick=()=>reset()}
+$('rpBtn').onclick=()=>startReplay();
+$('rctl').onclick=e=>{const d=e.target.dataset;if(d.a=='play'){if(!rp.play&&rp.t>=rec.dur-.01){rp.t=0;seek()}rp.play=!rp.play}
+if(d.a=='rst'){rp.t=0;rp.play=true;seek()}if(d.a=='slo')rp.slo=!rp.slo;if(d.s)rp.sp=+d.s;if(d.c)rp.cam=+d.c;
+if(d.a=='save')saveGallery();
+if(d.a=='exit'){if(ghost){endGhost();return}exitUI();state='done';const k=(S.level-1)/10;if(rec.win&&Number.isInteger(k)&&k<MAPS.length)travelPrompt(k);else reset()}lab()};
+$('rsl').oninput=e=>{rp.t=e.target.value/1000*rec.dur;seek()};
+let GAL=[];try{GAL=JSON.parse(localStorage.getItem('bonkersGallery'))||[]}catch(e){}
+const saveGal=()=>{try{localStorage.setItem('bonkersGallery',JSON.stringify(GAL));return true}catch(e){return false}};
+function saveGallery(){if(ghost||!rec||rec.saved)return;if(GAL.length>=12){flash('Gallery full! Delete one first','#ff5d73');return}
+GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:rec.dur,ev:rec.ev,gone:rec.gone.map(([t,m])=>[t,rec.om.indexOf(m)]),f:rec.f.map(x=>Math.round(x*100)/100),d:new Date().toLocaleDateString()});
+if(!saveGal()){GAL.pop();flash('Could not save','#ff5d73');return}rec.saved=true;flash('Saved to gallery!','#7dffb0');lab()}
+function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b><br>${MAPS[g.map][0]}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
+let stash=null;
+function playSaved(g){stash={level:S.level,map:S.map||0,bOn:S.bOn,cOn:S.cOn,skin:S.skin};ghost=true;S.level=g.lv;S.bOn=g.cfg.bOn;S.cOn=g.cfg.cOn;S.skin=g.cfg.skin;setMap(g.map);buildCat();reset();
+$('home').style.display='none';$('gal').hidden=true;const om=obs.map(o=>o.m);startReplay({...g,om,gone:g.gone.map(([t,i])=>[t,om[i]])})}
+function endGhost(){exitUI();Object.assign(S,stash);ghost=false;setMap(S.map||0);buildCat();reset();setHome(true);drawGal();$('gal').hidden=false}
+$('galBtn').onclick=()=>{drawGal();$('gal').hidden=false};
+$('gal').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gal').hidden=true;return}if(d.w!==undefined)playSaved(GAL[+d.w]);if(d.d!==undefined){GAL.splice(+d.d,1);saveGal();drawGal()}};
 // ---------- home ----------
 let home=true,sure=false;
-function setHome(v){$('maps').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank';drawMaps()}
+function setHome(v){$('maps').hidden=true;$('gal').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank';drawMaps()}
 $('mapsBtn').onclick=()=>$('maps').hidden=false;
 $('maps').onclick=e=>{if('x' in e.target.dataset){$('maps').hidden=true;return}const i=e.target.dataset.m;if(i===undefined)return;setMap(+i);reset();setHome(true)};
 $('play').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();setHome(false);beep(523,.15)};
@@ -269,8 +322,8 @@ const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt;
 anim.forEach(f=>f(now));
 for(const o of obs)if(o.mv)o.m.position.z=Math.sin(now/900)*3;
-while(acc>1/240){acc-=1/240;if(state=='fly')step(1/240)}
-if(state!='aim'){ballM.position.copy(P);if(S.skin!=2)ballM.rotation.z-=V.x*dt}
+while(acc>1/240){acc-=1/240;if(state=='fly'){step(1/240);if(++sc%4==0&&state=='fly')recF()}}
+if(state!='aim'&&state!='replay'){ballM.position.copy(P);if(S.skin!=2)ballM.rotation.z-=V.x*dt}
 ballM.scale.y+=((S.skin==1?.9:1)-ballM.scale.y)*.15;
 if(swing){arm.rotation.z=Math.max(-.07,arm.rotation.z-12*dt)}else arm.rotation.z=.93+(drag?aim.p*.12:0);
 catG.rotation.y=-aim.yaw;
@@ -279,7 +332,7 @@ dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).add
 $('pw').firstChild.style.width=aim.p*100+'%';
 for(let i=bits.length;i--;){const q=bits[i];q.t-=dt;q.v.y-=5*dt;q.m.position.addScaledVector(q.v,dt);if(q.t<0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();bits.splice(i,1)}}
 let tgt;
-if(home){want.set(Math.cos(now/5000)*7,3.6,Math.sin(now/5000)*7);tgt=[0,1,0]}
+if(state=='replay'){repTick(dt);tgt=repCam()}else if(home){want.set(Math.cos(now/5000)*7,3.6,Math.sin(now/5000)*7);tgt=[0,1,0]}
 else if(over){want.set(cup.x/2,cup.x*.55+8,cup.x*.6+8);tgt=[cup.x/2,0,0]}
 else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
 else{want.set(-7,4.8,0);tgt=[Math.min(cup.x,14),1,0]}
