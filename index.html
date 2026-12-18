@@ -27,9 +27,9 @@ background:radial-gradient(90% 70% at 50% 46%,#2b1d4e00 55%,#2b1d4e99 100%),line
 #hTag{font:700 clamp(12px,1.7vw,18px) "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;color:#fff3cf;text-shadow:0 2px 0 #2b1d4e,0 0 10px #2b1d4e}
 @keyframes hfloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-6px)}}
 #hMain{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#hL,#hR{width:clamp(248px,25vw,320px);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:left;scrollbar-width:thin;animation:hin .6s cubic-bezier(.2,.9,.3,1) both}#hR{animation-name:hinr}
+#hL,#hR{width:clamp(260px,26vw,340px);max-height:none;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:left;scrollbar-width:thin;animation:hin .6s cubic-bezier(.2,.9,.3,1) both}#hR{animation-name:hinr}
 @keyframes hin{from{opacity:0;transform:translateX(-30px)}}@keyframes hinr{from{opacity:0;transform:translateX(30px)}}
-.hp{background:linear-gradient(180deg,#4a3590ee,#2b1d4ee6);border:2px solid #ffd23f55;border-radius:18px;padding:10px 12px;box-shadow:0 14px 32px #140a3299,inset 0 1px 0 #ffffff26;}
+.hp{background:linear-gradient(180deg,#4a3590,#33246b);border:2px solid #ffd23f55;border-radius:18px;padding:10px 12px;box-shadow:0 14px 32px #140a3299,inset 0 1px 0 #ffffff26;}
 .hp h4{margin:0 0 6px;font:800 11px "Segoe UI",system-ui,sans-serif;letter-spacing:.16em;color:#ffd23f}
 #hPlayer{display:flex;flex-direction:column;gap:6px}.hpt{display:flex;align-items:center;gap:10px}
 .hav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 20px Impact,sans-serif;color:#2b1d4e;background:radial-gradient(circle at 35% 30%,#fff3cf,#ffd23f 60%,#e0a400);box-shadow:0 0 0 3px #2b1d4e,0 0 16px #ffd23f88}
@@ -42,7 +42,7 @@ background:radial-gradient(90% 70% at 50% 46%,#2b1d4e00 55%,#2b1d4e99 100%),line
 #home .hcat:active,#home .hopt:active{transform:translateY(2px);box-shadow:0 1px 0 #1a0e3a}
 .hi{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:21px;background:#2b1d4e;box-shadow:inset 0 0 0 2px var(--c,#ffd23f)99}.ht{flex:1;min-width:0}.ht b{display:block;font-size:14px;letter-spacing:.04em}.ht small{display:block;font-size:11px;font-weight:600;color:#d9ccff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hc{font-size:22px;color:#ffd23f}
 .hsh{display:flex;align-items:center;gap:10px;margin-bottom:2px}#home .hback{margin:0;padding:4px 10px;font-size:12px;font-weight:800;color:#2b1d4e;background:linear-gradient(180deg,#fff3cf,#ffd23f);border:0;border-radius:10px;box-shadow:0 3px 0 #8a6a00;cursor:pointer}
-.hres{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hchip{position:relative;display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:12px;background:#1a0e3a99;border:1px solid #ffd23f33;cursor:help;transition:border-color .15s,transform .15s}.hchip:hover,.hchip:focus{border-color:#ffd23f;transform:translateY(-1px);outline:none}
+.hres{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hchip{position:relative;display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:12px;background:#241659;border:1px solid #ffd23f44;cursor:help;transition:border-color .15s,transform .15s}.hchip:hover,.hchip:focus{border-color:#ffd23f;transform:translateY(-1px);outline:none}
 .hchip .ci{font-size:20px}.hchip b{display:block;font-size:14px;color:#fff3cf;line-height:1}.hchip small{font-size:10px;color:#d9ccff;font-weight:600}
 .hchip[data-tip]:hover::after,.hchip[data-tip]:focus::after{content:attr(data-tip);position:absolute;z-index:5;right:calc(100% + 8px);top:0;width:190px;padding:7px 9px;border-radius:10px;background:#140a32;border:1px solid #ffd23f;color:#fff3cf;font:600 12px/1.3 "Segoe UI",system-ui,sans-serif;text-align:left;box-shadow:0 8px 20px #000a;pointer-events:none;animation:hsub .2s}
 .hdq{display:flex;flex-direction:column;gap:6px;font-size:13px}.hdq b{color:#fff3cf}.hdq .st{font-size:11px;font-weight:800;color:#7dffb0}.hdq .rw{color:#ffd23f}
@@ -63,6 +63,7 @@ background:radial-gradient(90% 70% at 50% 46%,#2b1d4e00 55%,#2b1d4e99 100%),line
 #home [hidden],#hmenu{display:none!important}
 @media(max-width:700px){#hHint{display:none}}
 @media(max-height:520px){#home{padding:6px 10px;gap:4px}#home h1{font-size:40px;margin:0}#hTag,#hLine,#hHint,#hDaily,.hrow{display:none}#home #play{font-size:24px;padding:6px 44px;border-width:2px}#hL,#hR{width:clamp(200px,28vw,250px)}.hp{padding:6px 8px}.hchip{padding:3px 6px}.hchip .ci{font-size:16px}}
+@media(max-height:900px) and (min-width:701px){#hLine,#hHint{display:none}#home h1{font-size:clamp(40px,10vh,84px)}#hTag{font-size:13px}#hPlayer .hrow.pd{display:flex}.hrow{font-size:12px}.hp{padding:8px 10px}#hNav{gap:5px}#home .hcat,#home .hopt{padding:5px 9px}.hi{width:32px;height:32px;font-size:18px}}
 #shop{z-index:2}
 #maps,#gal,#set,#gset{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
 #maps .grid,#gal .grid,#set .grid,#gset .grid{margin-top:16px}
@@ -1755,7 +1756,7 @@ dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).add
 $('pw').firstChild.style.width=aim.p*100+'%';
 for(let i=bits.length;i--;){const q=bits[i];q.t-=dt;q.v.y-=5*dt;q.m.position.addScaledVector(q.v,dt);if(q.t<0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();bits.splice(i,1)}}
 let tgt;
-if(state=='replay'){repTick(dt);tgt=repCam()}else if(sxOn){const a=sxYaw+(sxAuto?Math.sin(now/5000)*.35:0),sh=$('sx').classList.contains('hide')?0:2.4;want.set(Math.sin(a)*7.6,SXY+2.7,Math.cos(a)*7.6);tgt=[Math.cos(a)*sh,SXY+2.1,-Math.sin(a)*sh]}else if(labOn){want.set(Math.sin(now/4000)*.5,LABY+2.7,7.6);tgt=[0,LABY+2,0]}else if(home){want.set(Math.cos(now/5000)*7,3.6+Math.sin(now/2300)*.35,Math.sin(now/5000)*7);tgt=[0,1,0]}
+if(state=='replay'){repTick(dt);tgt=repCam()}else if(sxOn){const a=sxYaw+(sxAuto?Math.sin(now/5000)*.35:0),sh=$('sx').classList.contains('hide')?0:2.4;want.set(Math.sin(a)*7.6,SXY+2.7,Math.cos(a)*7.6);tgt=[Math.cos(a)*sh,SXY+2.1,-Math.sin(a)*sh]}else if(labOn){want.set(Math.sin(now/4000)*.5,LABY+2.7,7.6);tgt=[0,LABY+2,0]}else if(home){want.set(Math.cos(now/5000)*(7+PH.h*1.2),3.6+PH.h+Math.sin(now/2300)*.35,Math.sin(now/5000)*(7+PH.h*1.2));tgt=[0,1+PH.h*.8,0]}
 else if(over){want.set(cup.x/2,cup.x*.55+8,cup.x*.6+8);tgt=[cup.x/2,0,0]}
 else if(G.edit&&state=='aim'){const mx=Math.min(cup.x,40);want.set(mx/2+10,26,18);tgt=[mx/2,0,0]}
 else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
