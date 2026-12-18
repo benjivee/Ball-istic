@@ -13,7 +13,7 @@ canvas{display:block;touch-action:none}
 #hud{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
-#info{position:fixed;left:10px;bottom:10px;max-width:70%}
+#info{position:fixed;left:62px;bottom:10px;max-width:70%}#gear{position:fixed;left:10px;bottom:10px;z-index:5;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}#gmenu{position:fixed;left:10px;bottom:62px;z-index:5;display:flex;flex-direction:column;gap:6px;padding:8px}#gmenu[hidden]{display:none}#gmenu button{text-align:left;white-space:nowrap}
 #pw{width:180px;height:12px;border:2px solid var(--ink);border-radius:9px;margin-top:5px;overflow:hidden}
 #pw i{display:block;height:100%;width:0;background:var(--pop)}
 #msg,#rtitle{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:40px;color:#fff;text-shadow:0 4px 0 #2b1d4e;pointer-events:none}
@@ -63,16 +63,16 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--
 #mh{font-weight:700}
 @media (max-width:600px){#ov{inset:44px 2% 8px}#hmenu button{font-size:13px;padding:4px 8px}}
 </style></head><body>
-<div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button><button id="gfxHud">Graphics</button></div>
+<div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S angle, Q/E spin, Space jets.</div><div id="ctl">Angle <button data-c="a-">−</button><b id="ang">45°</b><button data-c="a+">+</button> Spin <button data-c="s-">◀</button><b id="spn">none</b><button data-c="s+">▶</button> <button id="jetB" style="display:none">Jet</button><button id="blinkB" data-c="blink" style="display:none">Blink</button></div><div id="pw"><i></i></div></div>
 <div id="home"><div><h1>Ballistic Balls</h1>Fling it. Sink it. Bolt more nonsense onto it.</div>
-<div><div id="stats"></div><button id="play">Play</button><br><div id="hmenu"><button id="bModes">Game modes</button><button id="mapsBtn">World map</button><button id="homeShop">Shop</button><button id="bLoad">Loadout</button><button id="bCust">Customize</button><button id="bDaily">Daily</button><button id="bAch">Achievements</button><button id="bProf">Profile</button><button id="bTroph">Trophy room</button><button id="bColl">Collections</button><button id="galBtn">Gallery</button><button id="setBtn">Weather</button><button id="gfxBtn">Graphics</button><button id="bSet">Settings</button><button id="wipe">New game</button></div><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div>
+<div><div id="stats"></div><button id="play">Play</button><br><div id="hmenu"><button id="bModes">Game modes</button><button id="mapsBtn">World map</button><button id="homeShop">Shop</button><button id="bLoad">Loadout</button><button id="bCust">Customize</button><button id="bDaily">Daily</button><button id="bAch">Achievements</button><button id="bProf">Profile</button><button id="bTroph">Trophy room</button><button id="bColl">Collections</button><button id="galBtn">Gallery</button><button id="wipe">New game</button></div><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div>
 <p>Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div></div>
 <div id="rbar" class="box"><button id="rpBtn">REPLAY</button></div>
 <div id="rp" style="display:none"><div id="rtop" class="box">REPLAYING | <span id="rcam"></span> | <span id="rspd"></span></div><div id="rtitle"></div>
 <div id="rctl" class="box"><input id="rsl" type="range" min="0" max="1000" value="0" style="width:100%"><button id="rplay" data-a="play">Pause</button><button data-a="rst">Restart</button><button data-s="0.25">0.25x</button><button data-s="0.5">0.5x</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-a="slo">Auto slow-mo</button><span style="width:100%;text-align:center"><button data-c="0">Follow</button><button data-c="1">Side</button><button data-c="2">Catapult</button><button data-c="3">Cup</button><button data-c="4">Cinematic</button><button data-a="save" id="rsave">Save to gallery</button><button data-a="exit">Exit replay</button></span></div></div>
-<div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><div id="vig"></div><div id="fl"></div>
+<div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Settings" aria-label="Settings">⚙</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="vig"></div><div id="fl"></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
 <div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="toast"></div><div id="abar"></div>
@@ -738,7 +738,7 @@ $('gset').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gset').hidden=tru
 if(k=='preset'){g.preset=PRN[(PRN.indexOf(g.preset)+1)%4];Object.assign(g,GFXP[g.preset])}
 else{if(k=='shadow')g.shadow=(g.shadow+1)%5;else if(k=='tex')g.tex=(g.tex+1)%4;else if(k=='part')g.part=(g.part+1)%4;else if(k=='res')g.res=(g.res+1)%4;else if(k=='env')g.env=(g.env+1)%4;else if(k=='tod'){g.tod=TODN[(TODN.indexOf(g.tod)+1)%4];todFirst=false;envKey=''}else g[k]=g[k]?0:1;if(k!='tod'&&k!='shake'&&k!='auto')g.preset='custom'}
 S.set.fx=g.part;save();guard('apply',gfxApplyAll);drawGfx()};
-$('gfxBtn').onclick=$('gfxHud').onclick=()=>{drawGfx();$('gset').hidden=false};
+$('gfxBtn').onclick=()=>{drawGfx();$('gset').hidden=false};
 // ---------- expansion: data, save, progression ----------
 const WORLDS=[0,1,2,5,4,3],WICON=['🌳','🏜️','🏔️','🏝️','🌋','🚀'],
 WTXT=['Beginner meadows: grass, hills and wooden crates. Mostly sunny.','Sand slows your rolls. Strong winds, canyon ramps and sandpits.','Slippery ice, snowstorms and freezing fog.','Water hazards, moving platforms and ocean winds.','Lava pools, explosive barrels, heat and ash.','Low gravity, floating platforms and magnetic fields.'],
@@ -1157,6 +1157,9 @@ for(const x of[-1.6,1.6])for(const z of[-1.6,1.6])P(.3,h,.3,x,h/2,z);
 P(3.8,.2,3.8,0,h,0);for(const z of[-1.6,1.6])P(3.4,.12,.12,0,h*.5,z)}
 
 let stashG=null;
+
+(()=>{const g=$('gear'),m=$('gmenu');g.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};m.onclick=()=>{m.hidden=true};document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==g)m.hidden=true},true);
+setInterval(()=>{const busy=state=='replay'||G.edit||!$('ov').hidden||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('maps').hidden||!$('gal').hidden;g.style.display=busy?'none':'';if(busy)m.hidden=true},250)})();
 // ---------- loop ----------
 const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt*AB.ts;
