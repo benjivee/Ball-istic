@@ -230,7 +230,7 @@ const dirtTex=()=>mkTex('dirt',256,64,(g,w,h)=>{const gr=g.createLinearGradient(
 const noiseTex=()=>mkTex('noise',128,128,(g,w)=>{g.fillStyle='#808080';g.fillRect(0,0,w,w);for(let k=0;k<2500;k++){g.fillStyle='rgba('+(rnd(0,255)|0)+','+(rnd(0,255)|0)+','+(rnd(0,255)|0)+',.25)';g.fillRect(rnd(0,w),rnd(0,w),rnd(1,4),rnd(1,4))}},false);
 // ----- metals, environment reflections, cleanup -----
 const envMats=[];let envTex=null,envRT=null;
-function envReg(m){if(envMats.length>80)for(let i=envMats.length;i--;)if(envMats[i].userData.dead)envMats.splice(i,1);envMats.push(m);if(envTex)m.envMap=envTex;return m}
+function envReg(m){if(envMats.length>80)for(let i=envMats.length;i--;)if(envMats[i].userData.dead)envMats.splice(i,1);m.userData.eb=m.envMapIntensity;m.envMapIntensity*=(gfxLight.ek||1);envMats.push(m);if(envTex)m.envMap=envTex;return m}
 const mm=(c,rough=.35,metal=.9,o={})=>envReg(mat(c,Object.assign({metalness:metal*.45,roughness:Math.max(rough,.62)+.12,envMapIntensity:.3},o)));
 function gfxKill(o){o.traverse(c=>{if(c.geometry&&!c.geometry.userData.keep)c.geometry.dispose();(c.material?(Array.isArray(c.material)?c.material:[c.material]):[]).forEach(m=>{if(!m.userData.keep){m.userData.dead=1;m.dispose()}})})}
 const catWood=()=>{if(C(2))return mm(0x9aa5b2,.38,.85);const ck=S.x.ck,t=woodTex(ck?CSK[ck][2]:C(1)?'#7a4a22':'#a9713a',ck?'k'+ck:C(1)?'r':'n');return mat(0xffffff,{map:t,bumpMap:t,bumpScale:.9,roughness:.82})};
@@ -349,8 +349,8 @@ gc.top.lerp(gt.top,k);gc.hor.lerp(gt.hor,k);gc.sun.lerp(gt.sun,k);gc.hS.lerp(gt.
 skyU.uTop.value.copy(gc.top);skyU.uHor.value.copy(gc.hor);skyU.uSunDir.value.copy(gc.dir);skyU.uSunCol.value.copy(gc.sun).multiplyScalar(1-.85*Math.max(dk,fg));skyU.uNight.value=gc.night;skyU.uFlash.value=lflash;
 scene.background.copy(gc.hor);scene.fog.color.copy(gc.hor).convertSRGBToLinear();
 const key=nm+'|'+m+'|'+'';if(key!==envKey){envKey=key;envT=.8}}catch(e){gfxBad=1;console.warn('graphics sky',e)}}
-function gfxLight(){if(gfxBad)return;hemiL.color.copy(gc.hS).convertSRGBToLinear();hemiL.groundColor.copy(gc.hG).convertSRGBToLinear();hemiL.intensity=gc.hemiI+lflash*1.2;sun.color.copy(gc.sun).convertSRGBToLinear();sun.intensity=gc.sunI+lflash*.5}
-function gfxEnv(){if(S.gfx.env<1||!pm)return;guard('env',()=>{const rt=pm.fromScene(envScene,.02);if(envRT)envRT.dispose();envRT=rt;envTex=rt.texture;envMats.forEach(m=>{m.envMap=envTex;m.needsUpdate=true})})}
+function gfxLight(){if(gfxBad)return;const ek=Math.max(.12,Math.min(1,.2+.4*(gc.sunI+gc.hemiI)))*(1-.5*gc.night);if(Math.abs(ek-(gfxLight.ek||0))>.01){gfxLight.ek=ek;for(const m of envMats)m.envMapIntensity=(m.userData.eb||(m.userData.eb=m.envMapIntensity||.3))*ek}hemiL.color.copy(gc.hS).convertSRGBToLinear();hemiL.groundColor.copy(gc.hG).convertSRGBToLinear();hemiL.intensity=gc.hemiI+lflash*1.2;sun.color.copy(gc.sun).convertSRGBToLinear();sun.intensity=gc.sunI+lflash*.5}
+function gfxEnv(){if(S.gfx.env<1||!pm)return;guard('env',()=>{const sc=skyU.uSunCol.value.clone(),nt=skyU.uNight.value,fl=skyU.uFlash.value;skyU.uSunCol.value.multiplyScalar(.1);skyU.uNight.value=0;skyU.uFlash.value=0;let rt;try{rt=pm.fromScene(envScene,.02)}finally{skyU.uSunCol.value.copy(sc);skyU.uNight.value=nt;skyU.uFlash.value=fl}if(envRT)envRT.dispose();envRT=rt;envTex=rt.texture;envMats.forEach(m=>{m.envMap=envTex;m.needsUpdate=true})})}
 // ----- particles: dust, splash, sparks, fire, splinters -----
 const PL=[],PSN=500,PSA=500,PSD=400;let pc=0;
 const PCAP=()=>[0,150,300,520][S.gfx.part];
