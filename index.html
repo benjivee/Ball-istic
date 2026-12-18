@@ -62,6 +62,13 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--
 #sbx{position:fixed;left:8px;right:8px;bottom:8px;z-index:3;display:none;padding:6px 10px}#sbx .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:3px 0}#sbx button{padding:3px 9px}#sbx button.sel{background:var(--pop);color:#fff}#sbx input{font:inherit;padding:4px;border:2px solid var(--ink);border-radius:8px;max-width:130px}
 #mh{font-weight:700}
 @media (max-width:600px){#ov{inset:44px 2% 8px}#hmenu button{font-size:13px;padding:4px 8px}}
+#rk{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:6;display:none;background:#2b1d4eee;color:#fff;border:4px solid #fff3cf;border-radius:18px;padding:14px 26px 16px;text-align:center;min-width:280px;max-width:92vw;animation:rkin .35s ease-out}
+#rk .rkh{font-weight:800;letter-spacing:2px;font-size:14px;opacity:.9}#rk .rkd{font-weight:800;letter-spacing:3px;margin-bottom:4px}#rk .rks{opacity:.8;font-size:13px;margin-bottom:6px}
+#rk .rkl{font-size:110px;line-height:1;font-weight:900;color:var(--c);text-shadow:0 4px 0 #0006,0 0 24px var(--c);animation:rkpop .7s cubic-bezier(.2,1.6,.4,1) both}
+#rk .rkl.rS{background:linear-gradient(90deg,#ff5d73,#ffd23f,#7dffb0,#4aa8ff,#c07bff,#ff5d73);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:rkpop .7s cubic-bezier(.2,1.6,.4,1) both,rkrb 2s linear infinite;filter:drop-shadow(0 0 14px #ffd23f)}
+#rk .rkm{font-weight:800;font-size:20px;margin:8px 0 4px;color:#ffd23f}#rk .rkp{font-size:14px}#rk .rkn{color:#7dffb0;font-weight:800;margin-top:4px}#rk .rkb{margin-top:10px;display:flex;gap:10px;justify-content:center}
+@keyframes rkin{from{opacity:0;transform:translate(-50%,-44%) scale(.9)}}@keyframes rkpop{from{transform:scale(3) rotate(-14deg);opacity:0}60%{transform:scale(.9) rotate(3deg)}to{transform:scale(1);opacity:1}}@keyframes rkrb{to{background-position:300% 0}}
+.rkchip{display:inline-block;min-width:1.2em;text-align:center;margin-left:4px;padding:0 4px;border-radius:6px;background:#2b1d4e;font-weight:900}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
@@ -72,7 +79,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--
 <div id="rbar" class="box"><button id="rpBtn">REPLAY</button></div>
 <div id="rp" style="display:none"><div id="rtop" class="box">REPLAYING | <span id="rcam"></span> | <span id="rspd"></span></div><div id="rtitle"></div>
 <div id="rctl" class="box"><input id="rsl" type="range" min="0" max="1000" value="0" style="width:100%"><button id="rplay" data-a="play">Pause</button><button data-a="rst">Restart</button><button data-s="0.25">0.25x</button><button data-s="0.5">0.5x</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-a="slo">Auto slow-mo</button><span style="width:100%;text-align:center"><button data-c="0">Follow</button><button data-c="1">Side</button><button data-c="2">Catapult</button><button data-c="3">Cup</button><button data-c="4">Cinematic</button><button data-a="save" id="rsave">Save to gallery</button><button data-a="exit">Exit replay</button></span></div></div>
-<div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Settings" aria-label="Settings">⚙</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="vig"></div><div id="fl"></div>
+<div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Settings" aria-label="Settings">⚙</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="rk" class="box"></div><div id="vig"></div><div id="fl"></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
 <div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="toast"></div><div id="abar"></div>
@@ -512,7 +519,7 @@ const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x88888
 const bits=[];
 function puff(p,c,n=1,s=2,kind){fxSpawn(p,c,n,s,kind)}
 const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1)*(B(12)?.95:1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
-let timer;function reset(){clearTimeout(timer);modePrep();AB.ts=1;AB.slowT=0;document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();wxCheck();ui()}
+let timer;function reset(){clearTimeout(timer);rkHide();modePrep();AB.ts=1;AB.slowT=0;document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();wxCheck();ui()}
 function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);launchPre(v);V.copy(v);startRec();wxLaunch();launchPost();state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
 function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=BALLS[[3,1,2,10].find(B)||0][4],xbm=(AB.xb&&vn<-1)?(AB.xb=0,1.8):1;if(glassCheck(vn))return;
 V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:gDamp);V.addScaledVector(n,-vn*(vn<-1?e*gBnc*(n.y>.9?WF.bnc:1)*xbm:0));spinKick(n,vn);
@@ -751,7 +758,7 @@ const DFX=[['Confetti (default)',0],['Star burst',100],['Fireworks',250],['Heart
 const CSK=[['Classic wood',0,'#a9713a'],['Ocean blue',120,'#2d6cdf'],['Candy pink',150,'#ff7eb6'],['Midnight',200,'#2b2f55'],['Royal gold',500,'#e1b12c'],['Ghost (secret)',-1,'#cfd8e6']];
 const DECO=[['None',0],['Bunting flags',80],['Lanterns',150],['Balloons',120],['Sunflowers',200]];
 const ABIL=[['slow','Slow motion',200,'⏳','Slows time for 2.5 seconds.'],['boost','Midair boost',250,'🚀','A burst of speed along your flight.'],['wind','Wind control',300,'🌬️','Reverses the wind for 4 seconds.'],['brake','Air brake',200,'🛑','Slows the ball for about a second.'],['xb','Extra bounce',350,'🏀','Your next hard bounce is much bouncier.'],['magn','Magnetic attraction',450,'🧲','Pulls you toward the cup for 4 seconds.']];
-const X0=()=>({xp:0,pl:1,pres:0,done:{},ach:{},med:{},sec:{},st:{shots:0,wins:0,targets:0,streak:0,bestStreak:0,maxd:0,perfect:0,hio:0,tricks:0,abil:0,rings:0,breaks:0,allt:0},daily:{d:'',list:[],sk:0},best:{trick:0,tp:0,endless:0,tt:0},ab:[],abOn:[],plat:0,plats:[0],trails:[0],trail:0,lfxs:[0],lfx:0,dfxs:[0],dfx:0,cks:[0],ck:0,decs:[0],dec:0,mute:0,touch:0,egg:0});
+const X0=()=>({xp:0,pl:1,pres:0,done:{},ach:{},med:{},sec:{},st:{shots:0,wins:0,targets:0,streak:0,bestStreak:0,maxd:0,perfect:0,hio:0,tricks:0,abil:0,rings:0,breaks:0,allt:0},rk:{b:{},l:{},sc:{},ms:{}},daily:{d:'',list:[],sk:0},best:{trick:0,tp:0,endless:0,tt:0},ab:[],abOn:[],plat:0,plats:[0],trails:[0],trail:0,lfxs:[0],lfx:0,dfxs:[0],dfx:0,cks:[0],ck:0,decs:[0],dec:0,mute:0,touch:0,egg:0});
 function fixSave(){const nm=(v,d,lo=0,hi=1e12)=>(typeof v=='number'&&isFinite(v))?Math.min(hi,Math.max(lo,v)):d,
 ar=(v,d,max)=>Array.isArray(v)?[...new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<max))]:d,ob=v=>v&&typeof v=='object'&&!Array.isArray(v);
 S.level=Math.floor(nm(S.level,1,1,99999));S.money=Math.floor(nm(S.money,0));
@@ -763,6 +770,7 @@ const d=X0(),x=ob(S.x)?S.x:{};S.x=Object.assign(d,x);
 S.x.st=Object.assign(X0().st,ob(x.st)?x.st:{});S.x.best=Object.assign(X0().best,ob(x.best)?x.best:{});
 S.x.daily=ob(x.daily)&&Array.isArray(x.daily.list)?Object.assign({d:'',list:[],sk:0},x.daily):X0().daily;
 for(const k of['done','ach','med','sec'])if(!ob(S.x[k]))S.x[k]={};
+const rk0=ob(x.rk)?x.rk:{},rkOk=/^(c\d{1,5}|t\d{1,5}|tt)$/;S.x.rk={b:{},l:{},sc:{},ms:{}};for(const k in rk0.b||{})if(rkOk.test(k)){const v=rk0.b[k];if(Number.isInteger(v)&&v>=0&&v<=6){S.x.rk.b[k]=v;const l=(rk0.l||{})[k];S.x.rk.l[k]=Number.isInteger(l)&&l>=0&&l<=6?l:v;S.x.rk.sc[k]=nm((rk0.sc||{})[k],0,0,100)}}for(const k in rk0.ms||{})if(rk0.ms[k]===1&&/^[A-Za-z0-9]{1,12}$/.test(k))S.x.rk.ms[k]=1;
 S.x.xp=nm(S.x.xp,0);S.x.pl=Math.floor(nm(S.x.pl,1,1,99));S.x.pres=Math.floor(nm(S.x.pres,0,0,999));
 S.x.ab=Array.isArray(S.x.ab)?S.x.ab.filter(i=>ABIL.some(a=>a[0]==i)):[];S.x.abOn=(Array.isArray(S.x.abOn)?S.x.abOn:[]).filter(i=>S.x.ab.includes(i)).slice(0,3);
 const L=[['plats',PLATS],['trails',TRAILS],['lfxs',LFX],['dfxs',DFX],['cks',CSK],['decs',DECO]];
@@ -934,7 +942,7 @@ if(id=='slow'){AB.slowT=2.5;AB.ts=.35}else if(id=='boost'){V.addScaledVector(V.c
 function blink(){if(state!='fly'||!B(11)||AB.blink)return;AB.blink=1;evt('tele',P);P.addScaledVector(V.clone().normalize(),7);evt('tele',P);abHud()}
 function launchPre(v){if(C(13)&&aim.p>.97){v.multiplyScalar(1.12);flash('OVERCHARGED!','#ff5d73')}}
 function launchPost(){AB={ts:1,wind:1,xb:0,slowT:0,windT:0,brakeT:0,magnT:0,used:{},cd:0,any:0,blink:0};G.ck0=G.ck;rec.ck=G.ck0;rec.mode=G.mode;rec.sb=G.sb;rec.lv=G.lv;G.hits=0;G.hoops=0;G.tgPay=0;G.teleCd=0;
-const key=G.lv+G.mode;if(G.tl!==key){G.tl=key;G.tries=0}G.tries++;
+const key=G.lv+G.mode;if(G.tl!==key){G.tl=key;G.tries=0;G.ft=0}G.tries++;
 stat('shots');if(G.mode=='target')G.ammo--;
 const lf=S.x.lfx;if(lf==1)puff(start,0xcccccc,20,4);else if(lf==2)puff(start,0xffe27a,30,6,'spark');else if(lf==3){puff(start,0xff8a00,26,5,'spark');puff(start,0xff8a00,10,3)}
 abHud();modeHud()}
@@ -974,37 +982,41 @@ ovHide();setHome(false);reset();if(m=='sandbox')sbxPanel(true);toast(MODES.find(
 // ----- results -----
 function shotFx(){const d=S.x.dfx,p=P;if(d==1)puff(p,0xffe27a,50,9,'spark');else if(d==2){for(let i=0;i<5;i++){const q=p.clone();q.x+=rnd(-2,2);q.y+=2+rnd(0,3);q.z+=rnd(-2,2);puff(q,[0xff5d73,0x7dffb0,0x8fe3ff,0xffd23f,0xc07bff][i],40,9,'spark')}}else if(d==3)puff(new R.Vector3(p.x,p.y+1,p.z),0xff6fa5,30,5)}
 function worldDone(L){const w=Math.floor((L-1)/10);if(w>5)return;for(let i=w*10+1;i<=w*10+10;i++)if(!S.x.done[i])return;if(S.x.med['w'+w])return;S.x.med['w'+w]=nowDay();const m=150*(w+1);S.money+=m;toast('🥇 World complete: '+MAPS[WORLDS[w]][0]+'! +$'+m,'#ffd23f');addXP(120)}
-function win(wc){if(state!='fly')return;state='done';endRec(1);G.ck=G.ck0+T;wc=wc||cups[0];const m=G.mode,mult=wc.mult||1,L=G.lv;let pay=0,xp=0,html='',first=0,after=null;const lv=live();
+function win(wc){if(state!='fly')return;state='done';endRec(1);G.ck=G.ck0+T;wc=wc||cups[0];const m=G.mode,mult=wc.mult||1,L=G.lv;let pay=0,xp=0,html='',first=0,after=null,card=null;const lv=live();
 const perfect=!!rec.perfect;
 if(m=='classic'||m=='endless'||m=='time'){
  if(m=='classic'){first=L==S.level;const base=2*L,bon=Math.round(base*(rec.bonus||0)/100);pay=Math.round(((first?(base+bon)*mult:Math.ceil((base+bon)*mult*.25)))*payMul());xp=first?10+L*1.5:3;
  html='Level completed!<br>+$'+pay+(bon&&first?'<br><small>incl. $'+bon+' weather bonus</small>':'')+(mult>1?'<br><small>x'+mult+' bonus cup!</small>':'')+(first?'':'<br><small>replayed level: reduced reward</small>');
- if(lv){S.x.done[L]=1;if(first)S.level++;worldDone(L);G.hio=perfect&&G.tries==1&&first}}
+ if(lv){S.x.done[L]=1;if(first)S.level++;worldDone(L);G.hio=perfect&&G.tries==1&&first}
+ card=rankFlow('c'+L,{L,tries:G.tries,ft:(G.ft||0)+T,wc,perfect,base:2*L,pay,first,k:'level'});if(card)pay+=card.extra;if(lv)S.money+=pay}
  else if(m=='endless'){const n=G.run.n;pay=Math.round(1.5*n*mult*payMul());let ms=0;if(n%5==0)ms=Math.round(25*n/5*payMul());pay+=ms;xp=8+n;html='Round '+n+' cleared!<br>+$'+pay+(ms?'<br><small>incl. $'+ms+' milestone bonus</small>':'');
  if(lv){G.run.earned+=pay;G.run.n++;if(n>S.x.best.endless)S.x.best.endless=n}else G.run.n++}
  else{const p=Math.round(1.5*L*mult*payMul());pay=p;xp=6;G.run.i++;G.run.earned+=pay;html='Level '+G.run.i+'/5 cleared!<br>+$'+pay;
  if(G.run.i>=5){const left=Math.max(0,Math.floor(G.run.left)),tb=left*Math.max(1,Math.round(payMul())),used=120-left;pay+=tb;G.run.earned+=tb;html='Time trial complete!<br>+$'+pay+'<br><small>time bonus $'+tb+' ('+used+'s)</small>';xp=40;after='ttend';
-  if(lv){if(!S.x.best.tt||used<S.x.best.tt){S.x.best.tt=used;html+='<br><small>New best time!</small>'}}}}
- if(lv)S.money+=pay;
+  if(lv){if(!S.x.best.tt||used<S.x.best.tt){S.x.best.tt=used;html+='<br><small>New best time!</small>'}}
+  card=rankFlow('tt',{L:0,used,base:30,pay,k:'time'});if(card)pay+=card.extra}}
+ if(lv&&m!='classic')S.money+=pay;
 }else if(m=='trick'){const P2=G.plan,n=G.lv,ok=G.hoops>=(G.req.hoops||0)&&!G.req.bell;
  if(ok){first=!G.secret&&n>S.x.best.trick;const bonus=Math.round(2*n+4*G.hoops+(P2.type=='bank'?8:0)+(P2.type=='low'?6:0));pay=Math.round((3*n+bonus)*payMul());if(!first)pay=Math.ceil(pay*.25);xp=first?25+3*n:4;
   html='TRICK SHOT!<br>+$'+pay+'<br><small>incl. $'+bonus+' difficulty bonus</small>';
   if(lv){S.money+=pay;stat('tricks');dpush('trick');if(first){S.x.best.trick=n;G.lv=n+1}
    if(G.special&&!S.x.med['c'+G.special]){S.x.med['c'+G.special]=nowDay();S.money+=200;html+='<br><small>World challenge medal! +$200</small>'}
-   if(G.secret=='ring'&&!S.skins.includes(9)){giveItem('skin',9);toast('🌌 Rare skin unlocked: Cosmic Ball','#c07bff')}}}
+   if(G.secret=='ring'&&!S.skins.includes(9)){giveItem('skin',9);toast('🌌 Rare skin unlocked: Cosmic Ball','#c07bff')}}
+  if(!G.secret){card=rankFlow('t'+n,{L:n,tries:G.tries,ft:(G.ft||0)+T,wc,perfect,base:3*n,pay,first,k:'trick',bt:(G.req.hoops||0)+(P2.type=='bell'?1:0),bn:G.hoops+(P2.type=='bell'?1:0)});if(card){pay+=card.extra;S.money+=card.extra}}}
  else{pay=Math.round(n*.5*payMul());html='In the cup, but the trick was not completed!<br>+$'+pay+'<br><small>'+(G.req.hoops?'Pass all the hoops. ':'')+(G.req.bell?'Hit the bell first.':'')+'</small>';if(lv)S.money+=pay;xp=2;G.hio=false}
 }else{html='Test shot scored!'}
 if(lv){stat('wins');const st=S.x.st;st.streak++;st.bestStreak=Math.max(st.bestStreak,st.streak);st.maxd=Math.max(st.maxd,Math.round(wc.x));if(perfect){stat('perfect');xp+=10}if(G.hio){stat('hio');html+='<br><small>HOLE IN ONE!</small>'}
  const dd=S.x.daily;dailyCheck();S.x.daily.sk++;for(const c of S.x.daily.list)if(c.ev=='streak'&&!c.c)c.p=Math.max(c.p,Math.min(c.g,S.x.daily.sk));
  dpush('win');if(!AB.any)dpush('noab');if(rec.w&&rec.w.type=='stormy')dpush('storm');if(wc.x>=30)dpush('far');addXP(xp);achCheck()}
-G.hio=false;save();ui();msg.innerHTML=html;cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);shotFx();[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));
-if(m=='endless'||m=='time'||m=='classic'||m=='trick'){const k=(S.level-1)/10;
+G.hio=false;save();ui();msg.innerHTML=card?'':html;if(card)rkShow(card,m,first,after);cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);shotFx();[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));
+if(card){}
+else if(m=='endless'||m=='time'||m=='classic'||m=='trick'){const k=(S.level-1)/10;
  if(m=='classic'&&first&&Number.isInteger(k)&&k<WORLDS.length)timer=setTimeout(()=>{msg.textContent='';travelPrompt(k)},1500);
  else if(after=='ttend')timer=setTimeout(()=>{msg.textContent='';endRun('Time trial complete!')},2500);
  else timer=setTimeout(reset,quick()?3200:5000)}
 else timer=setTimeout(reset,2500)}
 const quick=()=>C(6)||C(12);
-function miss(why){if(state!='fly')return;state='done';endRec(0);G.ck=G.ck0+T;const m=G.mode;
+function miss(why){if(state!='fly')return;state='done';endRec(0);G.ck=G.ck0+T;G.ft=(G.ft||0)+T;const m=G.mode;
 if(live()){S.x.st.streak=0;S.x.daily.sk=0}
 if(m=='target'){const left=G.ammo,all=G.tgHit>=G.tgTotal,half=G.tgHit*2>=G.tgTotal;let t=G.hits?G.hits+' target'+(G.hits>1?'s':'')+' hit! +$'+G.tgPay:'No targets hit.';
  if(all){const b=Math.round((5+3*G.round)*payMul());if(live()){S.money+=b;stat('allt');if(!G.secret&&G.round>S.x.best.tp)S.x.best.tp=G.round;addXP(20+G.round*2);achCheck()}t+='<br>ROUND CLEARED! +$'+b;G.round++;G.gone={};G.tgHit=0;G.ammo=3;if(G.secret=='vault'&&live()&&!S.skins.includes(8)){giveItem('skin',8);toast('🥇 Rare skin unlocked: Golden Ball','#ffd23f')}if(G.secret=='vault'){if(live())S.money+=Math.round(150*payMul());G.secret=0;G.round=Math.max(1,S.x.best.tp+1)}}
@@ -1063,9 +1075,9 @@ const SCR={
 modes(){const b=S.x.best,info={classic:'Level '+S.level,trick:'Best trick shot: '+b.trick,target:'Best round: '+b.tp,endless:'Best round: '+b.endless,time:'Best time: '+(b.tt?b.tt+'s':'none')};
 return nav('Game modes')+'<div class="grid">'+MODES.map(m=>card(m[2],m[1],m[3]+'<br><small>'+(m[0]=='sandbox'?'Free play':info[m[0]])+'</small>',bt('mode:'+m[0],'Play'))).join('')+'</div>'},
 worlds(){const un=unlocked();return nav('World map')+'<div class="grid">'+WORLDS.map((w,i)=>{const ok=i<un,done=[...Array(10)].filter((_,j)=>S.x.done[i*10+j+1]||i*10+j+1<S.level).length,cur=(S.map||0)==w;
-return card(WICON[i],MAPS[w][0].replace(' (low gravity)',''),WTXT[i]+'<br><small>'+(ok?'Levels cleared: '+done+'/10'+(S.x.med['w'+i]?' 🥇':''):'Reach level '+(i*10+1)+' to unlock')+'</small>',ok?bt('levels:'+i,'Levels')+bt('setworld:'+i,cur?'✓ Here':'Go here',cur):'🔒',ok?cur?'on':'':'locked')}).join('')+'</div>'},
-levels(i){i=+i;const w=WORLDS[i],stars=['a','b'].filter(k=>S.x.sec[i+k]).length;let h=nav(MAPS[w][0].replace(' (low gravity)',''),'worlds')+`<p>${WTXT[i]}<br>Hidden stars found here: ${stars}/2</p><div class="grid lv">`;
-for(let n=i*10+1;n<=i*10+10;n++){const d=S.x.done[n]||n<S.level,lock=n>S.level;h+=bt('lvl:'+n,lock?'🔒 '+n:(d?'✓ ':'▶ ')+'Level '+n,lock)}
+return card(WICON[i],MAPS[w][0].replace(' (low gravity)',''),WTXT[i]+'<br><small>'+(ok?'Levels cleared: '+done+'/10'+(S.x.med['w'+i]?' 🥇':'')+' | S: '+rkWorld(i).S+' A: '+rkWorld(i).A+' | Avg '+(rkWorld(i).avg===undefined?'-':RK[rkWorld(i).avg]):'Reach level '+(i*10+1)+' to unlock')+'</small>',ok?bt('levels:'+i,'Levels')+bt('setworld:'+i,cur?'✓ Here':'Go here',cur):'🔒',ok?cur?'on':'':'locked')}).join('')+'</div>'},
+levels(i){i=+i;const w=WORLDS[i],stars=['a','b'].filter(k=>S.x.sec[i+k]).length;let h=nav(MAPS[w][0].replace(' (low gravity)',''),'worlds')+`<p>${WTXT[i]}<br>Hidden stars found here: ${stars}/2</p>${rkWorldHtml(i)}<div class="grid lv">`;
+for(let n=i*10+1;n<=i*10+10;n++){const d=S.x.done[n]||n<S.level,lock=n>S.level;const rb=S.x.rk.b['c'+n];h+=bt('lvl:'+n,lock?'🔒 '+n:(d?'✓ ':'▶ ')+'Level '+n+(rb!==undefined?'<span class="rkchip" style="color:'+RKC[rb]+'">'+RK[rb]+'</span>':''),lock)}
 h+='</div><h3>World challenge</h3><div class="grid">'+card('🤹','Trick challenge',`A hard trick shot (trick level ${3+i*3}). Reward: $200 and a medal.${S.x.med['c'+(i+1)]?' 🏅 Done':''}`,bt('special:'+i,'Try it'))+'</div>';
 h+='<h3>Secret levels</h3><div class="grid">'+SECRETS.map(s=>{const ok=s[4]();return card(ok?s[2]:'❓',ok?s[1]:'???',ok?s[5]:s[3],ok?bt('secret:'+s[0],'Play'):'🔒')}).join('')+'</div>';return h},
 load(){const slots=2+(S.x.pl>=10?1:0);return nav('Loadout: abilities and platforms')+`<p>Equip up to ${slots} abilities${slots<3?' (a third slot unlocks at player level 10)':''}. Use them in flight with keys 1-3 or the buttons. Each can be used once per shot.</p><div class="grid">`+ABIL.map(a=>{const own=S.x.ab.includes(a[0]),on=S.x.abOn.includes(a[0]);
@@ -1160,6 +1172,50 @@ let stashG=null;
 
 (()=>{const g=$('gear'),m=$('gmenu');g.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};m.onclick=()=>{m.hidden=true};document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==g)m.hidden=true},true);
 setInterval(()=>{const busy=state=='replay'||G.edit||!$('ov').hidden||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('maps').hidden||!$('gal').hidden;g.style.display=busy?'none':'';if(busy)m.hidden=true},250)})();
+
+// ---------- ranking: S A B C D E F ----------
+const RK=['F','E','D','C','B','A','S'],RKN=['VERY POOR','POOR','AVERAGE','GOOD','GREAT!','EXCELLENT!','LEGENDARY!'],
+RKC=['#e5484d','#8b929a','#4a90e2','#cd7f32','#c9d1d9','#f2b01e','#ffd23f'],
+RKMIN=[0,20,40,55,70,85,95],RKB=[0,0,.05,.1,.3,.6,1],RKXP=[0,0,0,0,3,8,25],
+RKOV={},  // per-level overrides, e.g. RKOV[5]={par:12,slack:1,w:{att:.5,acc:.2,time:.05,bon:.25}}
+RKCFG=(k,L)=>Object.assign({slack:k=='trick'?0:Math.floor(L/20),par:k=='trick'?8+L*.4:6+L*.3,w:{att:.4,acc:.25,time:.1,bon:.25}},(k=='level'&&RKOV[L])||{});
+const rankIdx=s=>{let i=0;for(let k=0;k<7;k++)if(s>=RKMIN[k])i=k;return i};
+const rkSpan=(r,sz)=>r===undefined?'<span style="opacity:.45">-</span>':`<b style="color:${RKC[r]};${sz?'font-size:'+sz:''}">${RK[r]}</b>`;
+// score 0-100 from attempts, shot accuracy, flight time and bonus objectives. Power and weight upgrades are not part of it.
+function rankScore(o){const c=o.cfg,w=c.w,t=Math.max(1,o.tries-c.slack),att=Math.max(0,[100,80,60,42,28,15][Math.min(5,t-1)]-(t>6?(t-6)*3:0)),
+tm=Math.max(0,Math.min(100,100-Math.max(0,(o.ft-c.par)/c.par)*100));let s;
+if(o.bt>0)s=att*w.att+o.acc*w.acc+tm*w.time+(o.bn/o.bt*100)*w.bon;else s=(att*w.att+o.acc*w.acc+tm*w.time)/(1-w.bon);
+return Math.max(0,Math.min(100,Math.round(s)))}
+function shotAcc(o){let acc=100;const e=rec&&rec.ev.find(v=>v[1]=='cup'),wc=o.wc;if(wc){const x=e?e[2]:P.x,z=e?e[4]:P.z,d=Math.hypot(x-wc.x,z-wc.z);acc=100*Math.max(0,1-d/Math.max(.6,wc.r||1.2))}
+if(!o.perfect)acc*=.9;if(AB.any)acc-=15;return Math.round(Math.max(0,Math.min(100,acc)))}
+function rkCounts(){const b=S.x.rk.b,c=r=>Object.keys(b).filter(k=>k[0]=='c'&&b[k]>=r).length;return{S:Object.keys(b).filter(k=>k[0]=='c'&&b[k]==6).length,A:Object.keys(b).filter(k=>k[0]=='c'&&b[k]==5).length,done:Object.keys(b).filter(k=>k[0]=='c').length,SA:c(5)}}
+function rkWorld(i){const b=S.x.rk.b,l=[];for(let n=i*10+1;n<=i*10+10;n++)if(b['c'+n]!==undefined)l.push(b['c'+n]);const avg=l.length?l.reduce((a,c)=>a+c,0)/l.length:null;
+return{n:l.length,avg:avg===null?undefined:Math.round(avg),S:l.filter(r=>r==6).length,A:l.filter(r=>r==5).length,pct:l.length*10}}
+const RKMS=[['S10','10 S ranks',()=>rkCounts().S>=10,500,100],['A25','25 A or S ranks',()=>rkCounts().SA>=25,1000,200],...WORLDS.map((w,i)=>['W'+i,'All S in '+MAPS[w][0].replace(' (low gravity)',''),()=>rkWorld(i).S==10,400*(i+1),150]),['ALL','S rank on every level',()=>rkCounts().S>=60,10000,1000]];
+function rkMilestones(){const out=[];for(const[id,name,ok,money,xp]of RKMS){if(S.x.rk.ms[id]||!ok())continue;S.x.rk.ms[id]=1;S.money+=money;addXP(xp);out.push([name,money,xp])}return out}
+function rankFlow(key,o){if(!live())return null;const k=o.k,L=o.L;let score,acc,bt=o.bt||0,bn=o.bn||0,ft=o.ft,tries=o.tries;
+if(k=='time'){acc=null;score=Math.max(0,Math.min(100,Math.round((120-o.used)/80*100)));ft=o.used;tries=null}
+else{acc=shotAcc(o);if(k=='level'){bt=FT.tg.filter(t=>!t.bell).length+FT.rings.filter(r=>r.type!='boost'&&r.type!='turn').length;bn=Math.min(bt,G.hits+G.hoops)}
+score=rankScore({cfg:RKCFG(k,L),tries,acc,ft,bt,bn})}
+const R_=S.x.rk,r=rankIdx(score),prev=R_.b[key],first=prev===undefined,imp=first||r>prev;
+R_.l[key]=r;R_.sc[key]=Math.max(R_.sc[key]||0,score);if(imp)R_.b[key]=r;
+let extra=0,xp=0;if(imp){extra=Math.round(o.base*(RKB[r]-(first?0:RKB[prev]))*payMul());xp=RKXP[r]-(first?0:RKXP[prev]);if(xp>0)addXP(xp)}
+const ms=rkMilestones();G.tl='';G.ft=0;
+return{key,k,r,score,prev,first,imp,extra,tries,acc,ft,bt,bn,pay:o.pay+extra,ms,xp}}
+let rkNext=null;
+function rkShow(c,m,first,after){const el=$('rk');rkNext=()=>{const kk=(S.level-1)/10;if(after=='ttend')endRun('Time trial complete!');else if(m=='classic'&&first&&Number.isInteger(kk)&&kk<WORLDS.length)travelPrompt(kk);else reset()};
+const row=(a,b)=>`<div>${a}: <b>${b}</b></div>`;
+el.innerHTML=`<div class="rkh">${c.k=='time'?'TIME TRIAL COMPLETED':c.k=='trick'?'TRICK SHOT COMPLETED':'LEVEL COMPLETED'}</div><div class="rkl r${RK[c.r]}" style="--c:${RKC[c.r]}">${RK[c.r]}</div><div class="rkd" style="color:${RKC[c.r]}">${RKN[c.r]}</div><div class="rks">Score ${c.score}/100</div>`
++(c.tries!==null?row('Attempts',c.tries):'')+(c.acc!==null?row('Accuracy',c.acc+'%'):'')+row(c.k=='time'?'Time':'Flight time',c.ft.toFixed(1)+' seconds')+(c.bt>0?row('Bonus objectives',c.bn+'/'+c.bt):'')+(c.extra?row('Rank bonus','+$'+c.extra+(c.xp>0?' and +'+c.xp+' XP':'')):'')
++`<div class="rkm">MONEY EARNED: $${c.pay}</div><div class="rkp">Previous best: ${c.first?'none':rkSpan(c.prev)} ${c.imp?(c.first?'<span class="rkn">First rank!</span>':'<span class="rkn">NEW PERSONAL BEST!</span>'):'<span style="opacity:.7">Best stays '+RK[c.prev]+'</span>'}</div>`
++(c.ms.length?c.ms.map(x=>`<div class="rkn">🏆 ${x[0]}: +$${x[1]} and +${x[2]} XP</div>`).join(''):'')
++`<div class="rkb"><button id="rkRep">REPLAY</button><button id="rkGo">CONTINUE</button></div>`;
+el.style.display='block';$('rbar').style.display='none';
+$('rkGo').onclick=()=>{const f=rkNext;rkHide();clearTimeout(timer);if(f)f()};
+$('rkRep').onclick=()=>{rkHide();startReplay()};
+if(c.r>=5){puff(P,0xffd23f,100,9);cheer()}}
+function rkHide(){const el=$('rk');if(el)el.style.display='none';rkNext=null}
+function rkWorldHtml(i){const w=rkWorld(i),c=rkCounts();return `<p><b>World ranking</b><br>Ranked levels: ${w.n}/10 | Average rank: ${w.avg===undefined?'-':rkSpan(w.avg)} | S ranks: ${w.S} | A ranks: ${w.A} | Completion: ${w.pct}%<br><small>Milestones: ${RKMS.filter(m=>m[0]=='W'+i||m[0]=='S10'||m[0]=='A25'||m[0]=='ALL').map(m=>(S.x.rk.ms[m[0]]?'✅ ':'⬜ ')+m[1]+' ($'+m[3]+')').join(' | ')}<br>All worlds: ${c.S} S ranks, ${c.A} A ranks</small></p>`}
 // ---------- loop ----------
 const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt*AB.ts;
