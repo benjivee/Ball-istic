@@ -962,7 +962,7 @@ else if(m=='endless'&&G.run)t='Lives '+'♥'.repeat(Math.max(0,G.run.lives))+' |
 else if(m=='time'&&G.run){const s=Math.max(0,Math.ceil(G.run.left));t='Time '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 else if(m=='trick'&&G.req)t=(G.req.hoops?'Hoops '+G.hoops+'/'+G.req.hoops+' ':'')+(G.plan&&G.plan.type=='bell'?(G.req.bell?'Hit the bell first! ':'Bell hit! '):'')+(G.plan?G.plan.type=='bank'?'Go over the wall':G.plan.type=='low'?'Keep it low':'':'');
 e.textContent=t;e.style.display=t?'':'none'}
-function modePrep(){PH.h=PLATS[S.x.plat][2];start.y=1.6+PH.h;if(!ghost){G.fl=0;G.dist=0}else{G.fl=G.rf||0;G.dist=G.rd||0}
+let deckH=-1;function modePrep(){PH.h=PLATS[S.x.plat][2];if(deckH!==PH.h&&typeof buildDeck=='function'&&deck){deckH=PH.h;guard('deck',buildDeck)}start.y=1.6+PH.h;if(!ghost){G.fl=0;G.dist=0}else{G.fl=G.rf||0;G.dist=G.rd||0}
 let m=G.mode;if((m=='endless'||m=='time')&&!G.run){G.mode=m='classic';G.follow=true}
 if(m=='classic'){if(G.follow)G.lv=S.level}
 else if(m=='trick'){G.plan=trickPlan(G.lv);G.dist=G.plan.d}
@@ -1164,9 +1164,9 @@ else if(a=='del'){delete SBX[decodeURIComponent(x)];sbxSaveAll();sbxPanel()}
 else if(a=='parts')shop.style.display='block',drawShop()};
 
 function standBuild(){if(!(PH.h>0)||!deck)return;const m=new R.MeshStandardMaterial({color:[0x8a5a2b,0x8a5a2b,0x8d8f94,0x6b5a45][S.x.plat]||0x8a5a2b,roughness:.9}),h=PH.h;
-const P=(w,hh,d,x,y,z)=>{const q=new R.Mesh(new R.BoxGeometry(w,hh,d),m);q.position.set(x,y,z);q.castShadow=true;deck.add(q);return q};
-for(const x of[-1.6,1.6])for(const z of[-1.6,1.6])P(.3,h,.3,x,h/2,z);
-P(3.8,.2,3.8,0,h,0);for(const z of[-1.6,1.6])P(3.4,.12,.12,0,h*.5,z)}
+const P=(w,hh,d,x,y,z)=>{const q=new R.Mesh(new R.BoxGeometry(w,hh,d),m);q.position.set(x,y,z);q.castShadow=true;q.receiveShadow=true;deck.add(q);return q};
+for(const x of[-2.2,0,2.2])for(const z of[-2,2])P(.35,h,.35,x,h/2,z);
+P(5.4,.24,4.8,0,h-.12,0);for(const z of[-2,2])P(4.8,.14,.14,0,h*.5,z);for(const x of[-2.2,2.2])P(.14,.14,3.8,x,h*.35,0)}
 
 let stashG=null;
 
