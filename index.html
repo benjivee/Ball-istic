@@ -21,9 +21,48 @@ button:disabled{opacity:.45;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .item{border:2px solid var(--ink);border-radius:10px;padding:8px;font-weight:400}
 .dot{width:38px;height:38px;border-radius:50%;font-size:24px;display:grid;place-items:center}
-#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6vh 12px;background:linear-gradient(#2b1d4ecc,#2b1d4e00 40%,#2b1d4e00 65%,#2b1d4ecc);color:#fff;text-align:center}
-#home h1{font:900 clamp(40px,9vw,96px)/1 Impact,"Arial Black",sans-serif;margin:0 0 8px;color:#ffd23f;text-shadow:0 6px 0 #2b1d4e;transform:rotate(-3deg)}
-#home button{margin:5px;font-size:18px}#home #play{font-size:30px;padding:10px 48px;background:#ff5d73;color:#fff}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:clamp(8px,2.2vh,22px) clamp(10px,2vw,28px) clamp(10px,2.4vh,26px);gap:8px;color:#fff;text-align:center;overflow:hidden;
+background:radial-gradient(90% 70% at 50% 46%,#2b1d4e00 55%,#2b1d4e99 100%),linear-gradient(#2b1d4ed9,#2b1d4e00 26%,#2b1d4e00 60%,#2b1d4eee)}
+#hTop{pointer-events:none}#home h1{font:900 clamp(44px,8.5vw,104px)/.95 Impact,"Arial Black",sans-serif;margin:0 0 6px;color:#ffd23f;text-shadow:0 5px 0 #2b1d4e,0 0 28px #ffd23f66,0 10px 24px #1a0e3a99;transform:rotate(-3deg);animation:hfloat 5s ease-in-out infinite}
+#hTag{font:700 clamp(12px,1.7vw,18px) "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;color:#fff3cf;text-shadow:0 2px 0 #2b1d4e,0 0 10px #2b1d4e}
+@keyframes hfloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-6px)}}
+#hMain{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#hL,#hR{width:clamp(248px,25vw,320px);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:left;scrollbar-width:thin;animation:hin .6s cubic-bezier(.2,.9,.3,1) both}#hR{animation-name:hinr}
+@keyframes hin{from{opacity:0;transform:translateX(-30px)}}@keyframes hinr{from{opacity:0;transform:translateX(30px)}}
+.hp{background:linear-gradient(180deg,#4a3590ee,#2b1d4ee6);border:2px solid #ffd23f55;border-radius:18px;padding:10px 12px;box-shadow:0 14px 32px #140a3299,inset 0 1px 0 #ffffff26;}
+.hp h4{margin:0 0 6px;font:800 11px "Segoe UI",system-ui,sans-serif;letter-spacing:.16em;color:#ffd23f}
+#hPlayer{display:flex;flex-direction:column;gap:6px}.hpt{display:flex;align-items:center;gap:10px}
+.hav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 20px Impact,sans-serif;color:#2b1d4e;background:radial-gradient(circle at 35% 30%,#fff3cf,#ffd23f 60%,#e0a400);box-shadow:0 0 0 3px #2b1d4e,0 0 16px #ffd23f88}
+.hpt b{display:block;font-size:15px}.hpt small,.hrow small{color:#d9ccff}
+.hxp{height:9px;border-radius:6px;background:#1a0e3a;border:1px solid #ffd23f66;overflow:hidden}.hxp i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#7dffb0);box-shadow:0 0 10px #ffd23f99;transition:width .6s}
+.hrow{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.2}.hrow>span:first-child{width:22px;text-align:center}.hrow b{color:#fff3cf}
+#hNav{display:flex;flex-direction:column;gap:7px}#hNav.anim{animation:hsub .35s cubic-bezier(.2,.9,.3,1)}@keyframes hsub{from{opacity:0;transform:translateX(-16px) scale(.98)}}
+#home .hcat,#home .hopt{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:8px 10px;text-align:left;font:inherit;color:#fff;background:linear-gradient(180deg,#5a43b0,#3b2a78);border:2px solid #ffffff2b;border-radius:14px;box-shadow:0 4px 0 #1a0e3a,0 8px 14px #140a3266;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}
+#home .hcat:hover,#home .hopt:hover,#home .hcat:focus-visible,#home .hopt:focus-visible{transform:translateY(-2px) translateX(3px);border-color:var(--c,#ffd23f);box-shadow:0 6px 0 #1a0e3a,0 0 18px var(--c,#ffd23f)88;background:linear-gradient(180deg,#6a52c8,#47348f);outline:none}
+#home .hcat:active,#home .hopt:active{transform:translateY(2px);box-shadow:0 1px 0 #1a0e3a}
+.hi{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:21px;background:#2b1d4e;box-shadow:inset 0 0 0 2px var(--c,#ffd23f)99}.ht{flex:1;min-width:0}.ht b{display:block;font-size:14px;letter-spacing:.04em}.ht small{display:block;font-size:11px;font-weight:600;color:#d9ccff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hc{font-size:22px;color:#ffd23f}
+.hsh{display:flex;align-items:center;gap:10px;margin-bottom:2px}#home .hback{margin:0;padding:4px 10px;font-size:12px;font-weight:800;color:#2b1d4e;background:linear-gradient(180deg,#fff3cf,#ffd23f);border:0;border-radius:10px;box-shadow:0 3px 0 #8a6a00;cursor:pointer}
+.hres{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hchip{position:relative;display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:12px;background:#1a0e3a99;border:1px solid #ffd23f33;cursor:help;transition:border-color .15s,transform .15s}.hchip:hover,.hchip:focus{border-color:#ffd23f;transform:translateY(-1px);outline:none}
+.hchip .ci{font-size:20px}.hchip b{display:block;font-size:14px;color:#fff3cf;line-height:1}.hchip small{font-size:10px;color:#d9ccff;font-weight:600}
+.hchip[data-tip]:hover::after,.hchip[data-tip]:focus::after{content:attr(data-tip);position:absolute;z-index:5;right:calc(100% + 8px);top:0;width:190px;padding:7px 9px;border-radius:10px;background:#140a32;border:1px solid #ffd23f;color:#fff3cf;font:600 12px/1.3 "Segoe UI",system-ui,sans-serif;text-align:left;box-shadow:0 8px 20px #000a;pointer-events:none;animation:hsub .2s}
+.hdq{display:flex;flex-direction:column;gap:6px;font-size:13px}.hdq b{color:#fff3cf}.hdq .st{font-size:11px;font-weight:800;color:#7dffb0}.hdq .rw{color:#ffd23f}
+#home .hmini{margin:0;padding:6px 10px;font:800 12px "Segoe UI",system-ui,sans-serif;color:#2b1d4e;background:linear-gradient(180deg,#fff3cf,#ffd23f);border:0;border-radius:10px;box-shadow:0 3px 0 #8a6a00;cursor:pointer;transition:transform .15s,filter .15s}#home .hmini:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#hBot{display:flex;flex-direction:column;align-items:center;gap:8px}
+#hLine{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#hLine span{padding:4px 12px;border-radius:999px;background:#2b1d4ecc;border:1px solid #ffd23f66;font-weight:800;font-size:13px;box-shadow:0 4px 10px #140a3266}
+#home #play{margin:0;font:900 clamp(26px,4.2vw,42px) Impact,"Arial Black",sans-serif;letter-spacing:.08em;padding:12px clamp(40px,8vw,84px);border-radius:999px;color:#fff;background:linear-gradient(180deg,#ff8f7f,#ff5d73 55%,#e23a5a);border:3px solid #fff3cf;text-shadow:0 3px 0 #8a1f3a;box-shadow:0 7px 0 #8a1f3a,0 16px 34px #ff5d7399;animation:hpulse 2.4s ease-in-out infinite;cursor:pointer;transition:transform .15s}
+#home #play:hover{transform:translateY(-3px) scale(1.04)}#home #play:active{transform:translateY(4px);box-shadow:0 3px 0 #8a1f3a}
+@keyframes hpulse{0%,100%{box-shadow:0 7px 0 #8a1f3a,0 16px 34px #ff5d7388,0 0 0 0 #ff5d7366}50%{box-shadow:0 7px 0 #8a1f3a,0 16px 40px #ff5d73bb,0 0 0 14px #ff5d7300}}
+#hHint{margin:0;font-size:12px;color:#fff3cf;text-shadow:0 2px 0 #2b1d4e,0 0 8px #2b1d4e}
+.mOnly{display:none}
+@media(max-height:760px){#home h1{font-size:clamp(40px,12vh,84px)}.hp{padding:8px 10px}.hav{width:38px;height:38px;font-size:17px}.hi{width:32px;height:32px;font-size:18px}#home .hcat,#home .hopt{padding:5px 9px}.hrow.pd{display:none}}
+@media(max-width:1000px){#hL,#hR{width:clamp(210px,29vw,260px)}.hchip small{display:none}}
+@media(max-width:700px){#hMain{position:relative;display:block}#hR{position:absolute;top:0;left:0;right:0;width:auto;animation-name:hin}#hL{position:absolute;bottom:0;left:0;right:0;width:auto;max-height:100%}
+.hres{display:flex;overflow-x:auto;gap:6px}.hchip{flex:none;padding:4px 8px}.hchip small{display:none}.hchip[data-tip]:hover::after,.hchip[data-tip]:focus::after{right:auto;left:0;top:calc(100% + 6px)}#hDaily{display:none}.mOnly{display:flex}.hrow{display:none}#hPlayer{gap:4px}
+#hNav.main{display:grid;grid-template-columns:1fr 1fr;gap:6px}#hNav.main h4{grid-column:1/3;margin:0}#home .hcat{padding:5px 7px}#home .hcat .hc,#home .hcat small{display:none}.hi{width:30px;height:30px;font-size:17px}#hNav:not(.main){max-height:40vh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){#home *{animation:none!important}}
+#home [hidden],#hmenu{display:none!important}
+@media(max-width:700px){#hHint{display:none}}
+@media(max-height:520px){#home{padding:6px 10px;gap:4px}#home h1{font-size:40px;margin:0}#hTag,#hLine,#hHint,#hDaily,.hrow{display:none}#home #play{font-size:24px;padding:6px 44px;border-width:2px}#hL,#hR{width:clamp(200px,28vw,250px)}.hp{padding:6px 8px}.hchip{padding:3px 6px}.hchip .ci{font-size:16px}}
 #shop{z-index:2}
 #maps,#gal,#set,#gset{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
 #maps .grid,#gal .grid,#set .grid,#gset .grid{margin-top:16px}
@@ -99,9 +138,10 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S angle, Q/E spin, Space jets.</div><div id="ctl">Angle <button data-c="a-">−</button><b id="ang">45°</b><button data-c="a+">+</button> Spin <button data-c="s-">◀</button><b id="spn">none</b><button data-c="s+">▶</button> <button id="jetB" style="display:none">Jet</button><button id="blinkB" data-c="blink" style="display:none">Blink</button></div><div id="pw"><i></i></div></div>
-<div id="home"><div><h1>Ball-istic</h1>Fling it. Sink it. Bolt more nonsense onto it.</div>
-<div><div id="stats"></div><button id="play">Play</button><br><div id="hmenu"><button id="bModes">Game modes</button><button id="mapsBtn">World map</button><button id="homeShop">Shop</button><button id="bLoad" style="display:none">Loadout</button><button id="bCust">Customize</button><button id="bDaily">Daily</button><button id="bAch" style="display:none">Achievements</button><button id="bProf">Profile</button><button id="bTroph" style="display:none">Trophy room</button><button id="bColl" style="display:none">Collections</button><button id="galBtn" style="display:none">Gallery</button><button id="wipe" style="display:none">New game</button></div><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div>
-<p>Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div></div>
+<div id="home"><div id="hTop"><h1>Ball-istic</h1><div id="hTag">Fling it. Sink it. Bolt more nonsense onto it.</div></div>
+<div id="hMain"><div id="hL"><div class="hp" id="hPlayer"></div><div class="hp" id="hNav"></div></div><div id="hR"><div class="hp" id="hResP"><h4>RESOURCES</h4><div class="hres" id="hRes"></div></div><div class="hp" id="hDaily"></div></div></div>
+<div id="hBot"><div id="hLine"><span id="hLv"></span><span id="hMoney"></span></div><button id="play">PLAY</button><p id="hHint">Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div>
+<span id="stats" hidden></span><div id="hmenu" hidden><button id="bModes">Game modes</button><button id="mapsBtn">World map</button><button id="homeShop">Shop</button><button id="bLoad">Loadout</button><button id="bCust">Customize</button><button id="bDaily">Daily</button><button id="bAch">Achievements</button><button id="bProf">Profile</button><button id="bTroph">Trophy room</button><button id="bColl">Collections</button><button id="galBtn">Gallery</button><button id="wipe">New game</button></div><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div></div>
 <div id="rbar" class="box"><button id="rpBtn">REPLAY</button></div>
 <div id="rp" style="display:none"><div id="rtop" class="box">REPLAYING | <span id="rcam"></span> | <span id="rspd"></span></div><div id="rtitle"></div>
 <div id="rctl" class="box"><input id="rsl" type="range" min="0" max="1000" value="0" style="width:100%"><button id="rplay" data-a="play">Pause</button><button data-a="rst">Restart</button><button data-s="0.25">0.25x</button><button data-s="0.5">0.5x</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-a="slo">Auto slow-mo</button><span style="width:100%;text-align:center"><button data-c="0">Follow</button><button data-c="1">Side</button><button data-c="2">Catapult</button><button data-c="3">Cup</button><button data-c="4">Cinematic</button><button data-a="save" id="rsave">Save to gallery</button><button data-a="exit">Exit replay</button></span></div></div>
@@ -756,7 +796,7 @@ if(k=='fx')S.set.fx=(S.set.fx+1)%4;else if(k=='force'){S.set.force=FORCE[(FORCE.
 $('setBtn').onclick=$('wx').onclick=()=>{drawSet();$('set').hidden=false};
 // ---------- home ----------
 let home=true,sure=false;
-function setHome(v){$('maps').hidden=true;$('gal').hidden=true;$('set').hidden=true;$('gset').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank | Player Lv.'+S.x.pl;drawMaps()}
+function setHome(v){$('maps').hidden=true;$('gal').hidden=true;$('set').hidden=true;$('gset').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank | Player Lv.'+S.x.pl;drawMaps();if(v&&hmOk){hmCat=null;hmDraw(0)}}
 $('mapsBtn').onclick=()=>$('maps').hidden=false;
 $('maps').onclick=e=>{if('x' in e.target.dataset){$('maps').hidden=true;return}const i=e.target.dataset.m;if(i===undefined)return;setMap(+i);reset();setHome(true)};
 $('play').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();setHome(false);beep(523,.15)};
@@ -1715,7 +1755,7 @@ dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).add
 $('pw').firstChild.style.width=aim.p*100+'%';
 for(let i=bits.length;i--;){const q=bits[i];q.t-=dt;q.v.y-=5*dt;q.m.position.addScaledVector(q.v,dt);if(q.t<0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();bits.splice(i,1)}}
 let tgt;
-if(state=='replay'){repTick(dt);tgt=repCam()}else if(sxOn){const a=sxYaw+(sxAuto?Math.sin(now/5000)*.35:0),sh=$('sx').classList.contains('hide')?0:2.4;want.set(Math.sin(a)*7.6,SXY+2.7,Math.cos(a)*7.6);tgt=[Math.cos(a)*sh,SXY+2.1,-Math.sin(a)*sh]}else if(labOn){want.set(Math.sin(now/4000)*.5,LABY+2.7,7.6);tgt=[0,LABY+2,0]}else if(home){want.set(Math.cos(now/5000)*7,3.6,Math.sin(now/5000)*7);tgt=[0,1,0]}
+if(state=='replay'){repTick(dt);tgt=repCam()}else if(sxOn){const a=sxYaw+(sxAuto?Math.sin(now/5000)*.35:0),sh=$('sx').classList.contains('hide')?0:2.4;want.set(Math.sin(a)*7.6,SXY+2.7,Math.cos(a)*7.6);tgt=[Math.cos(a)*sh,SXY+2.1,-Math.sin(a)*sh]}else if(labOn){want.set(Math.sin(now/4000)*.5,LABY+2.7,7.6);tgt=[0,LABY+2,0]}else if(home){want.set(Math.cos(now/5000)*7,3.6+Math.sin(now/2300)*.35,Math.sin(now/5000)*7);tgt=[0,1,0]}
 else if(over){want.set(cup.x/2,cup.x*.55+8,cup.x*.6+8);tgt=[cup.x/2,0,0]}
 else if(G.edit&&state=='aim'){const mx=Math.min(cup.x,40);want.set(mx/2+10,26,18);tgt=[mx/2,0,0]}
 else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
@@ -1723,4 +1763,60 @@ else{want.set(-7,4.8+PH.h,0);tgt=[Math.min(cup.x,14),1+PH.h*.3,0]}
 const kc=1-Math.pow(.94,dt*60),kl=1-Math.pow(.9,dt*60),tq=new R.Vector3(...tgt);if(state!='replay'&&!home&&!over&&camZ!=1)want.sub(tq).multiplyScalar(camZ).add(tq);cam.position.lerp(want,kc);look.lerp(tq,kl);if(labSnap){cam.position.copy(want);look.copy(tq);labSnap=0}cam.lookAt(look);
 wxRender(now,dt);gfxSky(dt);gfxLight();gfxFrame(now,dt);labFrame(now,dt);sxFrame(now,dt);camShake(1);ren.render(scene,cam);camShake(0);requestAnimationFrame(frame)}
 setMap(WORLDS.indexOf(S.map||0)>=0&&WORLDS.indexOf(S.map||0)<unlocked()?(S.map||0):0);onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
+
+// ---------- main menu hub ----------
+var hmCat=null,hmOk=false;
+const hmGo=id=>()=>{prC=false;$(id).onclick()};
+const hmWorld=()=>Math.max(0,WORLDS.indexOf(S.map||0));
+const hmBall=()=>{try{const l=S.x.lab.eq;if(l&&LRC[l])return LRC[l].name;return S.skin&&SKINS[S.skin]?SKINS[S.skin][0]:'Wooden ball'}catch(e){return'Wooden ball'}};
+const hmCata=()=>{try{return CSK[S.x.ck][0]}catch(e){return'Classic wood'}};
+const HM={
+ play:['▶','PLAY','Start your next shot','#ff5d73',[
+  ['▶','Continue game',()=>$('play').click(),()=>'Classic, level '+S.level],
+  ['🎮','Game modes',hmGo('bModes'),()=>MODES.length+' ways to play'],
+  ['🗺️','World map',hmGo('mapsBtn'),()=>unlocked()+' of '+WORLDS.length+' worlds open'],
+  ['🤹','Challenges',()=>{prC=false;ovShow('levels',hmWorld())},()=>'Trick shots and secret levels']]],
+ prog:['📈','PROGRESSION','Your career so far','#7dffb0',[
+  ['👤','Player profile',hmGo('bProf'),()=>'Level '+S.x.pl+', rank and gallery'],
+  ['📊','Statistics room',()=>{prC=false;sxEnter()},()=>'Records, charts, history'],
+  ['🏅','Achievements',hmGo('bAch'),()=>Object.keys(S.x.ach).length+' unlocked'],
+  ['🏆','Trophy room',hmGo('bTroph'),()=>'Medals and trophies']]],
+ cust:['🎨','CUSTOMIZATION','Make it yours','#6ec6ff',[
+  ['🎱','Ball collection',hmGo('bColl'),()=>'Collections and cosmetics'],
+  ['🧪','Ball lab',()=>{prC=false;labEnter()},()=>Object.keys(S.x.lab.own).length+' lab balls owned'],
+  ['🔧','Catapult workshop',()=>{$('homeShop').onclick();const t=[...shop.querySelectorAll('h3')].find(x=>/Catapult/.test(x.textContent));if(t)t.scrollIntoView()},()=>S.cOn.length+' add-ons fitted'],
+  ['✨','Customize',hmGo('bCust'),()=>'Loadout, skins, trails, platforms']]],
+ ext:['⭐','EXTRAS','Daily goodies and options','#ffd23f',[
+  ['📅','Daily challenges',hmGo('bDaily'),()=>hmDailyLeft()+' left to claim'],
+  ['🛒','Shop',()=>$('homeShop').onclick(),()=>'$'+S.money+' to spend'],
+  ['⚙️','Settings',hmGo('bSet'),()=>'Sound, graphics, new game']]]};
+function hmDailyLeft(){try{dailyCheck();return S.x.daily.list.filter(c=>!c.c).length}catch(e){return 0}}
+function hmDraw(anim){
+ const n=$('hNav'),need_=need(S.x.pl),xp=Math.min(100,Math.round(S.x.xp/need_*100));
+ $('hPlayer').innerHTML='<div class="hpt"><div class="hav">'+S.x.pl+'</div><div style="flex:1"><b>Player level '+S.x.pl+(S.x.pres?' ★'+S.x.pres:'')+'</b><div class="hxp"><i style="width:'+xp+'%"></i></div><small>'+Math.floor(S.x.xp)+' / '+need_+' XP</small></div></div>'+
+  '<div class="hrow"><span>💰</span><b>$'+S.money+'</b></div><div class="hrow"><span>🗺️</span><span>Game level <b>'+S.level+'</b></span></div><div class="hrow pd"><span>🎱</span><span>Ball: <b>'+hmBall()+'</b></span></div><div class="hrow pd"><span>🎯</span><span>Catapult: <b>'+hmCata()+'</b></span></div>';
+ $('hLv').textContent='⭐ Level '+S.level;$('hMoney').textContent='💰 $'+S.money;
+ if(!hmCat){n.className='hp main';n.innerHTML='<h4>MENU</h4>'+Object.entries(HM).map(([k,c])=>'<button class="hcat" data-k="'+k+'" style="--c:'+c[3]+'"><span class="hi">'+c[0]+'</span><span class="ht"><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="hc">›</span></button>').join('')}
+ else{const c=HM[hmCat];n.className='hp';n.innerHTML='<div class="hsh"><button class="hback" data-k="">◀ Menu</button><h4 style="margin:0">'+c[1]+'</h4></div>'+c[4].map((o,i)=>'<button class="hopt" data-o="'+i+'" style="--c:'+c[3]+'"><span class="hi">'+o[0]+'</span><span class="ht"><b>'+o[1]+'</b><small>'+o[3]()+'</small></span></button>').join('')}
+ if(anim){n.classList.remove('anim');void n.offsetWidth;n.classList.add('anim')}
+ hmRes();hmDaily()}
+function hmRes(){
+ const ab=S.x.ab||[],mat=Object.values(S.x.lab.mat||{}).reduce((a,b)=>a+b,0),tr=[['💰','$'+S.money,'Money','Coins for the shop. Earn more by sinking shots.'],
+  ['⚡',S.x.abOn.length+'/'+ab.length,'Abilities','Equipped / owned abilities. Equip them in Customize, trigger with keys 1-3 in a shot.'],
+  ['🧪',mat,'Materials','Lab materials for crafting balls in the Ball Lab.'],
+  ['🎱',Object.keys(S.x.lab.own).length,'Lab balls','Balls you have crafted in the Ball Lab.'],
+  ['🔩',S.bOn.length,'Ball parts','Add-ons currently bolted on to your ball.'],
+  ['🛠️',S.cOn.length,'Catapult parts','Add-ons currently fitted to your catapult.'],
+  ['🔥',(S.x.daily&&S.x.daily.sk)||0,'Daily streak','Days in a row you completed daily challenges.'],
+  ['🌟',S.x.pres||0,'Prestige','Times you have prestiged. Each one gives a permanent bonus.']];
+ $('hRes').innerHTML=tr.map(r=>'<div class="hchip" tabindex="0" data-tip="'+r[2]+': '+r[3]+'"><span class="ci">'+r[0]+'</span><span><b>'+r[1]+'</b><small>'+r[2]+'</small></span></div>').join('')}
+function hmDaily(){
+ let c=null;try{dailyCheck();const l=S.x.daily.list;c=l.find(x=>!x.c&&x.p>=x.g)||l.find(x=>!x.c)||l[0]}catch(e){}
+ if(!c){$('hDaily').innerHTML='';return}
+ const done=c.p>=c.g,st=c.c?'Claimed ✓':done?'Ready to claim!':'In progress';
+ $('hDaily').innerHTML='<h4>📅 TODAY\'S CHALLENGE</h4><div class="hdq"><b>'+c.t+'</b><div class="hxp"><i style="width:'+Math.min(100,c.p/c.g*100)+'%"></i></div><span>'+c.p+' / '+c.g+' · <span class="st">'+st+'</span></span><span class="rw">Reward: $'+c.m+' + '+c.x+' XP'+(c.sp?' + special item':'')+'</span><button class="hmini" data-d="1">View full challenge</button></div>'}
+$('hNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('k' in b.dataset){hmCat=b.dataset.k||null;hmDraw(1);return}if(b.dataset.o!==undefined)HM[hmCat][4][+b.dataset.o][2]()};
+$('hDaily').onclick=e=>{if(e.target.dataset.d){prC=false;ovShow('daily')}};
+{const o=ovHide;ovHide=function(){o();if(home&&hmOk)hmDraw(0)}}
+hmOk=true;if(home)hmDraw(0);
 </script></body></html>
