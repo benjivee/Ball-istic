@@ -57,6 +57,22 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--
 .pbar{height:10px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:6px 0}.pbar i{display:block;height:100%;background:var(--go)}
 .pills{display:flex;flex-wrap:wrap;gap:6px}.pill{border:2px solid var(--ink);border-radius:20px;padding:2px 10px;font-weight:400}.pill.off{opacity:.4}
 #toast{position:fixed;top:70px;left:50%;transform:translate(-50%,-30px);opacity:0;transition:.25s;z-index:9;background:#2b1d4e;padding:8px 18px;border-radius:14px;font-weight:700;pointer-events:none;border:3px solid #fff3cf}#toast.on{opacity:1;transform:translate(-50%,0)}
+#lab{position:fixed;inset:0;z-index:3;pointer-events:none;color:#dff6ff;font-size:13px}#lab>*{pointer-events:auto}#lab[hidden]{display:none}
+#lab .pn{position:absolute;background:#071522dd;border:2px solid #35d0ff;border-radius:12px;padding:8px 10px;box-shadow:0 0 18px #35d0ff55;overflow:auto}
+#labT{left:8px;right:8px;top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px!important}
+#labL{left:8px;top:58px;bottom:200px;width:min(310px,38vw)}#labR{right:8px;top:58px;bottom:200px;width:min(310px,38vw)}
+#labB{left:50%;transform:translateX(-50%);bottom:8px;width:min(660px,calc(100vw - 16px));max-height:186px}
+#lab.hide #labL,#lab.hide #labR,#lab.hide #labB{display:none}
+#lab h3,#lab h4{margin:4px 0}#lab p{margin:4px 0}
+#lab button,#ltest button{font:inherit;color:#dff6ff;background:#0e3a55;border:2px solid #35d0ff;border-radius:9px;padding:3px 9px;cursor:pointer}#lab button:disabled,#ltest button:disabled{opacity:.4;cursor:default}
+#lab button.on{background:#14607f}#lab button.r1{border-color:#6be58a}#lab button.r2{border-color:#4aa8ff}#lab button.r3{border-color:#c07bff}#lab button.r4{border-color:#ffb020}#lab button.r5{border-color:#ff4fa8}
+#lab .mr{border-bottom:1px solid #35d0ff44;padding:4px 0}#lab .mr.sel{background:#14607f55}#lab .mr .mn{font-weight:700;background:none;border:0;padding:0 4px;text-align:left}
+#lab .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:3px 0}#lab .msg{min-height:18px;color:#7dffb0;margin:2px 0}#lab .chips{gap:5px}
+#lab .sb{display:flex;align-items:center;gap:6px;margin:3px 0}#lab .sb .sn{width:92px}#lab .bar{flex:1;height:10px;border:1px solid #35d0ff;border-radius:6px;overflow:hidden;background:#021019}#lab .bar i{display:block;height:100%;background:linear-gradient(90deg,#35d0ff,#7dffb0)}
+#lab .sb button{padding:0 7px}#lab .ab{background:#0e2a3d;border-radius:8px;padding:6px;margin:6px 0}
+#ltest{position:fixed;left:8px;bottom:8px;width:min(640px,calc(100vw - 90px));z-index:3;background:#071522ee;color:#dff6ff;border:2px solid #35d0ff;font-size:12px}#ltest[hidden]{display:none}
+#ltest .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:3px 0}#ltest table{width:100%;border-collapse:collapse}#ltest td,#ltest th{padding:2px 6px;border-bottom:1px solid #35d0ff44;text-align:left}#ltest select{font:inherit;background:#0e3a55;color:#dff6ff;border:1px solid #35d0ff;border-radius:6px}
+@media(max-width:760px){#labL,#labR{width:46vw;font-size:11px}#labB{font-size:11px}#lab .sb .sn{width:60px}}
 #abar{position:fixed;right:10px;bottom:84px;display:none;flex-direction:column;gap:6px;z-index:3}#abar button{font-size:20px}
 #ctl{margin-top:6px;font-weight:400}#ctl button{padding:2px 9px}
 #sbx{position:fixed;left:8px;right:8px;bottom:8px;z-index:3;display:none;padding:6px 10px}#sbx .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:3px 0}#sbx button{padding:3px 9px}#sbx button.sel{background:var(--pop);color:#fff}#sbx input{font:inherit;padding:4px;border:2px solid var(--ink);border-radius:8px;max-width:130px}
@@ -82,7 +98,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--
 <div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Settings" aria-label="Settings">⚙</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="rk" class="box"></div><div id="vig"></div><div id="fl"></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
-<div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="toast"></div><div id="abar"></div>
+<div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="lab" hidden><div id="labT" class="pn"></div><div id="labL" class="pn"></div><div id="labR" class="pn"></div><div id="labB" class="pn"></div></div><div id="ltest" class="box" hidden></div><div id="toast"></div><div id="abar"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ---------- data ----------
@@ -478,8 +494,8 @@ if(C(5))for(const z of[-1.15,1.15]){add(cyl(.18,.24,.9),mat(0xd93a3a),.2,.95,z,-
 if(C(6)){add(box(.7,.5,.45),mat(0x4666d9),-.5,.95,-.65);for(let i=0;i<3;i++)add(ball3(.18),mat(0xb7793f),-.7+i*.22,1.35,-.65)}
 if(C(7)){add(box(.8,.8,.8),iron,2.1,1.1,0);beam(1.35,1.7,2.1,1.5,0,.07)}
 if(!gfxBad&&guard('detail',()=>(catDetail(),1)));else if(C(8))add(ball3(.25),mat(0x9b35d6,{emissive:0x7a1fb0}),1.35,2.05,0);guard('extras',()=>{const dk=mat(0x2e2e38),gm=mat(0x8a8f99,{metalness:.5});if(C(9)){add(cyl(.05,.05,.7),dk,.2,1.55,.45,1.57);add(cyl(.07,.07,.05),mat(0x66ccff,{emissive:0x113355}),.58,1.55,.45,1.57)}if(C(10))for(let i=0;i<7;i++)add(box(.04,.04,.14),mat(0xb07a3a),-.35+i*.1,.5+Math.sin(i*.45)*.25,-.95);if(C(11))for(const[x,r]of[[-.1,.2],[.2,.14]])add(cyl(r,r,.08),gm,x,.45,.95,1.57);if(C(12)){add(cyl(.14,.14,.5),mat(0xc9a36a),-.8,.35,0,0);add(box(.04,.04,.9),dk,-.8,.35,.3)}if(C(13)){add(box(.1,.5,.1),mat(0xd93a3a),1.1,.9,.55);add(ball3(.1),mat(0xff3030,{emissive:0xaa0000}),1.1,1.2,.55)}});catG.position.y=PH.h}
-function buildBall(){if(ballM){scene.remove(ballM);guard('kill',()=>gfxKill(ballM))}const k=S.skin,c=k?SKINS[k][3]:BALLS[0][2];
-let bmat;try{bmat=ballBase(k,c)}catch(e){bmat=mat(c,{metalness:0,roughness:.35})}ballM=mesh(new R.SphereGeometry(.25,48,32),bmat);
+function buildBall(){if(ballM){scene.remove(ballM);guard('kill',()=>gfxKill(ballM))}labRecalc();const k=LC?0:S.skin,c=k?SKINS[k][3]:BALLS[0][2];
+let bmat;try{bmat=ballBase(k,c)}catch(e){bmat=mat(c,{metalness:0,roughness:.35})}ballM=mesh(new R.SphereGeometry(.25,48,32),bmat);LA.length=0;if(LC)guard('labball',()=>{ballM.material=labMatFor(LC);labDeco(ballM,LC,LA)});
 const add=(g,col,x,y,z)=>mesh(g,col,x,y,z,ballM);
 if(k==1)ballM.scale.set(1.25,.9,.95);
 if(k==2){ballM.geometry=cyl(.27,.27,.3);ballM.rotation.x=1.57}
@@ -518,22 +534,23 @@ const marker=mesh(new R.TorusGeometry(.45,.07,8,30),0xff2244);marker.rotation.x=
 const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x888888})));
 const bits=[];
 function puff(p,c,n=1,s=2,kind){fxSpawn(p,c,n,s,kind)}
-const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1)*(B(12)?.95:1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
+const vel=(p,yaw)=>{const s=(4+12*p)*power()*(B(2)?.95:1)*(B(12)?.95:1)*(LC?(1+(LC.st.sp-5)*.02)*(1-(LC.st.w-5)*.012):1),e=el*Math.PI/180;return new R.Vector3(Math.cos(e)*Math.cos(yaw),Math.sin(e),Math.cos(e)*Math.sin(yaw)).multiplyScalar(s)};
 let timer;function reset(){clearTimeout(timer);rkHide();modePrep();AB.ts=1;AB.slowT=0;document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();wxCheck();ui()}
 function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);launchPre(v);V.copy(v);startRec();wxLaunch();launchPost();state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
-function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=BALLS[[3,1,2,10].find(B)||0][4],xbm=(AB.xb&&vn<-1)?(AB.xb=0,1.8):1;if(glassCheck(vn))return;
-V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:gDamp);V.addScaledVector(n,-vn*(vn<-1?e*gBnc*(n.y>.9?WF.bnc:1)*xbm:0));spinKick(n,vn);
+function bounce(nx,ny,nz){const n=new R.Vector3(nx,ny,nz),vn=V.dot(n);if(vn>=0)return;const e=LB.on?LB.e:BALLS[[3,1,2,10].find(B)||0][4],xbm=(AB.xb&&vn<-1)?(AB.xb=0,1.8):1;if(glassCheck(vn))return;const lbm=LB.on?labBounce(vn):1;if(lbm<0)return;
+V.addScaledVector(n,-vn);V.multiplyScalar(vn<-1?.86:gDamp);V.addScaledVector(n,-vn*(vn<-1?e*gBnc*(n.y>.9?WF.bnc:1)*xbm*lbm:0));spinKick(n,vn);
 if(vn<-2){rec.ev.push([T,ob?'obstacle':'bounce',P.x,P.y,P.z]);beep(120+Math.random()*80,.07,'triangle');hitFxAt(P,ob?'wood':'dust',Math.min(16,-vn*.9));ballM.scale.y=.7;
 if(!hit){hit=true;marker.position.set(P.x,P.y-.2,P.z);marker.visible=true;
 if(B(6)){puff(P,0xff8a00,60,9,'spark');puff(P,0xff8a00,30,9,'fire');hitFxAt(P,'wood',16);shakeAmt=.5;beep(90,.4,'sawtooth',0,30);obs=obs.filter(o=>{if(P.distanceTo(o.m.position)<6){lvl.remove(o.m);rec.gone.push([T,o.m]);return false}return true})}}}}
 function step(h){T+=h;const mouth=new R.Vector3(cup.x,cup.y+cup.h+.2,cup.z),to=mouth.sub(P),d=to.length();
-V.y-=grav*(B(13)&&P.y>.3?.75:1)*h;windAcc(T);if(P.y>.32){V.x+=WA.x*h*AB.wind;V.z+=WA.z*h*AB.wind}
+V.y-=grav*(B(13)&&P.y>.3?.75:1)*h;windAcc(T);if(P.y>.32){V.x+=WA.x*h*AB.wind*LB.wf;V.z+=WA.z*h*AB.wind*LB.wf}
 if(B(4)&&T>.35&&T<.75&&!hit){V.addScaledVector(V.clone().normalize(),6*h);puff(P,0xff8a00,1,2,'fire')}
 if(B(5)&&thrust&&fly<.7){fly+=h;V.x+=7*h;V.y+=5*h;puff(P,0x8fd8ff,1,2,'jet')}
 if(B(7)&&d<4)V.addScaledVector(to.normalize(),9*h);
 if(B(8)&&d<7){V.addScaledVector(to.normalize(),16*h);V.multiplyScalar(1-.8*h);puff(P,0x9b35d6,1,5)}
+if(LB.on)labStep(h,cup.x-P.x,cup.y+cup.h+.2-P.y,cup.z-P.z,d);if(LT.on&&P.y>LT.h)LT.h=P.y;
 PXV.copy(P);P.addScaledVector(V,h);featStep(h);if(state!='fly')return;
-if(P.y<.25){P.y=.25;bounce(0,1,0);V.x*=1-gFric*WF.fric*h;V.z*=1-gFric*WF.fric*h}
+if(P.y<.25){P.y=.25;bounce(0,1,0);V.x*=1-gFric*WF.fric*LB.fr*h;V.z*=1-gFric*WF.fric*LB.fr*h}
 if(!B(8))for(const o of obs){if(o.dead)continue;const dx=P.x-Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),dy=P.y-Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),dz=P.z-Math.max(o.m.position.z-o.sz,Math.min(P.z,o.m.position.z+o.sz)),l=Math.hypot(dx,dy,dz);
 if(l<.25&&l>0){P.x+=dx/l*(.25-l);P.y+=dy/l*(.25-l);P.z+=dz/l*(.25-l);if(!(o.brk&&breakOb(o,dx/l,dy/l,dz/l))){ob=1;bounce(dx/l,dy/l,dz/l);ob=0}}}if(G.dead){obs=obs.filter(o=>!o.dead);G.dead=0}
 let wc=null;for(const cp of cups){if(cp.hidden)continue;cup=cp;if(cupPhys(h))wc=cp}cup=cups[0];const inside=!!wc;
@@ -556,7 +573,7 @@ if(!S[own].includes(n)){if(S.money<list[n][1])return;S.money-=list[n][1];S[own].
 if(sel=='skin')S.skin=n;else{const k=sel=='ball'?'bOn':'cOn';if(S[k].includes(n))S[k]=S[k].filter(x=>x!=n);else{if(sel=='ball'&&(n<4||n==10))S.bOn=S.bOn.filter(x=>x>3&&x!=10);S[k].push(n)}}save();buildCat();reset();drawShop()};
 $('shopBtn').onclick=()=>{if(state=='fly')return;shop.style.display='block';drawShop()};
 $('reset').onclick=()=>reset();$('cam').onclick=()=>over=!over;
-onkeydown=e=>{const k=e.key.toLowerCase();if(k=='r')reset();if(k=='c')over=!over;if(k=='w')angle(2);if(k=='s')angle(-2);if(k=='q')spin(-.5);if(k=='e')spin(.5);if(k=='t')blink();if(k>='1'&&k<='3')useAb(+k-1);if(k==' '){e.preventDefault();thrust=true}if(k=='w'||k=='s')$('hint').textContent='Arc angle: '+el+'°'};
+onkeydown=e=>{const k=e.key.toLowerCase();if(k=='r')reset();if(k=='c')over=!over;if(k=='w')angle(2);if(k=='s')angle(-2);if(k=='q')spin(-.5);if(k=='e')spin(.5);if(k=='t')blink();if(k=='f')labUse();if(k>='1'&&k<='3')useAb(+k-1);if(k==' '){e.preventDefault();thrust=true}if(k=='w'||k=='s')$('hint').textContent='Arc angle: '+el+'°'};
 onkeyup=e=>{if(e.key==' ')thrust=false};
 const c=ren.domElement;
 c.onpointerdown=e=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(state!='aim'||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('ov').hidden)return;if(G.edit){sbxClick(e);return}drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
@@ -566,8 +583,8 @@ onresize=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHei
 // ---------- replay ----------
 let sc=0,ob=0,rec=null;const recs=[],rp={t:0,play:true,sp:1,cam:0,slo:true,ei:0},CAMN=['Follow','Side','Catapult','Cup','Cinematic'];
 function recF(){rec.f.push(P.x,P.y,P.z,ballM.rotation.z,ballM.scale.y,arm.rotation.z,...[0,1,2].map(i=>rec.om[i]?rec.om[i].position.z:0))}
-function startRec(){rec={f:[],ev:[[0,'launch',start.x,start.y,start.z]],gone:[],om:obs.map(o=>o.m),win:0,dur:0,lv:G.lv,mode:G.mode,sb:G.sb,fl:G.fl,dist:G.dist,map:S.map||0,cfg:{bOn:[...S.bOn],cOn:[...S.cOn],skin:S.skin}};recs.push(rec);if(recs.length>3)recs.shift();sc=0;recF()}
-function endRec(w){if(!rec)return;rec.win=w;rec.dur=T;rec.ev.push([T,w?'win':'miss',P.x,P.y,P.z]);recF();rec.perfect=w&&!rec.ev.some(e=>e[1]=='bounce'||e[1]=='obstacle');$('rbar').style.display='block'}
+function startRec(){rec={f:[],ev:[[0,'launch',start.x,start.y,start.z]],gone:[],om:obs.map(o=>o.m),win:0,dur:0,lv:G.lv,mode:G.mode,sb:G.sb,fl:G.fl,dist:G.dist,map:S.map||0,cfg:{bOn:[...S.bOn],cOn:[...S.cOn],skin:S.skin,lab:S.x.lab.eq||''}};recs.push(rec);if(recs.length>3)recs.shift();sc=0;recF()}
+function endRec(w){if(!rec)return;rec.win=w;labShotEnd(w);rec.dur=T;rec.ev.push([T,w?'win':'miss',P.x,P.y,P.z]);recF();rec.perfect=w&&!rec.ev.some(e=>e[1]=='bounce'||e[1]=='obstacle');$('rbar').style.display='block'}
 function flash(t,c){const d=document.createElement('div');d.className='cheer';d.textContent=t;d.style.cssText=`left:40%;top:38%;color:${c};--r:-6deg`;document.body.append(d);setTimeout(()=>d.remove(),2100)}
 function fire(e){const p=new R.Vector3(e[2],e[3],e[4]);switch(e[1]){case'launch':beep(160,.2,'sawtooth',0,620);break;case'bounce':hitFxAt(p,'dust',6);beep(130,.06,'triangle');break;case'obstacle':hitFxAt(p,'wood',12);flash('BONK!','#ff8a00');beep(90,.15,'square');break;case'cup':beep(660,.1);break;case'win':puff(p,0xffd23f,60,8);[523,659,784].forEach((f,i)=>beep(f,.15,'square',i*.1));break;case'miss':beep(250,.3,'sawtooth',0,120);break;default:fxEv(e,p)}}
 function apply(t){const F=rec.f,N=F.length/9,i=Math.min(N-1,t*60),a=Math.floor(i),fr=i-a,o=a*9,n=Math.min(o+9,F.length-9),g=j=>F[o+j]+(F[n+j]-F[o+j])*fr;
@@ -600,9 +617,9 @@ GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:
 if(!saveGal()){GAL.pop();flash('Could not save','#ff5d73');return}rec.saved=true;flash('Saved to gallery!','#7dffb0');lab()}
 function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b><br>${MAPS[g.map][0]}${g.w?', '+WXN[g.w.type]:''}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
 let stash=null;
-function playSaved(g){stash={level:S.level,map:S.map||0,bOn:S.bOn,cOn:S.cOn,skin:S.skin};stashG=Object.assign({},G);ghost=true;G.mode=(g.mode=='endless'||g.mode=='time'||!g.mode)?'classic':g.mode;G.follow=false;G.edit=false;G.lv=g.lv;G.rf=g.fl||0;G.rd=g.dist||0;G.sb=g.sb||G.sb;G.run=null;G.ck=g.ck||0;S.level=g.lv;S.bOn=g.cfg.bOn;S.cOn=g.cfg.cOn;S.skin=g.cfg.skin;setMap(g.map);buildCat();reset();
+function playSaved(g){stash={level:S.level,map:S.map||0,bOn:S.bOn,cOn:S.cOn,skin:S.skin};stashLab=S.x.lab.eq;stashG=Object.assign({},G);ghost=true;G.mode=(g.mode=='endless'||g.mode=='time'||!g.mode)?'classic':g.mode;G.follow=false;G.edit=false;G.lv=g.lv;G.rf=g.fl||0;G.rd=g.dist||0;G.sb=g.sb||G.sb;G.run=null;G.ck=g.ck||0;S.level=g.lv;S.bOn=g.cfg.bOn;S.cOn=g.cfg.cOn;S.skin=g.cfg.skin;S.x.lab.eq=LRC[g.cfg.lab]?g.cfg.lab:null;setMap(g.map);buildCat();reset();
 $('home').style.display='none';$('gal').hidden=true;const om=obs.map(o=>o.m);startReplay({...g,om,gone:g.gone.map(([t,i])=>[t,om[i]])})}
-function endGhost(){exitUI();Object.assign(S,stash);Object.assign(G,stashG);ghost=false;setMap(S.map||0);buildCat();reset();setHome(true);drawGal();$('gal').hidden=false}
+function endGhost(){exitUI();Object.assign(S,stash);Object.assign(G,stashG);S.x.lab.eq=LRC[stashLab]?stashLab:null;ghost=false;setMap(S.map||0);buildCat();reset();setHome(true);drawGal();$('gal').hidden=false}
 $('galBtn').onclick=()=>{drawGal();$('gal').hidden=false};
 $('gal').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gal').hidden=true;return}if(d.w!==undefined)playSaved(GAL[+d.w]);if(d.d!==undefined){GAL.splice(+d.d,1);saveGal();drawGal()}};
 // ---------- weather ----------
@@ -648,7 +665,7 @@ function windAcc(T){const s=Math.hypot(cur.wx,cur.wz);if(s<.02){WA.x=WA.z=0;retu
 const gA=.12+.55*cur.storm,k=cur.seed,g=1+gA*(.55*Math.sin(1.7*T+k)+.35*Math.sin(3.9*T+2*k)),r=gA*.6*Math.sin(1.1*T+3*k),c=Math.cos(r),sn=Math.sin(r),ux=cur.wx/s,uz=cur.wz/s,a=Math.min(2.4,1.6*s*g)/ballMass;
 WA.x=(ux*c-uz*sn)*a;WA.z=(ux*sn+uz*c)*a}
 function wxLaunch(){const wet=Math.min(1,cur.rain*1.25),sn=Math.max(cur.snow,cur.cover*.8),fm=Math.max(.22,1-.55*wet-.7*sn);
-ballMass=(B(2)?2.2:1)+(B(4)?.15:0)+(B(5)?.2:0)+(B(7)?.1:0)+(B(8)?.3:0)+(B(12)?.6:0)+(B(13)?.1:0);
+ballMass=Math.max(.4,(B(2)?2.2:1)+(B(4)?.15:0)+(B(5)?.2:0)+(B(7)?.1:0)+(B(8)?.3:0)+(B(12)?.6:0)+(B(13)?.1:0)+(LC?(LC.st.w-5)*.12:0));
 gWet=wet;gFric=1.2*fm;gDamp=1-.005*fm;gBnc=1-.12*wet-.18*sn;
 rec.w=Object.assign({type:W.type},cur);rec.bonus=wxBonusPct()}
 // replays show the weather the shot was fired in
@@ -758,7 +775,84 @@ const DFX=[['Confetti (default)',0],['Star burst',100],['Fireworks',250],['Heart
 const CSK=[['Classic wood',0,'#a9713a'],['Ocean blue',120,'#2d6cdf'],['Candy pink',150,'#ff7eb6'],['Midnight',200,'#2b2f55'],['Royal gold',500,'#e1b12c'],['Ghost (secret)',-1,'#cfd8e6']];
 const DECO=[['None',0],['Bunting flags',80],['Lanterns',150],['Balloons',120],['Sunflowers',200]];
 const ABIL=[['slow','Slow motion',200,'⏳','Slows time for 2.5 seconds.'],['boost','Midair boost',250,'🚀','A burst of speed along your flight.'],['wind','Wind control',300,'🌬️','Reverses the wind for 4 seconds.'],['brake','Air brake',200,'🛑','Slows the ball for about a second.'],['xb','Extra bounce',350,'🏀','Your next hard bounce is much bouncier.'],['magn','Magnetic attraction',450,'🧲','Pulls you toward the cup for 4 seconds.']];
-const X0=()=>({xp:0,pl:1,pres:0,done:{},ach:{},med:{},sec:{},st:{shots:0,wins:0,targets:0,streak:0,bestStreak:0,maxd:0,perfect:0,hio:0,tricks:0,abil:0,rings:0,breaks:0,allt:0},rk:{b:{},l:{},sc:{},ms:{}},daily:{d:'',list:[],sk:0},best:{trick:0,tp:0,endless:0,tt:0},ab:[],abOn:[],plat:0,plats:[0],trails:[0],trail:0,lfxs:[0],lfx:0,dfxs:[0],dfx:0,cks:[0],ck:0,decs:[0],dec:0,mute:0,touch:0,egg:0});
+// ---------- ball lab: data ----------
+const RARN=['Common','Uncommon','Rare','Epic','Legendary','Mythical'],RARC=['#c3cad6','#6be58a','#4aa8ff','#c07bff','#ffb020','#ff4fa8'];
+const STK=[['w','Weight','⚖️'],['sp','Speed','💨'],['bn','Bounce','🏀'],['du','Durability','🛡️'],['ae','Aerodynamics','🌀'],['fr','Friction','🧱'],['val','Value','💰']];
+const UPM={w:'iron',sp:'carbon',bn:'rubber',du:'steel',ae:'glass',fr:'ice',val:'gold'};
+// id, name, icon, rarity, price (-1 = not sold), colour, stat changes, native ability, description, player level needed
+const MATS=[
+['wood','Wood','🪵',0,40,0xb9854f,{w:-1,du:1,fr:1},0,'Light, sturdy and grippy.',1],
+['rubber','Rubber','🟣',0,50,0xd23c78,{bn:3,w:-1,fr:2},0,'Very bouncy. Grips the ground.',1],
+['iron','Iron','⚙️',0,60,0x6b6f78,{w:3,du:2,sp:-1,bn:-1},0,'Heavy and tough.',1],
+['steel','Steel','🔩',1,130,0xc8ced8,{w:2,du:3,val:1},0,'Strong and well balanced.',3],
+['stone','Stone','🪨',1,110,0x7d7f84,{w:2,du:3,bn:-2,sp:-1},0,'Hard to break, hard to bounce.',3],
+['glass','Glass','🔮',1,120,0xcfefff,{du:-3,ae:2,sp:1,fr:-1,val:1},0,'Fast and elegant, but fragile.',3],
+['ice','Ice','🧊',1,140,0xbfeaff,{fr:-4,bn:-1,ae:1},'ice','Very slippery. Leaves a frozen trail.',3],
+['gold','Gold','🥇',2,320,0xffc928,{val:4,w:3,du:-1,fr:-1},0,'Heavy, soft and very valuable.',8],
+['carbon','Carbon fibre','🕸️',2,300,0x2a2d33,{w:-2,sp:2,du:2,ae:2,val:2},0,'Light, strong and aerodynamic.',8],
+['magnetic','Magnetic','🧲',2,340,0x4a4f63,{w:1,fr:1},'magnet','Pulled toward the cup.',8],
+['titanium','Titanium','🔷',3,900,0x9aa7b5,{du:4,sp:1,w:1,val:2},0,'Premium alloy: strong and light.',12],
+['explosive','Explosive','💥',3,950,0xb02a1a,{du:-1,w:1},'expl','Detonates on the first impact.',12],
+['rocket','Rocket fuel','🚀',3,1000,0xff7a1a,{sp:2,w:-1,du:-1},'rocket','Gives the ball a burst of thrust.',12],
+['electric','Electric energy','⚡',4,-1,0x35d0ff,{sp:1,ae:1,val:1},'shock','Crackling power. Cannot be bought: find it in special challenges.',1]];
+const LMI={};for(const m of MATS)LMI[m[0]]={id:m[0],name:m[1],ic:m[2],rar:m[3],price:m[4],col:m[5],d:m[6],ab:m[7],desc:m[8],lvl:m[9]};
+// name, icon, type (a = active, p = passive), description, extra crafting cost
+const LABA={rocket:['Rocket boost','🚀','a','Active (F): thrusters push the ball forward for 1.1 s.',150],dbounce:['Double bounce','🏀','p','Passive: the first hard impact launches the ball back up much harder.',40],
+magnet:['Magnetic attraction','🧲','p','Passive: pulled toward the cup when close, and drawn to magnet zones.',90],expl:['Explosive impact','💥','p','Passive: blows up on the first impact and smashes nearby crates.',200],
+ice:['Ice trail','🧊','p','Passive: leaves a frozen trail and slides far on the ground.',50],shock:['Electric shock','⚡','a','Active (F): shock wave smashes nearby crates and adds a little speed.',150],
+tele:['Teleport','🌀','a','Active (F): jumps the ball 6 m forward.',300],grav:['Gravity control','🪐','a','Active (F): gravity drops to 30% for 2.6 seconds.',350],brake:['Air brake','🪂','a','Active (F): slows the ball down in mid-air.',70]};
+const LFEE=[30,80,200,500,1200,3000];
+// materials, name, rarity, ability, secret?, description
+const COMBOS=[
+[['iron','rubber'],'Heavy Bouncer',1,'dbounce',0,'A dense ball that rebounds like a cannonball.'],
+[['rocket','steel'],'Steel Rocket',2,'rocket',0,'A steel shell packed with rocket fuel.'],
+[['ice','iron'],'Frozen Anvil',1,'ice',0,'Heavy, tough and impossible to stop.'],
+[['electric','magnetic'],'Magneto Ball',3,'magnet',0,'Charged magnet. The cup cannot resist it.'],
+[['explosive','titanium'],'Titan Bomb',3,'expl',0,'A bomb in an armoured shell.'],
+[['carbon','gold'],'Golden Weave',2,0,0,'Light, fast and worth a fortune.'],
+[['rubber','wood'],'Springwood',0,'dbounce',0,'Bouncy wood. Cheap fun.'],
+[['iron','wood'],'Ironbark',0,0,0,'Wood reinforced with iron bands.'],
+[['glass','rubber'],'Jelly Glass',1,'dbounce',0,'Wobbly, shiny and fragile.'],
+[['stone','steel'],'Granite Steel',1,0,0,'Almost unbreakable.'],
+[['glass','ice'],'Frost Crystal',2,'ice',0,'A glittering ball that leaves frost behind.'],
+[['gold','steel'],'Gilded Steel',2,0,0,'Steel with a golden heart.'],
+[['rocket','rubber'],'Pogo Rocket',1,'rocket',0,'Bouncy and boosted.'],
+[['carbon','titanium'],'Aero Titan',3,'brake',0,'Space-age ball with air brakes.'],
+[['electric','glass'],'Plasma Orb',3,'shock',0,'A storm in a bottle.'],
+[['electric','steel'],'Tesla Core',3,'shock',0,'Steel wrapped in lightning.'],
+[['iron','magnetic'],'Lodestone',2,'magnet',0,'A natural magnet.'],
+[['magnetic','steel'],'Magnet Steel',2,'magnet',0,'Strong and magnetic.'],
+[['explosive','rocket'],'Cruise Missile',4,'rocket',0,'Ridiculously dangerous and fast.'],
+[['explosive','stone'],'Boulder Bomb',2,'expl',0,'A rock that goes boom.'],
+[['explosive','rubber'],'Bouncy Bomb',2,'expl',0,'Boing. Then boom.'],
+[['ice','rubber'],'Slip Ball',1,'ice',0,'Bouncy and slippery.'],
+[['carbon','wood'],'Featherwood',1,'brake',0,'Light as a feather, with fins.'],
+[['gold','titanium'],'Royal Titan',4,0,0,'The richest ball in the game.'],
+[['gold','stone'],'Idol',2,0,0,'An ancient treasure.'],
+[['electric','rocket'],'Plasma Jet',4,'rocket',1,'Rocket fuel lit by electricity.'],
+[['gold','magnetic'],'Gravity Pearl',3,'grav',1,'Bends gravity around itself.'],
+[['electric','ice'],'Storm Crystal',3,'tele',1,'Frozen lightning that blinks through space.'],
+[['carbon','glass'],'Phantom Glass',2,'tele',1,'Almost invisible. Slips through space.'],
+[['magnetic','titanium'],'Graviton',4,'grav',1,'A dense core that rewrites gravity.'],
+[['electric','explosive'],'Supernova',5,'expl',1,'A star in your catapult.'],
+[['rocket','titanium'],'Comet',5,'rocket',1,'Burns bright and flies fast.'],
+[['electric','gold'],'Midas Storm',5,'shock',1,'Golden lightning. Priceless.'],
+[['ice','stone'],'Permafrost',2,'ice',1,'Rock-hard ice from a forgotten age.'],
+[['glass','gold'],'Crystal Crown',3,0,1,'A glass jewel in a golden frame.'],
+[['carbon','rubber'],'Pulse Rubber',2,'dbounce',1,'Rubber with a carbon spine.'],
+[['explosive','ice'],'Cryo Charge',3,'expl',1,'A frozen bomb.'],
+[['magnetic','rocket'],'Homing Rocket',4,'magnet',1,'A rocket that wants the cup.'],
+[['electric','wood'],'Thunder Log',2,'shock',1,'Struck by lightning. Twice.']];
+const LRC={},LRK=a=>[...a].sort().join('+');
+for(const id in LMI){const m=LMI[id];LRC[id]={key:id,mats:[id],name:m.name+' ball',rar:m.rar,ab:m.ab,sec:0,desc:m.desc}}
+for(const r of COMBOS){const k=LRK(r[0]);LRC[k]={key:k,mats:[...r[0]].sort(),name:r[1],rar:r[2],ab:r[3],sec:r[4],desc:r[5]}}
+for(const k in LRC){const d=LRC[k],st={w:5,sp:5,bn:5,du:5,ae:5,fr:5,val:5};for(const id of d.mats)for(const s in LMI[id].d)st[s]+=LMI[id].d[s];for(const s in st)st[s]=Math.max(0,Math.min(10,st[s]));d.base=st}
+const LAB0=()=>({mat:{},disc:{},own:{},eq:null,up:{},rew:{},kit:0,er:'',st:{crafted:0,exp:0,tests:0,found:0}});
+let LC=null,LB={on:0,fr:1,wf:1,drag:0},LT={on:0,res:{},h:0,bn:0,A:'',B:''};
+function labDef(k){const d=LRC[k];if(!d)return null;const st=Object.assign({},d.base),u=(S.x&&S.x.lab&&S.x.lab.up[k])||{};for(const s in u)st[s]=Math.min(10,st[s]+u[s]);return Object.assign({},d,{st})}
+function labRecalc(){const k=S.x&&S.x.lab&&S.x.lab.eq;LC=k?labDef(k):null}
+function labInit(){const c=LC;if(!c)return{on:0,fr:1,wf:1,drag:0};const st=c.st;return{on:1,st,ab:c.ab,e:Math.max(.1,Math.min(1.05,BALLS[0][4]*(1+(st.bn-5)*.16))),fr:(1+(st.fr-5)*.12)*(c.ab=='ice'?.35:1),wf:Math.max(.2,1-(st.ae-5)*.08),drag:st.ae<5?(5-st.ae)*.012:0,crack:0,cr:0,dbn:0,exp:0,used:0,rk:0,gT:0,tk:0,mk:0,ik:0,bn:0}}
+const X0=()=>({xp:0,pl:1,pres:0,done:{},ach:{},med:{},sec:{},st:{shots:0,wins:0,targets:0,streak:0,bestStreak:0,maxd:0,perfect:0,hio:0,tricks:0,abil:0,rings:0,breaks:0,allt:0},rk:{b:{},l:{},sc:{},ms:{}},lab:LAB0(),daily:{d:'',list:[],sk:0},best:{trick:0,tp:0,endless:0,tt:0},ab:[],abOn:[],plat:0,plats:[0],trails:[0],trail:0,lfxs:[0],lfx:0,dfxs:[0],dfx:0,cks:[0],ck:0,decs:[0],dec:0,mute:0,touch:0,egg:0});
 function fixSave(){const nm=(v,d,lo=0,hi=1e12)=>(typeof v=='number'&&isFinite(v))?Math.min(hi,Math.max(lo,v)):d,
 ar=(v,d,max)=>Array.isArray(v)?[...new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<max))]:d,ob=v=>v&&typeof v=='object'&&!Array.isArray(v);
 S.level=Math.floor(nm(S.level,1,1,99999));S.money=Math.floor(nm(S.money,0));
@@ -771,6 +865,11 @@ S.x.st=Object.assign(X0().st,ob(x.st)?x.st:{});S.x.best=Object.assign(X0().best,
 S.x.daily=ob(x.daily)&&Array.isArray(x.daily.list)?Object.assign({d:'',list:[],sk:0},x.daily):X0().daily;
 for(const k of['done','ach','med','sec'])if(!ob(S.x[k]))S.x[k]={};
 const rk0=ob(x.rk)?x.rk:{},rkOk=/^(c\d{1,5}|t\d{1,5}|tt)$/;S.x.rk={b:{},l:{},sc:{},ms:{}};for(const k in rk0.b||{})if(rkOk.test(k)){const v=rk0.b[k];if(Number.isInteger(v)&&v>=0&&v<=6){S.x.rk.b[k]=v;const l=(rk0.l||{})[k];S.x.rk.l[k]=Number.isInteger(l)&&l>=0&&l<=6?l:v;S.x.rk.sc[k]=nm((rk0.sc||{})[k],0,0,100)}}for(const k in rk0.ms||{})if(rk0.ms[k]===1&&/^[A-Za-z0-9]{1,12}$/.test(k))S.x.rk.ms[k]=1;
+{const l0=ob(x.lab)?x.lab:{},L=LAB0();for(const k in l0.mat||{})if(LMI[k]&&Number.isInteger(l0.mat[k])&&l0.mat[k]>0)L.mat[k]=Math.min(9999,l0.mat[k]);
+for(const k in l0.disc||{})if(LRC[k]&&l0.disc[k]===1)L.disc[k]=1;for(const k in l0.own||{})if(LRC[k]&&l0.own[k]===1){L.own[k]=1;L.disc[k]=1}
+for(const k in l0.up||{})if(LRC[k]&&ob(l0.up[k])){const u={};let t=0;for(const s of STK){const v=l0.up[k][s[0]];if(Number.isInteger(v)&&v>0&&t<3){const n=Math.min(3-t,v);u[s[0]]=n;t+=n}}if(t)L.up[k]=u}
+L.eq=typeof l0.eq=='string'&&L.own[l0.eq]?l0.eq:null;for(const k in l0.rew||{})if(/^(r[0-5]|all)$/.test(k)&&l0.rew[k]===1)L.rew[k]=1;L.kit=l0.kit===1?1:0;L.er=typeof l0.er=='string'?l0.er.slice(0,24):'';
+const s0=ob(l0.st)?l0.st:{};for(const k in L.st)L.st[k]=Math.floor(nm(s0[k],0,0,1e7));S.x.lab=L}
 S.x.xp=nm(S.x.xp,0);S.x.pl=Math.floor(nm(S.x.pl,1,1,99));S.x.pres=Math.floor(nm(S.x.pres,0,0,999));
 S.x.ab=Array.isArray(S.x.ab)?S.x.ab.filter(i=>ABIL.some(a=>a[0]==i)):[];S.x.abOn=(Array.isArray(S.x.abOn)?S.x.abOn:[]).filter(i=>S.x.ab.includes(i)).slice(0,3);
 const L=[['plats',PLATS],['trails',TRAILS],['lfxs',LFX],['dfxs',DFX],['cks',CSK],['decs',DECO]];
@@ -778,7 +877,7 @@ for(const[k,l]of L){S.x[k]=ar(S.x[k],[0],l.length);if(!S.x[k].includes(0))S.x[k]
 for(const[k,own]of[['plat','plats'],['trail','trails'],['lfx','lfxs'],['dfx','dfxs'],['ck','cks'],['dec','decs']])if(!S.x[own].includes(S.x[k]))S.x[k]=0;
 S.set=S.set&&typeof S.set=='object'?S.set:{};PH.h=PLATS[S.x.plat][2]}
 fixSave();
-const payMul=()=>(1+.1*S.x.pres)*(B(12)?1.12:1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const payMul=()=>(1+.1*S.x.pres)*(B(12)?1.12:1)*(LC?1+Math.min(.25,Math.max(-.1,(LC.st.val-5)*.05)):1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const need=l=>80+40*l;
 let toastQ=[],toastB=false;
 function toast(t,c='#ffd23f'){toastQ.push([t,c]);if(!toastB)nextToast()}
@@ -804,7 +903,7 @@ const ACH=[
 ['balls','Collector','Own every ball add-on','🎱',1000,500,()=>BALLS.every((b,i)=>!i||S.balls.includes(i))],
 ['endl','Marathon','Reach round 10 in Endless Challenge','♾️',300,200,()=>S.x.best.endless>=10],
 ['pres','Prestigious','Prestige for the first time','👑',500,0,()=>S.x.pres>=1]];
-function achCheck(){if(!live())return;for(const a of ACH){if(S.x.ach[a[0]]||!a[6]())continue;S.x.ach[a[0]]=nowDay();S.money+=a[4];toast('🏆 Achievement: '+a[1]+'  +$'+a[4],'#ffd23f');S.x.xp+=a[5]}addXP(0);ui()}
+function achCheck(){if(!live())return;for(const a of ACH){if(S.x.ach[a[0]]||!a[6]())continue;S.x.ach[a[0]]=nowDay();S.money+=a[4];toast('🏆 Achievement: '+a[1]+'  +$'+a[4],'#ffd23f');S.x.xp+=a[5];labAdd(labRoll(1),1,'Achievement reward')}addXP(0);ui()}
 function stat(k,n=1){if(live())S.x.st[k]=(S.x.st[k]||0)+n}
 // ----- daily challenges -----
 const DT=[
@@ -816,7 +915,7 @@ let a=0;for(const c of dk)a=(a*31+c.charCodeAt(0))>>>0;const r=rs(a),pool=[...DT
 for(let i=0;i<3;i++){const t=pool.splice(r()*pool.length|0,1)[0];list.push({id:t[0],t:t[1],g:t[2],m:t[3],x:t[4],ev:t[5],p:0,c:0,sp:i==2&&r()<.5?1:0})}
 S.x.daily={d:dk,list,sk:0};save()}
 function dpush(ev,n=1){if(!live())return;dailyCheck();for(const c of S.x.daily.list)if(c.ev==ev&&!c.c)c.p=Math.min(c.g,c.p+n)}
-function dclaim(i){dailyCheck();const c=S.x.daily.list[i];if(!c||c.c||c.p<c.g||ghost||G.mode=='sandbox')return;c.c=1;S.money+=c.m;toast('Daily reward: +$'+c.m+' +'+c.x+' XP','#7dffb0');if(c.sp){const o=[['trail',2],['lfx',1],['dfx',1],['dec',1],['ck',2]].find(([k,v])=>{const l={trail:'trails',lfx:'lfxs',dfx:'dfxs',dec:'decs',ck:'cks'}[k];return!S.x[l].includes(v)});if(o){giveItem(o[0],o[1]);toast('Special reward unlocked!','#8fe3ff')}}addXP(c.x);save();ui()}
+function dclaim(i){dailyCheck();const c=S.x.daily.list[i];if(!c||c.c||c.p<c.g||ghost||G.mode=='sandbox')return;c.c=1;S.money+=c.m;toast('Daily reward: +$'+c.m+' +'+c.x+' XP','#7dffb0');labAdd(labRoll(1),1,'Daily reward');if(c.sp){const o=[['trail',2],['lfx',1],['dfx',1],['dec',1],['ck',2]].find(([k,v])=>{const l={trail:'trails',lfx:'lfxs',dfx:'dfxs',dec:'decs',ck:'cks'}[k];return!S.x[l].includes(v)});if(o){giveItem(o[0],o[1]);toast('Special reward unlocked!','#8fe3ff')}}addXP(c.x);save();ui()}
 
 // ---------- expansion: level features and physics ----------
 const rs=s=>{let a=(s>>>0)+1;return()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296}};
@@ -824,7 +923,7 @@ const newFT=()=>({hoops:[],rings:[],tele:[],mags:[],tg:[],haz:[],sec:[],mov:[],r
 let FT=newFT(),cups=[],SP=0;const PXV=new R.Vector3();
 let G={mode:'classic',lv:1,follow:true,ck:0,ck0:0,dist:0,fl:0,tries:0,tl:'',run:null,gone:{},ammo:0,hits:0,hoops:0,req:null,plan:null,dead:0,teleCd:0,sb:null,edit:false,round:1,tgHit:0,tgTotal:0,tgPay:0};
 let AB={ts:1,wind:1,xb:0,slowT:0,windT:0,brakeT:0,magnT:0,used:{},cd:0,any:0,blink:0};
-const metal=()=>B(1)||B(2)||B(7)||B(8)||B(12);
+const metal=()=>B(1)||B(2)||B(7)||B(8)||B(12)||(LC&&LC.mats.some(m=>m=='iron'||m=='steel'||m=='magnetic'||m=='titanium'));
 const moveAt=t=>{for(const f of FT.mov)f(t)};
 function evt(k,p){if(rec)rec.ev.push([T,k,p.x,p.y,p.z]);fxEv([0,k,p.x,p.y,p.z],p)}
 function fxEv(e,p){if(!p)p=new R.Vector3(e[2],e[3],e[4]);switch(e[1]){
@@ -836,6 +935,16 @@ case'lava':puff(p,0xff6a00,40,7,'spark');puff(p,0xff8a00,16,3,'fire');beep(80,.3
 case'break':hitFxAt(p,'wood',16);beep(110,.12,'square');break;
 case'abil':puff(p,0x8fe3ff,22,6,'spark');beep(600,.12,'triangle');break;
 case'tg':puff(p,0xffd23f,30,6,'spark');beep(880,.1,'square');beep(1175,.1,'square',.08);break;
+case'lthr':puff(p,0xff9a30,3,3,'fire');break;
+case'lrk':puff(p,0xffa040,30,7,'spark');puff(p,0xff8a00,12,3,'fire');beep(300,.4,'sawtooth',0,900);break;
+case'lshock':puff(p,0x6fe3ff,50,8,'spark');beep(900,.15,'square',0,200);beep(500,.1,'sawtooth',.06);break;
+case'lboom':puff(p,0xff8a00,60,9,'spark');puff(p,0xff5522,30,5,'fire');shakeAmt=Math.max(shakeAmt,.5);beep(90,.35,'sawtooth',0,30);break;
+case'lice':puff(p,0xbfeaff,3,2.2);break;
+case'lgrav':puff(p,0xb35bff,24,6,'spark');beep(220,.3,'sine',0,500);break;
+case'lbrake':puff(p,0xdddddd,20,4);beep(200,.2,'triangle',0,120);break;
+case'lmag':puff(p,0xd4202a,2,3);break;
+case'ldb':puff(p,0x7dffb0,24,6,'spark');beep(500,.12,'triangle',0,900);break;
+case'lcrack':hitFxAt(p,'dust',8);beep(90,.15,'square');break;
 case'star':puff(p,0xffe27a,50,8,'spark');[784,988,1319].forEach((f,i)=>beep(f,.12,'triangle',i*.07));break}}
 // ----- object builders (all live in the level group so they are disposed with it) -----
 const mkOb=(x,y,z,sx,sy,sz,col,ex)=>{const o=Object.assign({x,y,sx,sy,sz},ex);o.m=mesh(box(sx*2,sy*2,sz*2),col,x,y,z,lvl);obs.push(o);return o};
@@ -941,7 +1050,7 @@ function useAb(i){if(state!='fly')return;const id=S.x.abOn[i];if(!id||AB.used[id
 if(id=='slow'){AB.slowT=2.5;AB.ts=.35}else if(id=='boost'){V.addScaledVector(V.clone().normalize(),6);puff(P,0xffa040,24,6,'fire')}else if(id=='wind'){AB.windT=4;AB.wind=-1}else if(id=='brake')AB.brakeT=1.2;else if(id=='xb')AB.xb=1;else if(id=='magn')AB.magnT=4;abHud()}
 function blink(){if(state!='fly'||!B(11)||AB.blink)return;AB.blink=1;evt('tele',P);P.addScaledVector(V.clone().normalize(),7);evt('tele',P);abHud()}
 function launchPre(v){if(C(13)&&aim.p>.97){v.multiplyScalar(1.12);flash('OVERCHARGED!','#ff5d73')}}
-function launchPost(){AB={ts:1,wind:1,xb:0,slowT:0,windT:0,brakeT:0,magnT:0,used:{},cd:0,any:0,blink:0};G.ck0=G.ck;rec.ck=G.ck0;rec.mode=G.mode;rec.sb=G.sb;rec.lv=G.lv;G.hits=0;G.hoops=0;G.tgPay=0;G.teleCd=0;
+function launchPost(){LB=labInit();LT.h=0;LT.bn=0;AB={ts:1,wind:1,xb:0,slowT:0,windT:0,brakeT:0,magnT:0,used:{},cd:0,any:0,blink:0};G.ck0=G.ck;rec.ck=G.ck0;rec.mode=G.mode;rec.sb=G.sb;rec.lv=G.lv;G.hits=0;G.hoops=0;G.tgPay=0;G.teleCd=0;
 const key=G.lv+G.mode;if(G.tl!==key){G.tl=key;G.tries=0;G.ft=0}G.tries++;
 stat('shots');if(G.mode=='target')G.ammo--;
 const lf=S.x.lfx;if(lf==1)puff(start,0xcccccc,20,4);else if(lf==2)puff(start,0xffe27a,30,6,'spark');else if(lf==3){puff(start,0xff8a00,26,5,'spark');puff(start,0xff8a00,10,3)}
@@ -953,7 +1062,7 @@ const elRange=()=>C(10)?[10,80]:[20,70];
 function angle(d){const[a,b]=elRange();el=Math.max(a,Math.min(b,el+d));angHud()}
 function spin(d){SP=Math.max(-1,Math.min(1,SP+d));angHud()}
 function angHud(){const[a,b]=elRange();el=Math.max(a,Math.min(b,el));$('ang').textContent=el+'°';$('spn').textContent=SP==0?'none':(SP<0?'L ':'R ')+Math.abs(SP).toFixed(1);$('jetB').style.display=B(5)?'':'none';$('blinkB').style.display=B(11)?'':'none'}
-function abHud(){const b=$('abar');b.innerHTML=S.x.abOn.map((id,i)=>{const a=ABIL.find(x=>x[0]==id);return`<button data-u="${i}" ${(AB.used[id]||state!='fly')?'disabled':''}>${a[3]} ${i+1}</button>`}).join('');b.style.display=S.x.abOn.length&&!home&&state!='replay'?'flex':'none'}
+function abHud(){const b=$('abar');b.innerHTML=S.x.abOn.map((id,i)=>{const a=ABIL.find(x=>x[0]==id);return`<button data-u="${i}" ${(AB.used[id]||state!='fly')?'disabled':''}>${a[3]} ${i+1}</button>`}).join('')+labBtn();b.style.display=(S.x.abOn.length||labAct())&&!home&&state!='replay'?'flex':'none'}
 function uiX(){const m=G.mode,l=$('lv');l.textContent=m=='classic'?'Level '+G.lv+(G.lv<S.level?' (replay)':''):m=='trick'?'Trick shot '+G.lv:m=='target'?'Target round '+G.round:m=='endless'?'Endless: round '+(G.run?G.run.n:1):m=='time'?'Time trial '+(G.run?G.run.i+1:1)+'/5':'Sandbox';
 l.textContent+='  |  Player Lv.'+S.x.pl;angHud();abHud();modeHud()}
 function modeHud(){const m=G.mode,e=$('mh');let t='';
@@ -1001,13 +1110,13 @@ if(m=='classic'||m=='endless'||m=='time'){
   html='TRICK SHOT!<br>+$'+pay+'<br><small>incl. $'+bonus+' difficulty bonus</small>';
   if(lv){S.money+=pay;stat('tricks');dpush('trick');if(first){S.x.best.trick=n;G.lv=n+1}
    if(G.special&&!S.x.med['c'+G.special]){S.x.med['c'+G.special]=nowDay();S.money+=200;html+='<br><small>World challenge medal! +$200</small>'}
-   if(G.secret=='ring'&&!S.skins.includes(9)){giveItem('skin',9);toast('🌌 Rare skin unlocked: Cosmic Ball','#c07bff')}}
+   if(G.secret=='ring')labElec();if(G.secret=='ring'&&!S.skins.includes(9)){giveItem('skin',9);toast('🌌 Rare skin unlocked: Cosmic Ball','#c07bff')}}
   if(!G.secret){card=rankFlow('t'+n,{L:n,tries:G.tries,ft:(G.ft||0)+T,wc,perfect,base:3*n,pay,first,k:'trick',bt:(G.req.hoops||0)+(P2.type=='bell'?1:0),bn:G.hoops+(P2.type=='bell'?1:0)});if(card){pay+=card.extra;S.money+=card.extra}}}
  else{pay=Math.round(n*.5*payMul());html='In the cup, but the trick was not completed!<br>+$'+pay+'<br><small>'+(G.req.hoops?'Pass all the hoops. ':'')+(G.req.bell?'Hit the bell first.':'')+'</small>';if(lv)S.money+=pay;xp=2;G.hio=false}
 }else{html='Test shot scored!'}
 if(lv){stat('wins');const st=S.x.st;st.streak++;st.bestStreak=Math.max(st.bestStreak,st.streak);st.maxd=Math.max(st.maxd,Math.round(wc.x));if(perfect){stat('perfect');xp+=10}if(G.hio){stat('hio');html+='<br><small>HOLE IN ONE!</small>'}
  const dd=S.x.daily;dailyCheck();S.x.daily.sk++;for(const c of S.x.daily.list)if(c.ev=='streak'&&!c.c)c.p=Math.max(c.p,Math.min(c.g,S.x.daily.sk));
- dpush('win');if(!AB.any)dpush('noab');if(rec.w&&rec.w.type=='stormy')dpush('storm');if(wc.x>=30)dpush('far');addXP(xp);achCheck()}
+ dpush('win');labDrop(first);if(!AB.any)dpush('noab');if(rec.w&&rec.w.type=='stormy')dpush('storm');if(wc.x>=30)dpush('far');addXP(xp);achCheck()}
 G.hio=false;save();ui();msg.innerHTML=card?'':html;if(card)rkShow(card,m,first,after);cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);shotFx();[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));
 if(card){}
 else if(m=='endless'||m=='time'||m=='classic'||m=='trick'){const k=(S.level-1)/10;
@@ -1019,7 +1128,7 @@ const quick=()=>C(6)||C(12);
 function miss(why){if(state!='fly')return;state='done';endRec(0);G.ck=G.ck0+T;G.ft=(G.ft||0)+T;const m=G.mode;
 if(live()){S.x.st.streak=0;S.x.daily.sk=0}
 if(m=='target'){const left=G.ammo,all=G.tgHit>=G.tgTotal,half=G.tgHit*2>=G.tgTotal;let t=G.hits?G.hits+' target'+(G.hits>1?'s':'')+' hit! +$'+G.tgPay:'No targets hit.';
- if(all){const b=Math.round((5+3*G.round)*payMul());if(live()){S.money+=b;stat('allt');if(!G.secret&&G.round>S.x.best.tp)S.x.best.tp=G.round;addXP(20+G.round*2);achCheck()}t+='<br>ROUND CLEARED! +$'+b;G.round++;G.gone={};G.tgHit=0;G.ammo=3;if(G.secret=='vault'&&live()&&!S.skins.includes(8)){giveItem('skin',8);toast('🥇 Rare skin unlocked: Golden Ball','#ffd23f')}if(G.secret=='vault'){if(live())S.money+=Math.round(150*payMul());G.secret=0;G.round=Math.max(1,S.x.best.tp+1)}}
+ if(all){const b=Math.round((5+3*G.round)*payMul());if(live()){S.money+=b;stat('allt');if(!G.secret&&G.round>S.x.best.tp)S.x.best.tp=G.round;addXP(20+G.round*2);achCheck()}t+='<br>ROUND CLEARED! +$'+b;G.round++;G.gone={};G.tgHit=0;G.ammo=3;if(G.secret=='vault'&&live()&&!S.skins.includes(8)){giveItem('skin',8);toast('🥇 Rare skin unlocked: Golden Ball','#ffd23f')}if(G.secret=='vault'){if(live()){S.money+=Math.round(150*payMul());labAdd('gold',2,'Vault loot');labAdd('carbon',1,'Vault loot')}G.secret=0;G.round=Math.max(1,S.x.best.tp+1)}}
  else if(left<=0){t+='<br>Out of shots. '+(half?'Next round!':'Try this round again.');if(half){if(live()&&G.round>S.x.best.tp)S.x.best.tp=G.round;G.round++}G.gone={};G.tgHit=0;G.ammo=3}
  msg.innerHTML=t;save();ui();[300,260,200].forEach((f,i)=>beep(f,.2,'sawtooth',i*.18,f*.8));timer=setTimeout(reset,3200);return}
 const txt=why||['So close-ish!','The cup is over there.','Bonk.','Gravity wins.'][Math.random()*4|0];msg.textContent=txt;[300,260,200].forEach((f,i)=>beep(f,.3,'sawtooth',i*.25,f*.8));marker.position.set(P.x,Math.max(.1,P.y-.2),P.z);marker.visible=true;
@@ -1082,7 +1191,7 @@ h+='</div><h3>World challenge</h3><div class="grid">'+card('🤹','Trick challen
 h+='<h3>Secret levels</h3><div class="grid">'+SECRETS.map(s=>{const ok=s[4]();return card(ok?s[2]:'❓',ok?s[1]:'???',ok?s[5]:s[3],ok?bt('secret:'+s[0],'Play'):'🔒')}).join('')+'</div>';return h},
 load(){const slots=2+(S.x.pl>=10?1:0);return nav('Loadout: abilities and platforms','cust')+`<p>Equip up to ${slots} abilities${slots<3?' (a third slot unlocks at player level 10)':''}. Use them in flight with keys 1-3 or the buttons. Each can be used once per shot.</p><div class="grid">`+ABIL.map(a=>{const own=S.x.ab.includes(a[0]),on=S.x.abOn.includes(a[0]);
 return card(a[3],a[1],a[4],own?bt('abeq:'+a[0],on?'Unequip':'Equip',!on&&S.x.abOn.length>=slots):bt('abuy:'+a[0],'Buy $'+a[2],S.money<a[2]),on?'on':'')}).join('')+'</div>'+cosSection('plat')},
-cust(){return nav('Customize')+`<p>Everything here is cosmetic. It never changes how the game plays.</p><button data-a="go:load">⚔ Loadout (abilities and platforms)</button> <button data-a="shop">Ball skins (shop)</button>`+['trail','lfx','dfx','ck','dec'].map(cosSection).join('')},
+cust(){return nav('Customize')+`<p>Everything here is cosmetic. It never changes how the game plays.</p><button data-a="lab">🧪 Ball Laboratory</button> <button data-a="go:load">⚔ Loadout (abilities and platforms)</button> <button data-a="shop">Ball skins (shop)</button>`+['trail','lfx','dfx','ck','dec'].map(cosSection).join('')},
 daily(){dailyCheck();return nav('Daily challenges')+'<p>Three new challenges every day. Rewards can be claimed once.</p><div class="grid">'+S.x.daily.list.map((c,i)=>card('📅',c.t,bar(c.p,c.g)+c.p+' / '+c.g+'<br>Reward: $'+c.m+' + '+c.x+' XP'+(c.sp?' + a special item':''),c.c?'<b>Claimed ✓</b>':bt('claim:'+i,'Claim',c.p<c.g),c.c?'on':'')).join('')+'</div>'},
 ach(){const n=Object.keys(S.x.ach).length;return nav('Achievements','prof')+`<p>${n} / ${ACH.length} unlocked</p><div class="grid">`+ACH.map(a=>{const ok=S.x.ach[a[0]];return card(ok?a[3]:'🔒',a[1],a[2]+'<br><small>Reward $'+a[4]+' + '+a[5]+' XP</small>',ok?'<small>Unlocked '+ok+'</small>':'',ok?'on':'locked')}).join('')+'</div>'},
 prof(){const x=S.x,st=x.st,can=x.pl>=15,nx=Object.keys(PLREW).map(Number).find(l=>l>x.pl);
@@ -1123,7 +1232,7 @@ $('homeShop').onclick=()=>{ovHide();shop.style.display='block';drawShop()};
 document.querySelector('#home h1').onclick=()=>{S.x.egg=(S.x.egg||0)+1;if(S.x.egg==7){toast('🌌 Secret level unlocked: Ring Run!','#c07bff');beep(988,.2)}save()};
 $('ctl').onclick=e=>{const c=e.target.dataset.c;if(c=='a-')angle(-2);else if(c=='a+')angle(2);else if(c=='s-')spin(-.5);else if(c=='s+')spin(.5);else if(c=='blink')blink()};
 $('jetB').onpointerdown=()=>{thrust=true};$('jetB').onpointerup=$('jetB').onpointerleave=()=>{thrust=false};
-$('abar').onclick=e=>{const u=e.target.dataset.u;if(u!==undefined)useAb(+u)};
+$('abar').onclick=e=>{const u=e.target.dataset.u;if(u=='L')labUse();else if(u!==undefined)useAb(+u)};
 $('mapsBtn').textContent='World map';$('bSet').onclick=()=>ovShow('set');
 
 // ---------- expansion: sandbox editor ----------
@@ -1132,7 +1241,7 @@ const sbxSaveAll=()=>{try{localStorage.setItem('bonkersSbx',JSON.stringify(SBX))
 let SBsnap=null;
 const sbxClean=l=>{const o=l&&typeof l=='object'?l:{},c=o.cup||{},num=(v,d)=>typeof v=='number'&&isFinite(v)?v:d;return{name:String(o.name||'').slice(0,24),cup:{x:Math.min(60,Math.max(5,num(c.x,20))),z:Math.min(14,Math.max(-14,num(c.z,0))),y:0,r:.8,h:.9},items:(Array.isArray(o.items)?o.items:[]).filter(it=>Array.isArray(it)&&typeof it[0]=='string'&&it.slice(1).every(v=>typeof v=='number'&&isFinite(v))).slice(0,80)}};
 function sbxEnter(){SBsnap=JSON.stringify(S);ghost=true;S.balls=BALLS.map((b,i)=>i);S.cats=CATS.map((b,i)=>i);S.skins=SKINS.map((b,i)=>i);S.money=999999;G.sb=sbxClean(G.sb);G.edit=true;G.tool='crate';G.ty=0;G.tele=null}
-function sbxExit(){if(!SBsnap)return;G.edit=false;ghost=false;const s=JSON.parse(SBsnap);for(const k of Object.keys(S))delete S[k];Object.assign(S,s);SBsnap=null;$('sbx').style.display='none';G.mode='classic';G.follow=true;buildCat()}
+function sbxExit(){if(!SBsnap)return;labTestEnd();G.edit=false;ghost=false;const s=JSON.parse(SBsnap);for(const k of Object.keys(S))delete S[k];Object.assign(S,s);SBsnap=null;$('sbx').style.display='none';G.mode='classic';G.follow=true;buildCat()}
 const SBT=[['crate','📦','Crate (breakable)'],['wall','🧱','Wall'],['plat','▬','Platform'],['ramp','◢','Ramp'],['hoop','⭕','Hoop'],['boost','🟠','Boost ring'],['turn','🔵','Lift ring'],['tele','🌀','Portal pair'],['magp','🧲','Magnet (pull)'],['magn','🚫','Magnet (push)'],['target','🎯','Target'],['barrel','🛢️','Explosive barrel'],['cup2','🥤','Extra cup'],['cup','🏁','Move main cup'],['del','🗑️','Delete']];
 const SBH=[['Low',.5],['Mid',3],['High',6]];
 function sbxPanel(show){const p=$('sbx');if(show===false){p.style.display='none';return}p.style.display='block';const g=G.sb,names=Object.keys(SBX);
@@ -1182,8 +1291,213 @@ else{for(const x of[-W/2+.25,W/2-.25])for(const z of[-D/2+.25,D/2-.25])mesh(box(
 let stashG=null;
 
 (()=>{const g=$('gear'),m=$('gmenu');g.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};m.onclick=()=>{m.hidden=true};document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==g)m.hidden=true},true);
-setInterval(()=>{const busy=state=='replay'||G.edit||!$('ov').hidden||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('maps').hidden||!$('gal').hidden;g.style.display=busy?'none':'';if(busy)m.hidden=true},250)})();
+setInterval(()=>{const busy=labOn||LT.on||state=='replay'||G.edit||!$('ov').hidden||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('maps').hidden||!$('gal').hidden;g.style.display=busy?'none':'';if(busy)m.hidden=true},250)})();
 
+// ---------- ball laboratory ----------
+let labOn=false,labSnap=0,labBuilt=false,labG=null,labPvG=null,labPvK='',labHid=[],LS={a:null,b:null,v:undefined,msg:''},LA=[],LAn=[],LAp=[],labLiq=[];
+const LABY=300,labK=()=>S.x.lab,lp=(x,y,z)=>new R.Vector3(x,LABY+y,z),labKnown=d=>!d.sec||!!labK().disc[d.key]||!!labK().own[d.key];
+const lfee=d=>d.mats.length==1&&d.rar==0?0:Math.round((LFEE[d.rar]+(d.ab?LABA[d.ab][4]:0))*(d.mats.length==1?.5:1));
+const lPrim=d=>d.mats.slice().sort((a,b)=>LMI[b].rar-LMI[a].rar)[0],lSec=d=>d.mats.length>1?d.mats.find(x=>x!==lPrim(d)):null;
+const labUp=k=>Object.values(labK().up[k]||{}).reduce((a,b)=>a+b,0);
+const LREW=[[150,'steel',2],[400,'gold',1],[1000,'titanium',1],[2500,'electric',1],[6000,'electric',2],[15000,'electric',3]];
+// ----- materials: how each one looks -----
+const cfDraw=(g,w)=>{g.fillStyle='#16181c';g.fillRect(0,0,w,w);const s=w/8;for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.fillStyle=(x+y)%2?'#2d3138':'#0e1013';g.fillRect(x*s,y*s,s,s);g.fillStyle='rgba(255,255,255,.08)';g.fillRect(x*s,y*s+((x+y)%2?0:s/2),s,s/6)}};
+const stDraw=(g,w)=>{g.fillStyle='#80828a';g.fillRect(0,0,w,w);for(let i=0;i<500;i++){g.fillStyle='rgba('+(i%2?'40,40,48':'210,210,220')+','+rnd(.05,.25)+')';g.beginPath();g.arc(rnd(0,w),rnd(0,w),rnd(.6,3),0,6.3);g.fill()}};
+function labSurf(id){const c=LMI[id].col;switch(id){
+case'wood':return mat(0xffffff,{map:woodTex('#b9854f','lab'),roughness:.8});
+case'rubber':return mat(c,{roughness:.42,metalness:0});
+case'iron':return mm(c,.5,.9,{metalness:.8,roughness:.4,envMapIntensity:.8});
+case'steel':return mm(c,.3,1,{metalness:.9,roughness:.25,envMapIntensity:1});
+case'gold':return mm(c,.25,1,{metalness:.9,roughness:.22,envMapIntensity:1});
+case'titanium':return mm(c,.3,.95,{metalness:.85,roughness:.28,envMapIntensity:.9});
+case'magnetic':return mm(c,.4,.8,{metalness:.7,roughness:.35,envMapIntensity:.7});
+case'stone':return mat(0xffffff,{map:mkTex('labst',128,128,stDraw),roughness:.95});
+case'carbon':return mat(0xffffff,{map:mkTex('labcf',128,128,cfDraw),roughness:.32,metalness:.35});
+case'glass':return mat(c,{transparent:true,opacity:.4,roughness:.05,metalness:.1});
+case'ice':return mat(c,{transparent:true,opacity:.62,roughness:.1,emissive:0x2a6a9a,emissiveIntensity:.25});
+case'explosive':return mat(c,{roughness:.55});
+case'rocket':return mat(c,{roughness:.45,metalness:.2});
+default:return mat(c,{emissive:c,emissiveIntensity:.55,roughness:.3})}}
+const labMatFor=d=>labSurf(lPrim(d));
+function labDeco(b,d,an){const hs=[...d.key].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7),pr=lPrim(d),sc=lSec(d),ab=d.ab,has=id=>d.mats.includes(id),
+E=(c,i=1)=>mat(c,{emissive:c,emissiveIntensity:i,roughness:.4}),nc=o=>{o.castShadow=false;return o};
+if(sc){const band=mesh(new R.TorusGeometry(.256,.028,8,48),labSurf(sc),0,0,0,b);band.rotation.x=.5+(Math.abs(hs)%9)*.16;band.rotation.y=(Math.abs(hs>>3)%6)*.5;
+const n=2+Math.abs(hs>>5)%3;for(let i=0;i<n;i++){const a=i/n*6.283;mesh(ball3(.045),labSurf(sc),Math.cos(a)*.256,Math.sin(a)*.256,0,band)}}
+if(pr=='glass'||pr=='ice'){const cm=sc?LMI[sc].col:0x88ccff;nc(mesh(ball3(.12),mat(cm,{emissive:cm,emissiveIntensity:.5}),0,0,0,b))}
+if(ab=='rocket'||has('rocket')){for(const z of[-.1,.1]){mesh(cyl(.045,.065,.12),0x2b2d33,-.25,0,z,b).rotation.z=1.57;const fm=E(0xff8a1a,1.4),f=nc(mesh(new R.ConeGeometry(.045,.16,8),fm,-.37,0,z,b));f.rotation.z=1.57;an.push(t=>{f.scale.set(1,.7+.6*Math.abs(Math.sin(t*28+z*40)),1);fm.emissiveIntensity=1+.6*Math.sin(t*35)})}}
+if(ab=='expl'||has('explosive')){const ls=[[0,.26,0],[.2,.1,.17],[.2,.1,-.17]].map(p=>{const m=E(0xff2a20,1.5);nc(mesh(ball3(.035),m,p[0],p[1],p[2],b));return m});an.push(t=>{ls.forEach((m,i)=>{m.emissiveIntensity=Math.sin(t*9+i*2.1)>0?2.2:.15})})}
+if(ab=='magnet'||has('magnetic')){mesh(new R.TorusGeometry(.11,.04,8,20,Math.PI),0xd4202a,.28,0,0,b).rotation.z=-1.57}
+if(ab=='shock'||has('electric')){const g=new R.Group();b.add(g);const ms=[];for(let i=0;i<4;i++){const m=E(0x6fe8ff,1.5);ms.push(m);nc(mesh(new R.OctahedronGeometry(.045),m,Math.cos(i*1.57)*.3,Math.sin(i*1.57)*.3,0,g))}
+an.push(t=>{g.rotation.x=t*3;g.rotation.y=t*2.1;ms.forEach((m,i)=>m.emissiveIntensity=.6+1.4*Math.abs(Math.sin(t*17+i*1.9)))})}
+if(ab=='ice'){const im=mat(0xbfeaff,{transparent:true,opacity:.75,roughness:.1,emissive:0x3a8ac8,emissiveIntensity:.3});for(const[x,y,z,rx,rz]of[[.3,0,0,0,-1.57],[-.3,0,0,0,1.57],[0,.3,0,0,0],[0,-.3,0,0,3.14],[0,0,.3,1.57,0],[0,0,-.3,-1.57,0]]){const c=mesh(new R.ConeGeometry(.04,.14,5),im,x,y,z,b);c.rotation.x=rx;c.rotation.z=rz}}
+if(ab=='grav'){const g=new R.Group();b.add(g);const r=nc(mesh(new R.TorusGeometry(.36,.012,6,48),E(0xb35bff,1),0,0,0,g));r.rotation.x=1.4;nc(mesh(ball3(.04),E(0xe0b8ff,1),.36,0,0,r));an.push(t=>{g.rotation.y=t*2})}
+if(ab=='tele'){const g=new R.Group();b.add(g);for(const r of[0,1.57])nc(mesh(new R.TorusGeometry(.3,.012,6,40),E(0xc07bff,1.1),0,0,0,g)).rotation.y=r;an.push(t=>{g.rotation.x=t*2.4;g.rotation.y=t*1.3})}
+if(ab=='brake'){for(const z of[-1,1]){const f=mesh(box(.14,.16,.015),0xe8e8e8,-.22,.12,z*.12,b);f.rotation.x=z*.5}}
+if(ab=='dbounce'){const col=LMI[sc||pr].col;for(const y of[-.12,0,.12]){const r=Math.sqrt(.0625-y*y);mesh(new R.TorusGeometry(r+.003,.012,6,36),col==0x2a2d33?0x9aa0aa:col,0,y,0,b).rotation.x=1.57}}}
+function labMake(d,par,an){const m=mesh(new R.SphereGeometry(.25,48,32),labMatFor(d),0,0,0,par);labDeco(m,d,an);return m}
+// ----- the 3D laboratory -----
+function labBuild(){labBuilt=true;labG=new R.Group();labG.position.y=LABY;scene.add(labG);const g=labG,E=(c,i=1)=>mat(c,{emissive:c,emissiveIntensity:i,roughness:.4}),
+mk=(geo,m,x,y,z,p=g)=>{const o=mesh(geo,m,x,y,z,p);o.castShadow=false;return o},steel=()=>mm(0x8892a0,.3,.9,{metalness:.8,roughness:.3,envMapIntensity:.8});
+const room=new R.Mesh(new R.BoxGeometry(34,14,34),new R.MeshBasicMaterial({color:0x0b1626,side:R.BackSide}));room.position.y=6;g.add(room);
+const flT=mkTex('labfl',256,256,(c,w)=>{c.fillStyle='#1b2533';c.fillRect(0,0,w,w);c.strokeStyle='#35d0ff';c.lineWidth=3;c.strokeRect(2,2,w-4,w-4);c.strokeStyle='rgba(53,208,255,.25)';c.lineWidth=1;for(let i=1;i<4;i++){c.beginPath();c.moveTo(i*w/4,0);c.lineTo(i*w/4,w);c.moveTo(0,i*w/4);c.lineTo(w,i*w/4);c.stroke()}});flT.repeat.set(17,17);
+mk(box(34,.3,34),mat(0xffffff,{map:flT,roughness:.55,metalness:.3}),0,-.15,0).receiveShadow=true;
+const scr=mkTex('labscr',512,256,(c,w,h)=>{c.fillStyle='#06121f';c.fillRect(0,0,w,h);c.strokeStyle='rgba(53,208,255,.35)';c.lineWidth=1;for(let i=0;i<=16;i++){c.beginPath();c.moveTo(i*w/16,0);c.lineTo(i*w/16,h);c.stroke()}for(let i=0;i<=8;i++){c.beginPath();c.moveTo(0,i*h/8);c.lineTo(w,i*h/8);c.stroke()}
+c.strokeStyle='#35d0ff';c.lineWidth=3;c.beginPath();for(let x=0;x<=w;x+=4){const y=h*.5+Math.sin(x/22)*40+Math.sin(x/7)*10;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.strokeStyle='#ff4fa8';c.beginPath();for(let x=0;x<=w;x+=4){const y=h*.5+Math.cos(x/30)*50;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.fillStyle='#7dffb0';c.font='bold 26px monospace';c.fillText('BALL LAB  //  ONLINE',16,34)},false);
+mk(new R.PlaneGeometry(18,9),new R.MeshBasicMaterial({map:scr}),0,6,-16.8);
+for(const x of[-16.8,16.8])for(const y of[2.5,8])mk(box(.2,.3,30),E(0x35d0ff,1.2),x,y,0);
+for(const z of[-10,-3,4])mk(box(12,.2,.8),E(0xdff6ff,1.5),0,12.9,z);
+for(const y of[10.5,9.6]){const p=mk(cyl(.3,.3,34),steel(),0,y,-16);p.rotation.z=1.5708}
+// central pedestal and hologram
+mk(cyl(1.3,1.6,.8),steel(),0,.4,0);mk(new R.TorusGeometry(1.35,.06,8,64),E(0x35d0ff,1.8),0,.82,0).rotation.x=1.5708;
+mk(cyl(1,1,2.6,32,1,true),mat(0x35d0ff,{transparent:true,opacity:.13,emissive:0x35d0ff,emissiveIntensity:1,side:R.DoubleSide,depthWrite:false}),0,2.1,0);
+const r1=mk(new R.TorusGeometry(1.55,.025,8,64),E(0x35d0ff,1.4),0,2.1,0),r2=mk(new R.TorusGeometry(1.8,.02,8,64),E(0xff4fa8,1.2),0,2.1,0);r2.rotation.x=1.2;
+const gear=mk(new R.TorusGeometry(3.2,.18,8,6),E(0xffb020,.8),0,10.2,0);gear.rotation.x=1.5708;
+labPvG=new R.Group();labPvG.position.y=2.1;labPvG.scale.setScalar(3.3);g.add(labPvG);
+// reaction tubes
+labLiq=[];for(const s of[-1,1]){const x=s*3.4,z=-3;mk(cyl(1,1.1,.4),steel(),x,.2,z);mk(cyl(.95,.95,.3),steel(),x,4.55,z);
+mk(cyl(.8,.8,4,32,1,true),mat(0xcfefff,{transparent:true,opacity:.22,roughness:.05,side:R.DoubleSide,depthWrite:false}),x,2.4,z);
+const lm=mat(0x35d0ff,{emissive:0x35d0ff,emissiveIntensity:.8,transparent:true,opacity:.8});labLiq.push(lm);mk(cyl(.7,.7,3,32),lm,x,1.9,z);
+const bs=[];for(let i=0;i<5;i++)bs.push(mk(ball3(.07),E(0xffffff,.6),x+(i%2?.2:-.2),1,z+(i%3-1)*.15));
+LAn.push(t=>{bs.forEach((b,i)=>{b.position.y=.6+((t*.5+i*.2)%1)*2.8})});
+const con=mk(box(1.6,.9,.9),mm(0x2b3442,.5,.6),s*2.3,.45,2.6);const sc=mk(new R.PlaneGeometry(1.3,.5),new R.MeshBasicMaterial({color:s<0?0x35d0ff:0xff4fa8}),s*2.3,1.05,2.2);sc.rotation.x=-.5;sc.castShadow=false}
+LAn.push(t=>{labPvG.rotation.y=t*.7;labPvG.position.y=2.1+Math.sin(t*1.6)*.08;r1.rotation.y=t*.8;r1.rotation.x=t*.5;r2.rotation.z=t*.6;gear.rotation.z=t*.2})}
+// what is shown on the pedestal
+function labTarget(){const K=labK(),a=LS.a,b=LS.b;
+if(a){const d=LRC[LRK(b?[a,b]:[a])];if(!d)return{none:1};if(!labKnown(d))return{mystery:1,def:d};return{def:d}}
+if(LS.v!==undefined)return LS.v&&LRC[LS.v]?{def:LRC[LS.v]}:{std:1};
+return K.eq&&LRC[K.eq]?{def:LRC[K.eq]}:{std:1}}
+function labPreview(){if(!labG)return;const tg=labTarget(),k=tg.mystery?'?':tg.none?'-':tg.std?'std':tg.def.key;
+labLiq.forEach((m,i)=>{const id=i?LS.b:LS.a,c=id?LMI[id].col:0x1a3a4a;m.color.set(c);m.emissive.set(c);m.emissiveIntensity=id?1:.2});
+if(k==labPvK)return;labPvK=k;for(const c of labPvG.children.slice()){labPvG.remove(c);guard('kill',()=>gfxKill(c))}LAp.length=0;
+if(tg.mystery){const m=mat(0x15101f,{emissive:0x5a2fa0,emissiveIntensity:.6,roughness:.3});mesh(new R.SphereGeometry(.25,32,24),m,0,0,0,labPvG);LAp.push(t=>{m.emissiveIntensity=.4+.5*Math.abs(Math.sin(t*3))})}
+else if(tg.none)mesh(new R.SphereGeometry(.25,32,24),mat(0x667788,{transparent:true,opacity:.45,roughness:.3}),0,0,0,labPvG);
+else if(tg.std)mesh(new R.SphereGeometry(.25,32,24),mat(0xffffff,{map:woodTex('#b7793f','lab'),roughness:.8}),0,0,0,labPvG);
+else labMake(tg.def,labPvG,LAp)}
+function labFrame(now,dt){const t=now/1000;if(LA.length)for(const f of LA)f(t);
+if(labOn){hemi.intensity=Math.max(hemi.intensity,1);sun.intensity=Math.max(sun.intensity,1.1);for(const f of LAn)f(t);for(const f of LAp)f(t);for(const c of labHid)c.visible=false}
+if(LT.on&&state=='fly'){const e=$('ltl');if(e)e.textContent='Distance '+Math.max(0,P.x-start.x).toFixed(1)+' m | Height '+P.y.toFixed(1)+' m'}}
+// ----- lab screens -----
+const lb=(a,t,arg,dis,cls)=>`<button data-l="${a}${arg!==undefined?':'+arg:''}" ${dis?'disabled':''} ${cls?'class="'+cls+'"':''}>${t}</button>`;
+function labMsg(t){LS.msg=t;labDraw()}
+function labRefresh(){labPreview();labDraw()}
+function labStatsHtml(tg){const K=labK();
+if(tg.mystery)return`<h3 style="color:#c07bff;margin:2px 0">??? Secret reaction</h3><p>Something unusual is happening in the tubes. Press <b>Experiment</b> to find out what this combination makes!</p>`;
+if(tg.none)return`<h3 style="margin:2px 0">No known reaction</h3><p>These materials do not obviously combine. Press <b>Experiment</b> to try. Nothing is used up if nothing happens.</p>`;
+const d=tg.std?null:tg.def,own=d&&K.own[d.key],dd=d?(own?labDef(d.key):Object.assign({},d,{st:d.base})):null,st=dd?dd.st:{w:5,sp:5,bn:5,du:5,ae:5,fr:5,val:5},up=(d&&K.up[d.key])||{},nUp=d?labUp(d.key):0;let h='';
+h+=d?`<h3 style="margin:2px 0;color:${RARC[d.rar]}">${d.name}</h3><div><small style="color:${RARC[d.rar]}">${RARN[d.rar]}</small> · ${d.mats.map(i=>LMI[i].ic+' '+LMI[i].name).join(' + ')}</div><p style="margin:4px 0">${d.desc}</p>`:`<h3 style="margin:2px 0">Standard ball</h3><p>The normal wooden ball. No lab effects.</p>`;
+h+=STK.map(s=>{const v=st[s[0]],u=up[s[0]]||0;return`<div class="sb"><span>${s[2]}</span><span class="sn">${s[1]}</span><span class="bar"><i style="width:${v*10}%"></i></span><b>${v}${u?'<small style="color:#7dffb0">+'+u+'</small>':''}</b>${own?lb('up','+',s[0],nUp>=3||v>=10):''}</div>`}).join('');
+const ab=d&&d.ab?LABA[d.ab]:null;
+h+=`<div class="ab">${ab?ab[1]+' <b>'+ab[0]+'</b> <small>'+(ab[2]=='a'?'ACTIVE':'PASSIVE')+'</small><br>'+ab[3]:'✨ Special ability: none'}</div>`;
+if(own)h+=`<small>Upgrades used: ${nUp}/3. Each costs money and one matching material (+ button).</small><br>`;
+else if(d)h+=`<small>Craft cost: $${lfee(d)} + ${d.mats.map(i=>LMI[i].name).join(' + ')}</small><br>`;
+if(own)h+=lb('equip',K.eq==d.key?'Unequip':'Equip',K.eq==d.key?'':d.key)+' ';else if(tg.std)h+=lb('equip','Use standard ball','',!K.eq)+' ';
+h+=lb('test','🎯 Test this ball',d&&own?d.key:'');return h}
+function labDraw(){const K=labK(),tg=labTarget(),own=Object.keys(K.own).length,tot=Object.keys(LRC).length;
+$('labT').innerHTML=`<b style="font-size:18px">🧪 Ball Laboratory</b><span>💰 $${S.money}</span><span style="flex:1"></span>${lb('test','🎯 Test chamber')}${lb('book','📖 Collection '+own+'/'+tot)}${lb('eye','👁')}${lb('exit','✕ Exit')}`;
+$('labL').innerHTML='<h4>Materials</h4><small>Tap a name to put it in the machine. Rare materials cost more, or must be found.</small>'+MATS.map(m=>{const M=LMI[m[0]],n=K.mat[M.id]||0,sel=LS.a==M.id||LS.b==M.id,
+bl=M.price<0?'Not sold':S.x.pl<M.lvl?'🔒 Lv.'+M.lvl:'Buy $'+M.price;return`<div class="mr ${sel?'sel':''}"><button class="mn" style="color:${RARC[M.rar]}" data-l="pick:${M.id}" title="${M.desc}">${M.ic} ${M.name}</button><b>×${n}</b>${lb('buy',bl,M.id,M.price<0||S.x.pl<M.lvl||S.money<M.price)}<br><small>${RARN[M.rar]}: ${M.desc}</small></div>`}).join('');
+$('labR').innerHTML=labStatsHtml(tg);
+const slot=(s,id)=>`<button class="slot" data-l="clr:${s}">${id?LMI[id].ic+' '+LMI[id].name+' ✕':'+ empty'}</button>`;
+const owned=Object.keys(K.own).filter(k=>LRC[k]).sort((a,b)=>LRC[a].rar-LRC[b].rar||(LRC[a].name>LRC[b].name?1:-1));
+$('labB').innerHTML=`<div class="row">${slot('a',LS.a)}<b>+</b>${slot('b',LS.b)}${lb('craft','🔨 Craft')}${lb('exp','🔬 Experiment')}</div><div class="msg">${LS.msg||'&nbsp;'}</div><div class="row chips"><small>My balls:</small>${lb('view','Standard','',false,!K.eq?'on':'')}${owned.map(k=>lb('view',(K.eq==k?'✓ ':'')+LRC[k].name,k,false,'r'+LRC[k].rar+(K.eq==k?' on':''))).join('')||'<small>none yet. Craft your first ball!</small>'}</div>`}
+function labEnter(){if(!labBuilt)guard('lab',labBuild);if(!labG)return;const K=labK();
+if(!K.kit){K.kit=1;for(const id of['wood','rubber','iron'])K.mat[id]=(K.mat[id]||0)+2;save()}
+labOn=true;labSnap=1;LS={a:null,b:null,v:undefined,msg:'Pick materials on the left, then press Craft or Experiment.'};
+try{labHid=scene.children.filter(c=>(c.isPoints||c.isLineSegments)&&c.visible)}catch(e){labHid=[]}
+ovHide();$('home').style.visibility='hidden';$('lab').hidden=false;$('lab').classList.remove('hide');labPvK='';labRefresh()}
+function labExit(toTest){labOn=false;labSnap=1;$('lab').hidden=true;$('home').style.visibility='';for(const c of labHid)c.visible=true;labHid=[];if(!toTest)ovShow('cust')}
+function labCraft(exp){const K=labK(),a=LS.a,b=LS.b;if(!a)return labMsg('Pick a material first.');if(exp&&!b)return labMsg('Experiments need two materials. Pick a second one.');
+const key=LRK(b?[a,b]:[a]),d=LRC[key],have=id=>(K.mat[id]||0)>=1;
+if(!have(a)||(b&&!have(b)))return labMsg('You do not have enough of those materials. Buy or find more!');
+if(!d){if(!exp)return labMsg('No known recipe for this mix. Try Experiment!');puff(lp(0,2.1,0),0x889099,24,4);beep(150,.25,'sawtooth');return labMsg('💨 No reaction. Nothing was used up.')}
+if(!exp&&!labKnown(d))return labMsg('You have not discovered this combination yet. Try Experiment!');
+if(K.own[key])return labMsg('You already crafted '+d.name+'. Upgrade it, or try other materials!');
+const fee=lfee(d);if(S.money<fee)return labMsg('You need $'+fee+' to run the machine.');
+S.money-=fee;K.mat[a]--;if(b)K.mat[b]--;const fresh=d.sec&&!K.disc[key];K.own[key]=1;K.disc[key]=1;K.st.crafted++;if(exp)K.st.exp++;
+addXP(10+d.rar*15);
+if(fresh){const bon=100*(d.rar+1);S.money+=bon;toast('🔬 SECRET DISCOVERY: '+d.name+'! +$'+bon,RARC[d.rar])}else toast('🧪 Crafted: '+d.name,RARC[d.rar]);
+const c=RARC[d.rar];puff(lp(0,2.1,0),parseInt(c.slice(1),16),70,8,'spark');puff(lp(0,2.1,0),0xffffff,30,5,'spark');[523,659,784,1047].forEach((f,i)=>beep(f,.15,'triangle',i*.08));
+LS.a=LS.b=null;LS.v=key;LS.msg='✅ '+d.name+' crafted! Press Equip to use it.';achCheck();save();ui();labRefresh()}
+const LACT={pick(id){if(LS.a===id)LS.a=null;else if(LS.b===id)LS.b=null;else if(!LS.a)LS.a=id;else LS.b=id;LS.v=undefined;LS.msg='';labRefresh()},
+clr(s){LS[s]=null;LS.v=undefined;LS.msg='';labRefresh()},
+buy(id){const m=LMI[id],K=labK();if(m.price<0||S.x.pl<m.lvl||S.money<m.price)return;S.money-=m.price;K.mat[id]=(K.mat[id]||0)+1;beep(660,.08,'triangle');save();ui();labDraw()},
+craft(){labCraft(0)},exp(){labCraft(1)},view(k){LS.a=LS.b=null;LS.v=k;LS.msg='';labRefresh()},
+equip(k){labEquip(k)},
+up(s){const K=labK(),tg=labTarget(),d=tg.def;if(!d||tg.mystery||!K.own[d.key])return;const n=labUp(d.key),cur=labDef(d.key).st[s];
+if(n>=3)return labMsg('This ball already has 3 upgrades.');if(cur>=10)return labMsg('That stat is already at maximum.');
+const cost=120*(d.rar+1)*(n+1),mid=UPM[s];if(S.money<cost)return labMsg('You need $'+cost+' for this upgrade.');if(!(K.mat[mid]>0))return labMsg('You need 1 '+LMI[mid].name+' for this upgrade.');
+S.money-=cost;K.mat[mid]--;const u=K.up[d.key]||(K.up[d.key]={});u[s]=(u[s]||0)+1;if(K.eq==d.key)labRecalc();beep(880,.12,'triangle');toast('⬆ '+STK.find(x=>x[0]==s)[1]+' upgraded','#7dffb0');save();ui();LS.msg='Upgraded! −$'+cost+' and 1 '+LMI[mid].name;labRefresh()},
+test(k){labTest(k)},book(){ovShow('labbook')},eye(){$('lab').classList.toggle('hide')},exit(){labExit()}};
+function labEquip(k){const K=labK();k=k||'';if(k&&!K.own[k])return;K.eq=k||null;labRecalc();buildBall();ballM.position.copy(P);save();ui();LS.msg=k?LRC[k].name+' equipped. It is used in your shots now.':'Standard ball equipped.';LS.v=undefined;labRefresh()}
+$('lab').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-l]');if(!b||b.disabled)return;const i=b.dataset.l.indexOf(':'),a=i<0?b.dataset.l:b.dataset.l.slice(0,i),x=i<0?undefined:b.dataset.l.slice(i+1);if(LACT[a])LACT[a](x)};
+// ----- collection book -----
+SCR.labbook=()=>{const K=labK(),all=Object.values(LRC),own=all.filter(d=>K.own[d.key]).length;
+let h=nav('Ball collection book')+`<p>${own} / ${all.length} balls collected. Finish a rarity to claim a reward.</p>`;
+for(let r=0;r<6;r++){const L=all.filter(d=>d.rar==r),n=L.filter(d=>K.own[d.key]).length,done=n==L.length,got=K.rew['r'+r],rw=LREW[r];
+h+=`<h3 style="color:${RARC[r]}">${RARN[r]} (${n}/${L.length})</h3><p><small>Set reward: $${rw[0]} + ${rw[2]} ${LMI[rw[1]].name}</small> ${got?'<b>Claimed ✓</b>':bt('lclaim:'+r,'Claim reward',!done)}</p><div class="grid">`+L.map(d=>{const o=K.own[d.key],known=labKnown(d),st=labDef(d.key).st,ab=d.ab?LABA[d.ab]:null;
+if(o)return card(ab?ab[1]:'⚪',d.name,d.desc+'<br><small>'+d.mats.map(i=>LMI[i].ic+LMI[i].name).join(' + ')+'</small><br><small>'+STK.map(s=>s[2]+st[s[0]]).join(' ')+'</small><br><small>'+(ab?ab[0]+' ('+(ab[2]=='a'?'active':'passive')+')':'No ability')+'</small>',bt('leq:'+d.key,K.eq==d.key?'Equipped ✓':'Equip',K.eq==d.key),'on');
+if(known)return card('🔒',d.name,'<small>Needs: '+d.mats.map(i=>LMI[i].ic+LMI[i].name).join(' + ')+'</small><br>'+d.desc+'<br><small>Not crafted yet</small>','','locked');
+return card('❓','???','<small>Secret combination. Experiment with different materials to discover it!</small>','','locked')}).join('')+'</div>'}
+const allDone=all.every(d=>K.own[d.key]);
+h+=`<h3>Master chemist</h3><p><small>Collect every ball: $25000 and 500 XP</small> ${K.rew.all?'<b>Claimed ✓</b>':bt('lclaim:all','Claim reward',!allDone)}</p>`;return h};
+ACT.leq=k=>{labEquip(k);redraw()};
+ACT.lclaim=r=>{const K=labK();if(r=='all'){if(K.rew.all||!Object.values(LRC).every(d=>K.own[d.key]))return;K.rew.all=1;S.money+=25000;addXP(500);toast('🏆 Master chemist! +$25000','#ffd23f')}
+else{const i=+r,L=Object.values(LRC).filter(d=>d.rar==i);if(!(i>=0&&i<6)||K.rew['r'+i]||!L.every(d=>K.own[d.key]))return;K.rew['r'+i]=1;const w=LREW[i];S.money+=w[0];addXP(30+i*30);labAdd(w[1],w[2],RARN[i]+' set reward');toast('📚 '+RARN[i]+' set complete! +$'+w[0],RARC[i])}
+beep(880,.2,'triangle');save();ui();redraw();if(labOn)labDraw()};
+// ----- economy: where materials come from -----
+function labAdd(id,n=1,why){const K=labK();if(!LMI[id])return;K.mat[id]=Math.min(9999,(K.mat[id]||0)+n);K.st.found+=n;toast('🧪 '+(why||'Found')+': '+LMI[id].ic+' '+LMI[id].name+(n>1?' ×'+n:''),RARC[LMI[id].rar])}
+const LPOOL=r=>MATS.filter(m=>m[3]==r&&m[4]>=0).map(m=>m[0]);
+function labRoll(minR=0){const x=Math.random(),pl=S.x.pl;let r=0;if(x<.025&&pl>=12)r=3;else if(x<.09&&pl>=6)r=2;else if(x<.32&&pl>=2)r=1;r=Math.max(r,minR);const p=LPOOL(r);return p[Math.random()*p.length|0]}
+function labDrop(first){if(!live())return;if(Math.random()>(first?.55:.18))return;labAdd(labRoll(),1)}
+ACH.push(['lab1','Mad scientist','Craft your first lab ball','🧪',100,30,()=>labK().st.crafted>=1],
+['lab10','Lab regular','Collect 10 different lab balls','⚗️',400,80,()=>Object.keys(labK().own).length>=10],
+['lab25','Chemistry master','Collect 25 different lab balls','🧬',1500,200,()=>Object.keys(labK().own).length>=25],
+['labsec','Eureka!','Discover a secret recipe','💡',500,100,()=>Object.keys(labK().disc).some(k=>LRC[k]&&LRC[k].sec)],
+['labmyth','Mythical!','Craft a Mythical ball','🌠',2500,300,()=>Object.keys(labK().own).some(k=>LRC[k]&&LRC[k].rar==5)]);
+// ----- lab ball physics and abilities -----
+function labUse(){if(state!='fly'||!LB.on||LB.used)return;const a=LB.ab,A=a&&LABA[a];if(!A||A[2]!='a')return;LB.used=1;AB.any=1;AB.used.lab=1;stat('abil');abHud();
+if(a=='rocket'){LB.rk=1.1;evt('lrk',P)}
+else if(a=='shock'){evt('lshock',P);labSmash(3.6);const n=V.length()||1;V.multiplyScalar(1+1.6/n)}
+else if(a=='tele'){evt('tele',P);P.addScaledVector(V.clone().normalize(),6);evt('tele',P)}
+else if(a=='grav'){LB.gT=2.6;evt('lgrav',P)}
+else if(a=='brake'){AB.brakeT=1.3;evt('lbrake',P)}}
+function labSmash(r){for(const q of obs)if(!q.dead&&q.brk&&q.m.position.distanceTo(P)<r){q.dead=1;G.dead=1;lvl.remove(q.m);rec.gone.push([T,q.m]);evt('break',q.m.position);stat('breaks');dpush('break')}}
+function labBounce(vn){if(vn>-1)return 1;const du=LB.st.du;let m=1;
+if(vn<-(5.5+du*1.5)){if(!LB.crack){LB.crack=1;LB.cr++;evt('lcrack',P)}else if(du<=1){evt('break',P);miss('Shattered!');return -1}}
+if(LB.crack)m*=.55;
+if(vn<-2){LB.bn++;if(LT.on)LT.bn++;
+if(LB.ab=='dbounce'&&!LB.dbn){LB.dbn=1;m*=1.9;evt('ldb',P)}
+if(LB.ab=='expl'&&!LB.exp){LB.exp=1;evt('lboom',P);labSmash(4.2);V.y+=2.2}}
+return m}
+function labStep(h,dx,dy,dz,d){const a=LB.ab;
+if(LB.drag>0){const k=1-LB.drag*h;V.x*=k;V.y*=k;V.z*=k}
+if(LB.rk>0){LB.rk-=h;const n=V.length()||1,f=10*h/n;V.x+=V.x*f;V.y+=V.y*f;V.z+=V.z*f;if((LB.tk-=h)<=0){LB.tk=.06;evt('lthr',P)}}
+if(LB.gT>0){LB.gT-=h;V.y+=grav*.7*h;if((LB.tk-=h)<=0){LB.tk=.12;evt('lgrav',P)}}
+if(a=='magnet'&&d<7&&d>.3){const f=8*h/d;V.x+=dx*f;V.y+=dy*f;V.z+=dz*f;if((LB.mk-=h)<=0){LB.mk=.2;evt('lmag',P)}}
+if(a=='ice'&&P.y<.4&&(LB.ik-=h)<=0&&V.length()>1){LB.ik=.08;evt('lice',P)}}
+// ----- test chamber (no rewards, no progress) -----
+function labTest(k){const K=labK();labExit(1);LT={on:1,res:LT.res||{},h:0,bn:0,A:k!==undefined&&k!==''&&K.own[k]?k:(K.eq||''),B:'',sb:G.sb};
+G.sb=sbxClean({name:'Test',cup:{x:30,z:0},items:[]});startMode('sandbox');G.edit=false;sbxPanel(false);
+S.x.lab.eq=LT.A||null;labRecalc();reset();$('ltest').hidden=false;ltDraw();toast('Test chamber: nothing here changes your progress','#8fe3ff')}
+function labTestEnd(){if(!LT.on)return;LT.on=0;$('ltest').hidden=true;if(LT.sb){G.sb=LT.sb;LT.sb=null}}
+const ltName=k=>k?LRC[k].name:'Standard ball';
+function ltDraw(){const K=labK(),own=Object.keys(K.own),opt=(sel)=>`<option value="">Standard ball</option>`+own.map(k=>`<option value="${k}" ${k==sel?'selected':''}>${LRC[k].name}</option>`).join(''),
+row=(k)=>{const r=LT.res[k||'std'];return r?`<td>${r.d} m</td><td>${r.h} m</td><td>${r.b}</td><td>${r.c}</td><td>${r.a?'yes':'no'}</td><td>${r.w?'✅':'—'}</td>`:'<td colspan=6><small>no shot yet</small></td>'};
+const st=k=>{const s=k?labDef(k).st:{w:5,sp:5,bn:5,du:5,ae:5,fr:5,val:5};return STK.map(x=>x[2]+s[x[0]]).join(' ')};
+$('ltest').innerHTML=`<div class="row"><b>🎯 Test chamber</b><small>Rewards and progress are switched off here.</small><span id="ltl" style="flex:1;text-align:right"></span></div>
+<div class="row">Ball A <select data-t="A">${opt(LT.A)}</select> ${lb('t_use','Use A','A')} <small>${st(LT.A)}</small></div>
+<div class="row">Ball B <select data-t="B">${opt(LT.B)}</select> ${lb('t_use','Use B','B')} <small>${st(LT.B)}</small></div>
+<table><tr><th>Ball</th><th>Distance</th><th>Height</th><th>Bounces</th><th>Cracks</th><th>Ability</th><th>In cup</th></tr><tr><td>A: ${ltName(LT.A)}</td>${row(LT.A)}</tr><tr><td>B: ${ltName(LT.B)}</td>${row(LT.B)}</tr></table>
+<div class="row"><small>Drag back and release to shoot. Press F for an active ability.</small><span style="flex:1"></span>${lb('t_reset','↺ Reset shot')}${lb('t_clear','Clear results')}${lb('t_back','◀ Back to lab')}</div>`}
+const LTA={t_use(w){const k=w=='B'?LT.B:LT.A;if(state=='fly')return;S.x.lab.eq=k||null;labRecalc();reset();ltDraw()},t_reset(){reset();LT.h=0;LT.bn=0},t_clear(){LT.res={};ltDraw()},t_back(){sbxExit();LT.on=0;$('ltest').hidden=true;if(LT.sb){G.sb=LT.sb;LT.sb=null}reset();setHome(true);labEnter()}};
+$('ltest').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-l]');if(!b)return;const i=b.dataset.l.indexOf(':'),a=i<0?b.dataset.l:b.dataset.l.slice(0,i),x=i<0?undefined:b.dataset.l.slice(i+1);if(LTA[a])LTA[a](x)};
+$('ltest').onchange=e=>{const s=e.target.dataset.t;if(!s)return;const v=e.target.value;LT[s]=v===''||LRC[v]?v:'';ltDraw()};
+function labShotEnd(w){if(!LT.on||G.mode!='sandbox')return;const k=S.x.lab.eq||'',r=LT.res[k||'std']={d:Math.max(0,Math.round((P.x-start.x)*10)/10),h:Math.round(LT.h*10)/10,b:LT.bn,c:LB.cr||0,a:LB.used?1:0,w:w?1:0};ltDraw()}
+const labAct=()=>{const a=LC&&LC.ab;return a&&LABA[a][2]=='a'?a:0};
+const labBtn=()=>{const a=labAct();return a?`<button data-u="L" ${(LB.used||state!='fly')?'disabled':''} title="${LABA[a][0]}">${LABA[a][1]} F</button>`:''};
+let stashLab=null;
+function labElec(){const K=labK(),d=nowDay();if(live()&&K.er!==d){K.er=d;labAdd('electric',1,'Ring challenge')}}
+ACT.lab=()=>labEnter();
 // ---------- ranking: S A B C D E F ----------
 const RK=['F','E','D','C','B','A','S'],RKN=['VERY POOR','POOR','AVERAGE','GOOD','GREAT!','EXCELLENT!','LEGENDARY!'],
 RKC=['#e5484d','#8b929a','#4a90e2','#cd7f32','#c9d1d9','#f2b01e','#ffd23f'],
@@ -1242,12 +1556,12 @@ dots.forEach((m,i)=>{const t=(i+1)*.035;m.visible=i<n;m.position.copy(start).add
 $('pw').firstChild.style.width=aim.p*100+'%';
 for(let i=bits.length;i--;){const q=bits[i];q.t-=dt;q.v.y-=5*dt;q.m.position.addScaledVector(q.v,dt);if(q.t<0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();bits.splice(i,1)}}
 let tgt;
-if(state=='replay'){repTick(dt);tgt=repCam()}else if(home){want.set(Math.cos(now/5000)*7,3.6,Math.sin(now/5000)*7);tgt=[0,1,0]}
+if(state=='replay'){repTick(dt);tgt=repCam()}else if(labOn){want.set(Math.sin(now/4000)*.5,LABY+2.7,7.6);tgt=[0,LABY+2,0]}else if(home){want.set(Math.cos(now/5000)*7,3.6,Math.sin(now/5000)*7);tgt=[0,1,0]}
 else if(over){want.set(cup.x/2,cup.x*.55+8,cup.x*.6+8);tgt=[cup.x/2,0,0]}
 else if(G.edit&&state=='aim'){const mx=Math.min(cup.x,40);want.set(mx/2+10,26,18);tgt=[mx/2,0,0]}
 else if(state!='aim'){want.set(P.x-6,P.y+3.5,P.z+4);tgt=[P.x,P.y,P.z]}
 else{want.set(-7,4.8+PH.h,0);tgt=[Math.min(cup.x,14),1+PH.h*.3,0]}
-const kc=1-Math.pow(.94,dt*60),kl=1-Math.pow(.9,dt*60),tq=new R.Vector3(...tgt);if(state!='replay'&&!home&&!over&&camZ!=1)want.sub(tq).multiplyScalar(camZ).add(tq);cam.position.lerp(want,kc);look.lerp(tq,kl);cam.lookAt(look);
-wxRender(now,dt);gfxSky(dt);gfxLight();gfxFrame(now,dt);camShake(1);ren.render(scene,cam);camShake(0);requestAnimationFrame(frame)}
+const kc=1-Math.pow(.94,dt*60),kl=1-Math.pow(.9,dt*60),tq=new R.Vector3(...tgt);if(state!='replay'&&!home&&!over&&camZ!=1)want.sub(tq).multiplyScalar(camZ).add(tq);cam.position.lerp(want,kc);look.lerp(tq,kl);if(labSnap){cam.position.copy(want);look.copy(tq);labSnap=0}cam.lookAt(look);
+wxRender(now,dt);gfxSky(dt);gfxLight();gfxFrame(now,dt);labFrame(now,dt);camShake(1);ren.render(scene,cam);camShake(0);requestAnimationFrame(frame)}
 setMap(WORLDS.indexOf(S.map||0)>=0&&WORLDS.indexOf(S.map||0)<unlocked()?(S.map||0):0);onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
 </script></body></html>
