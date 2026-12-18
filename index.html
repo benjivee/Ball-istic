@@ -64,6 +64,19 @@ background:radial-gradient(90% 70% at 50% 46%,#2b1d4e00 55%,#2b1d4e99 100%),line
 @media(max-width:700px){#hHint{display:none}}
 @media(max-height:520px){#home{padding:6px 10px;gap:4px}#home h1{font-size:40px;margin:0}#hTag,#hLine,#hHint,#hDaily,.hrow{display:none}#home #play{font-size:24px;padding:6px 44px;border-width:2px}#hL,#hR{width:clamp(200px,28vw,250px)}.hp{padding:6px 8px}.hchip{padding:3px 6px}.hchip .ci{font-size:16px}}
 @media(max-height:900px) and (min-width:701px){#hLine,#hHint{display:none}#home h1{font-size:clamp(40px,10vh,84px)}#hTag{font-size:13px}#hPlayer .hrow.pd{display:flex}.hrow{font-size:12px}.hp{padding:8px 10px}#hNav{gap:5px}#home .hcat,#home .hopt{padding:5px 9px}.hi{width:32px;height:32px;font-size:18px}}
+/* cream theme to match the normal menus */
+.hp{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),var(--card);border:2px solid var(--ink);color:var(--ink);box-shadow:0 8px 22px rgba(20,10,50,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.hp h4{color:#c2410c}.hpt small,.hrow small,.hchip small,.ht small{color:#6b5a8e!important}.hrow b,.hchip b,.hdq b{color:var(--ink)}
+.hxp{background:#e9dcae;border:2px solid var(--ink)}.hxp i{background:linear-gradient(90deg,#ff9f1c,#ff5d73);box-shadow:none}
+.hchip{background:#fffbe9;border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}.hchip:hover,.hchip:focus{border-color:#ff5d73}
+#home .hcat,#home .hopt{color:var(--ink);background:linear-gradient(180deg,#fffbe9,var(--card));border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink),0 8px 14px rgba(20,10,50,.22)}
+#home .hcat:hover,#home .hopt:hover,#home .hcat:focus-visible,#home .hopt:focus-visible{background:linear-gradient(180deg,#fff,#ffeeb8);border-color:var(--c,var(--ink));box-shadow:0 5px 0 var(--ink),0 0 16px var(--c,#ffd23f)99}
+.hi{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.hc{color:var(--ink)}
+.hdq .st{color:#15803d}.hdq .rw{color:#b45309}
+#hL,#hR{overflow:visible}
+.hchip[data-tip]:hover::after,.hchip[data-tip]:focus::after{right:0;left:auto;top:calc(100% + 6px);width:200px;background:#fffbe9;color:var(--ink);border:2px solid var(--ink);z-index:9}
+@media(max-width:700px){.hchip[data-tip]:hover::after,.hchip[data-tip]:focus::after{left:0;right:auto}}
+.hchip:hover,.hchip:focus{z-index:20}
 #shop{z-index:2}
 #maps,#gal,#set,#gset{position:fixed;inset:60px 8% 30px;overflow:auto;z-index:2;color:var(--ink)}
 #maps .grid,#gal .grid,#set .grid,#gset .grid{margin-top:16px}
