@@ -2430,7 +2430,7 @@ function hmDraw(anim){
   '<div class="hrow"><span>'+ic('r_money','sm')+'</span><b>$'+S.money+'</b></div><div class="hrow"><span>'+ic('r_map','sm')+'</span><span>Game level <b>'+S.level+'</b></span></div><div class="hrow pd"><span>'+ic('r_ball','sm')+'</span><span>Ball: <b>'+hmBall()+'</b></span></div><div class="hrow pd"><span>'+ic('r_cparts','sm')+'</span><span>Catapult: <b>'+hmCata()+'</b></span></div>';
  $('hLv').innerHTML=ic('r_lv','sm')+' Level '+S.level;$('hMoney').innerHTML=ic('r_money','sm')+' $'+S.money;
  if(!hmCat){n.className='hp main';n.innerHTML='<h4>MENU</h4>'+Object.entries(HM).map(([k,c])=>'<button class="hcat" data-k="'+k+'" style="--c:'+c[3]+'"><span class="hi">'+ico(c[0])+'</span><span class="ht"><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="hc">›</span></button>').join('')}
- else{const c=HM[hmCat];n.className='hp';n.innerHTML='<div class="hsh"><button class="hback" data-k="">◀ Menu</button><h4 style="margin:0">'+c[1]+'</h4></div>'+c[4].map((o,i)=>'<button class="hopt" data-o="'+i+'" style="--c:'+c[3]+'"><span class="hi">'+o[0]+'</span><span class="ht"><b>'+o[1]+'</b><small>'+o[3]()+'</small></span></button>').join('')}
+ else{const c=HM[hmCat];n.className='hp';n.innerHTML='<div class="hsh"><button class="hback" data-k="">◀ Menu</button><h4 style="margin:0">'+c[1]+'</h4></div>'+c[4].map((o,i)=>'<button class="hopt" data-o="'+i+'" style="--c:'+c[3]+'"><span class="hi">'+ico(o[0])+'</span><span class="ht"><b>'+o[1]+'</b><small>'+o[3]()+'</small></span></button>').join('')}
  if(anim){n.classList.remove('anim');void n.offsetWidth;n.classList.add('anim')}
  hmRes();hmDaily()}
 function hmRes(){
