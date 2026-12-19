@@ -270,6 +270,24 @@ body.fxoff .dot.ico,body.fxoff .dot.ico::before,body.fxoff .dot.ico::after{anima
 .mca .big svg{width:84px;height:84px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}
 .pill svg.ic.sm,.pills svg.ic.sm{width:1.35em;height:1.35em}
 #shop .item .dot.ico{margin-bottom:2px}
+/* ===== achievements v2 ===== */
+#acn{position:fixed;top:70px;right:12px;z-index:9998;display:flex;flex-direction:column;gap:8px;width:min(320px,88vw);pointer-events:none}
+.acp{display:flex;gap:10px;align-items:center;background:#fff8e6;border:3px solid #2b1d4e;border-radius:14px;padding:8px 10px;box-shadow:0 5px 0 #2b1d4e,0 8px 18px rgba(0,0,0,.35);animation:acin .45s cubic-bezier(.2,1.4,.4,1);color:#2b1d4e;transition:opacity .5s,transform .5s}
+.acp.out{opacity:0;transform:translateX(30px)}
+.acp .dot.ico{flex:none}.acp .act{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.25}.acp .act small{font-weight:900;letter-spacing:.06em;font-size:10px}.acp .act b{font-size:14px}.acp .act em{color:#b45309;font-style:normal;font-weight:700}
+.acp.r2{border-color:#2a7fd4}.acp.r3{border-color:#9b4dd8}.acp.r4{border-color:#e08a00;background:linear-gradient(115deg,#fff8e6,#ffefb8)}.acp.r5{border-color:#ff4fa8;background:linear-gradient(115deg,#fff0fa,#efe6ff)}
+.acfx{animation:acin .45s cubic-bezier(.2,1.4,.4,1),acglow 1.4s ease-in-out .45s 4}
+.acmy{animation:acin .45s cubic-bezier(.2,1.4,.4,1),acglowm 1.2s ease-in-out .45s 5}
+@keyframes acin{from{transform:translateX(120%) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes acglow{50%{box-shadow:0 5px 0 #2b1d4e,0 0 26px 6px #ffb020cc}}
+@keyframes acglowm{0%{box-shadow:0 5px 0 #2b1d4e,0 0 24px 6px #ff4fa8cc}50%{box-shadow:0 5px 0 #2b1d4e,0 0 30px 8px #4aa8ffcc}100%{box-shadow:0 5px 0 #2b1d4e,0 0 24px 6px #ffd23fcc}}
+.acs{margin:4px 0 6px;font-size:14px}.actabs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;align-items:center}
+.acf{font-size:12px;padding:5px 9px;border-radius:999px;border:2px solid #2b1d4e;background:#fff;color:#2b1d4e;cursor:pointer;font-weight:700}.acf small{opacity:.65;font-weight:600}.acf.on{background:var(--c,#ffd23f);box-shadow:0 2px 0 #2b1d4e}
+.acf svg.ic.sm{width:1.3em;height:1.3em}.acsep{width:10px}#acq{flex:1;min-width:150px;padding:6px 10px;border-radius:999px;border:2px solid #2b1d4e;font:inherit;font-size:13px}
+.arl{display:inline-block;color:#fff;font-size:10px;font-weight:900;letter-spacing:.05em;padding:2px 7px;border-radius:999px;text-shadow:0 1px 0 rgba(0,0,0,.35);text-transform:uppercase}.apt{font-size:11px;font-weight:800;opacity:.7}
+.aprg{font-weight:700}.acm{margin:2px 0}.acpills .pill{font-size:12px}
+.item.ac4,.item.ac5{background:linear-gradient(#fffbe8,#fff1c4)}.item.ac5{background:linear-gradient(115deg,#fff0fa,#efe6ff,#e6f6ff);animation:acmy 6s linear infinite}
+@keyframes acmy{50%{filter:hue-rotate(25deg)}}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
@@ -1389,8 +1407,8 @@ IC.dbounce_=IC.dbounce;
 const ico=x=>typeof x=='string'&&x.startsWith('i:')?ic(x.slice(2)):x;
 const isIc=x=>typeof x=='string'&&(x.startsWith('i:')||x.startsWith('<svg'));
 const rarP=p=>p<0||p>=999999?5:p>3000?5:p>1000?4:p>400?3:p>150?2:p>30?1:0;
-const achR=a=>{const m=a[4];return m>=2000?5:m>=1000?4:m>=400?3:m>=150?2:m>=60?1:0};
-const achIc=a=>IC['a_'+a[0]]?ic('a_'+a[0]):ic('u_q');
+const achR=a=>a[7]?a[7].r:(a[4]>=500?4:a[4]>=250?3:a[4]>=100?2:1);
+const achIc=a=>{const m=a[7];if(IC['a_'+a[0]])return ic('a_'+a[0]);if(m&&m.g&&IC[m.g]){const t=m.b||'',fs=t.length>3?8.5:t.length>2?10:t.length>1?12:14,col=RARC[m.r];return iWrap(`<g transform="translate(${t?3:0} ${t?-2:0}) scale(${t?.84:1})">${IC[m.g]()}</g>`+(t?iC(47,47,13,col,2.5)+`<text x="47" y="${47+fs*.36}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${fs}" fill="#fff" stroke="#2b1d4e" stroke-width=".6">${t}</text>`:''))}return ic('u_q')};
 const labI=d=>iWrap(labIc(d));
 const CK={trail:'t',lfx:'l',dfx:'d',ck:'k',dec:'e',plat:'p'};
 
@@ -1499,7 +1517,7 @@ fixSave();
 const payMul=()=>(1+.1*S.x.pres)*(B(12)?1.12:1)*(LC?1+Math.min(.25,Math.max(-.1,(LC.st.val-5)*.05)):1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const need=l=>80+40*l;
 let toastQ=[],toastB=false;
-function toast(t,c='#ffd23f'){toastQ.push([t,c]);if(!toastB)nextToast()}
+function toast(t,c='#ffd23f'){t=String(t).replace(/<svg[\s\S]*?<\/svg>\s*/g,'');toastQ.push([t,c]);if(!toastB)nextToast()}
 function nextToast(){const q=toastQ.shift();if(!q){toastB=false;return}toastB=true;const d=$('toast');d.textContent=q[0];d.style.color=q[1];d.classList.add('on');setTimeout(()=>{d.classList.remove('on');setTimeout(nextToast,250)},1900)}
 function giveItem(k,i){const m={trail:['trails'],lfx:['lfxs'],dfx:['dfxs'],ck:['cks'],dec:['decs'],plat:['plats']}[k];if(k=='skin'){if(!S.skins.includes(i))S.skins.push(i)}else if(m&&!S.x[m[0]].includes(i))S.x[m[0]].push(i)}
 const PLREW={5:['trail',1,'Fire trail'],10:['lfx',2,'Sparkle launch effect'],15:['ck',1,'Ocean blue catapult skin'],20:['trail',4,'Rainbow trail'],25:['dec',2,'Lantern decoration'],30:['dfx',2,'Fireworks landing effect'],40:['ck',4,'Royal gold catapult skin']};
@@ -1522,7 +1540,7 @@ const ACH=[
 ['balls','Collector','Own every ball add-on','🎱',1000,500,()=>BALLS.every((b,i)=>!i||S.balls.includes(i))],
 ['endl','Marathon','Reach round 10 in Endless Challenge','♾️',300,200,()=>S.x.best.endless>=10],
 ['pres','Prestigious','Prestige for the first time','👑',500,0,()=>S.x.pres>=1]];
-function achCheck(){if(!live())return;for(const a of ACH){if(S.x.ach[a[0]]||!a[6]())continue;S.x.ach[a[0]]=nowDay();S.money+=a[4];toast('🏆 Achievement: '+a[1]+'  +$'+a[4],'#ffd23f');S.x.xp+=a[5];labAdd(labRoll(1),1,'Achievement reward');sxAch(a)}addXP(0);ui()}
+// (achCheck is defined in the achievements v2 block)
 function stat(k,n=1){if(live())S.x.st[k]=(S.x.st[k]||0)+n}
 // ----- daily challenges -----
 const DT=[
@@ -1672,7 +1690,7 @@ function blink(){if(state!='fly'||!B(11)||AB.blink)return;AB.blink=1;evt('tele',
 function launchPre(v){if(C(13)&&aim.p>.97){v.multiplyScalar(1.12);flash('OVERCHARGED!','#ff5d73')}}
 function launchPost(){LB=labInit();SXF=sxBegin();LT.h=0;LT.bn=0;AB={ts:1,wind:1,xb:0,slowT:0,windT:0,brakeT:0,magnT:0,used:{},cd:0,any:0,blink:0};G.ck0=G.ck;rec.ck=G.ck0;rec.mode=G.mode;rec.sb=G.sb;rec.lv=G.lv;G.hits=0;G.hoops=0;G.tgPay=0;G.teleCd=0;
 const key=G.lv+G.mode;if(G.tl!==key){G.tl=key;G.tries=0;G.ft=0}G.tries++;
-stat('shots');if(G.mode=='target')G.ammo--;
+stat('shots');acLaunch();if(G.mode=='target')G.ammo--;
 const lf=S.x.lfx;if(lf==1)puff(start,0xcccccc,20,4);else if(lf==2)puff(start,0xffe27a,30,6,'spark');else if(lf==3){puff(start,0xff8a00,26,5,'spark');puff(start,0xff8a00,10,3)}
 abHud();modeHud()}
 
@@ -1737,7 +1755,7 @@ if(m=='classic'||m=='endless'||m=='time'){
 }else{html='Test shot scored!'}
 if(lv){stat('wins');const st=S.x.st;st.streak++;st.bestStreak=Math.max(st.bestStreak,st.streak);st.maxd=Math.max(st.maxd,Math.round(wc.x));if(perfect){stat('perfect');xp+=10}if(G.hio){stat('hio');html+='<br><small>HOLE IN ONE!</small>'}
  const dd=S.x.daily;dailyCheck();S.x.daily.sk++;for(const c of S.x.daily.list)if(c.ev=='streak'&&!c.c)c.p=Math.max(c.p,Math.min(c.g,S.x.daily.sk));
- dpush('win');labDrop(first);if(!AB.any)dpush('noab');if(rec.w&&rec.w.type=='stormy')dpush('storm');if(wc.x>=30)dpush('far');addXP(xp);achCheck()}
+ dpush('win');labDrop(first);if(!AB.any)dpush('noab');if(rec.w&&rec.w.type=='stormy')dpush('storm');if(wc.x>=30)dpush('far');addXP(xp);acWin(m,L,first,perfect,wc,card,after);achCheck()}
 sxWin(pay,card);G.hio=false;save();ui();msg.innerHTML=card?'':html;if(card)rkShow(card,m,first,after);cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);shotFx();[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));
 if(card){}
 else if(m=='endless'||m=='time'||m=='classic'||m=='trick'){const k=(S.level-1)/10;
@@ -1824,8 +1842,8 @@ troph(){const b=S.x.best,m=S.x.med,tt=b.tt,sec=Object.keys(S.x.sec).length,sh=[]
 const T=(ic,t,d,ok,ra)=>card(ok?ic:'i:u_lock',t,d,'',ok?'on':'locked',ra);
 return nav('Trophy room','prof')+'<h3>Medals</h3><div class="grid">'+WORLDS.map((w,i)=>T('i:w'+i,'World '+(i+1)+' complete',MAPS[w][0].replace(' (low gravity)',''),m['w'+i],3)).join('')+WORLDS.map((w,i)=>T('i:a_trick','Challenge '+(i+1),'World trick challenge',m['c'+(i+1)],2)).join('')
 +[['i:md_bronze','Time trial bronze','Finish in under 115 s',tt&&tt<=115,0],['i:md_silver','Time trial silver','Finish in under 90 s',tt&&tt<=90,2],['i:md_gold','Time trial gold','Finish in under 70 s',tt&&tt<=70,4],['i:md_streak','Endless 10','Reach round 10',b.endless>=10,1],['i:a_endl','Endless 25','Reach round 25',b.endless>=25,3],['i:mo_endless','Endless 50','Reach round 50',b.endless>=50,5]].map(x=>T(x[0],x[1],x[2],x[3],x[4])).join('')
-+'</div><h3>Trophies</h3><div class="grid">'+ACH.map(a=>T(achIc(a),a[1],a[2],S.x.ach[a[0]],achR(a))).join('')+'</div><h3>Rare items</h3><div class="grid">'
-+T('i:tr_star','Star collector','Hidden stars found: '+sec+'/12',sec>=12,3)+T('i:s8','Golden Ball','Clear the Gold Vault secret level',S.skins.includes(8),5)+T('i:s9','Cosmic Ball','Clear the Ring Run secret level',S.skins.includes(9),5)+T('i:k5','Ghost catapult','Find all 12 hidden stars',S.x.cks.includes(5),5)+T('i:tr_crown','Prestige crown','Prestige '+(S.x.pres||0)+' time(s)',S.x.pres>0,4)+'</div>'},
++'</div><h3>Trophies</h3><div class="grid">'+ACH.map(a=>T(achIc(a),acName(a),acDesc(a),S.x.ach[a[0]],achR(a))).join('')+'</div><h3>Rare items</h3><div class="grid">'
++T('i:tr_star','Star collector','Hidden stars found: '+sec+'/12',sec>=12,3)+T('i:s8','Golden Ball','Clear the Gold Vault secret level',S.skins.includes(8),5)+T('i:s9','Cosmic Ball','Clear the Ring Run secret level',S.skins.includes(9),5)+T('i:k5','Ghost catapult','Find all 12 hidden stars',S.x.cks.includes(5),5)+T('i:tr_crown','Prestige crown','Prestige '+(S.x.pres||0)+' time(s)',S.x.pres>0,4)+T('i:tr_gold','Legendary achievement trophy','Unlock 100 achievements',!!(S.x.acm&&S.x.acm[100]),4)+T('i:tr_cosmic','Mythical achievement trophy','Unlock 150 achievements',!!(S.x.acm&&S.x.acm[150]),5)+'</div>'},
 coll(){const sec=(t,arr,own,pre,off=0)=>{const n=arr.filter((x,i)=>own(i)).length;return`<h3>${t} (${n}/${arr.length})</h3><div class="pills">`+arr.map((x,i)=>`<span class="${own(i)?'pill':'pill off'}">${own(i)?(pre?ic(pre+(i+off),'sm')+' ':'')+x[0]:ic('u_q','sm')+' ???'}</span>`).join('')+'</div>'};
 return nav('Collections','prof')+sec('Ball add-ons',BALLS.slice(1),i=>S.balls.includes(i+1),'b',1)+sec('Catapult add-ons',CATS.slice(1),i=>S.cats.includes(i+1),'c',1)+sec('Ball skins',SKINS.slice(1),i=>S.skins.includes(i+1),'s',1)+sec('Catapult skins',CSK,i=>S.x.cks.includes(i),'k',0)
 +sec('Ball trails',TRAILS.slice(1),i=>S.x.trails.includes(i+1),'t',1)+sec('Launch effects',LFX.slice(1),i=>S.x.lfxs.includes(i+1),'l',1)+sec('Landing effects',DFX.slice(1),i=>S.x.dfxs.includes(i+1),'d',1)+sec('Decorations',DECO.slice(1),i=>S.x.decs.includes(i+1),'e',1)+sec('Launch platforms',PLATS.slice(1),i=>S.x.plats.includes(i+1),'p',1)+sec('Abilities',ABIL,i=>S.x.ab.includes(ABIL[i][0]),'',0)
@@ -2397,6 +2415,266 @@ const kc=1-Math.pow(.94,dt*60),kl=1-Math.pow(.9,dt*60),tq=new R.Vector3(...tgt);
 wxRender(now,dt);gfxSky(dt);gfxLight();gfxFrame(now,dt);labFrame(now,dt);sxFrame(now,dt);camShake(1);ren.render(scene,cam);camShake(0);requestAnimationFrame(frame)}
 setMap(WORLDS.indexOf(S.map||0)>=0&&WORLDS.indexOf(S.map||0)<unlocked()?(S.map||0):0);onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
 
+// ===== ACHIEVEMENTS V2 =====
+// ===================== ACHIEVEMENTS v2 =====================
+// Each ACH entry: [id,name,desc,icon,money,xp,cond,meta]; meta={c:cat,r:rarity 0-5,g:glyph icon,b:badge,p:()=>[cur,goal],rw:{...},s:secret}
+const ACAT=[['all','All','h_ach'],['beg','Beginner','u_lv'],['sho','Shooting','u_shots'],['dis','Distance','u_long'],['mon','Money','u_cash'],['bal','Balls','b0'],['cat','Catapult','c0'],['rnk','Ranking','rk_S'],['cha','Challenge','h_chal'],['exp','Exploration','h_maps'],['phy','Physics','u_phys'],['sec','Secret','u_q']];
+const ACPT=[5,10,25,50,100,250],ACMONEY=[10,35,100,300,900,2500],ACXP=[10,30,80,200,500,1200];
+const TITLES={rook:'Rookie',spr:'Sharp Shooter',snp:'Sniper',trv:'Globetrotter',tyc:'Tycoon',col:'Collector',alc:'Alchemist',eng:'Engineer',rnk:'Rank Hunter',chm:'Champion',exv:'Explorer',phy:'Physicist',shd:'Shadow',ach:'Achiever',myt:'Mythic',leg:'Ball-istic Legend',dev:'Daredevil'};
+const acs=()=>{const x=S.x;if(!x.ac||typeof x.ac!='object'||Array.isArray(x.ac))x.ac={};const a=x.ac;for(const k of['wx','bw','lw','abw','tt','wm'])if(!a[k]||typeof a[k]!='object'||Array.isArray(a[k]))a[k]={};if(!Array.isArray(a.last))a.last=[];a.last=a.last.slice(-10).map(v=>v?1:0);
+for(const k of['fa','fac','facb','bank','bnmax','lowg','strongw','noab','sc','scb','ms','msb','buys','rec','night','ang0','ang1','nev','basic','laser','stormfar','smash5','hoop3','spacefar','buzz','nm','ttc','smax','ps','wmax'])if(typeof a[k]!='number'||!isFinite(a[k]))a[k]=0;
+if(!x.acr||typeof x.acr!='object')x.acr={};for(const k of['m','x'])if(typeof x.acr[k]!='number'||!isFinite(x.acr[k]))x.acr[k]=0;if(!x.acr.i){x.acr.i=1;for(const a of ACH)if(x.ach[a[0]]){x.acr.m+=a[4];x.acr.x+=a[5]}}
+if(!x.acm||typeof x.acm!='object'||Array.isArray(x.acm))x.acm={};if(!Array.isArray(x.ti))x.ti=[];x.ti=x.ti.filter(t=>TITLES[t]);if(!Array.isArray(x.acl))x.acl=[];x.acl=x.acl.filter(i=>typeof i=='string').slice(-8);if(typeof x.title!='string'||!x.ti.includes(x.title))x.title='';return a};
+const sxT_=()=>(S.x.sx&&S.x.sx.t)||SX0().t,labK_=()=>S.x.lab||LAB0();
+const nobj=o=>Object.keys(o||{}).length;
+const itemsOwned=()=>(S.balls.length-1)+(S.cats.length-1)+(S.skins.length-1)+S.x.ab.length+(S.x.trails.length-1)+(S.x.lfxs.length-1)+(S.x.dfxs.length-1)+(S.x.cks.length-1)+(S.x.decs.length-1)+(S.x.plats.length-1)+nobj(labK_().own);
+const maxPow=CATS.reduce((a,c)=>a*c[3],1);
+const rkN=i=>sxT_().rk[i]||0;
+const acFmt=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e3?+(n/1e3).toFixed(1)+'K':''+n;
+const PG=(f,g)=>()=>{const v=Math.max(0,Math.floor(f()||0));return[Math.min(g,v),g]};
+const BN=(f)=>()=>[f()?1:0,1];
+const OLDM={first:['beg',0,'a_first',0,PG(()=>S.x.st.wins,1)],w10:['sho',0,'a_w10',0,PG(()=>S.x.st.wins,10)],w100:['sho',3,'a_w100',0,PG(()=>S.x.st.wins,100)],far:['dis',1,'a_far',0,PG(()=>S.x.st.maxd,30)],far2:['dis',3,'a_far2',0,PG(()=>S.x.st.maxd,40)],perf:['sho',1,'a_perf',0,PG(()=>S.x.st.perfect,1)],hio:['sho',3,'a_hio',0,PG(()=>S.x.st.hio,1)],str10:['sho',2,'a_str10',0,PG(()=>S.x.st.bestStreak,10)],allt:['cha',2,'a_allt',0,PG(()=>S.x.st.allt,1)],trick:['cha',1,'a_trick',0,PG(()=>S.x.st.tricks,1)],smash:['phy',1,'a_smash',0,PG(()=>S.x.st.breaks,25)],secret:['exp',1,'a_secret',0,PG(()=>nobj(S.x.sec),1)],secrets:['exp',3,'a_secrets',0,PG(()=>nobj(S.x.sec),6)],worlds:['exp',3,'a_worlds',0,PG(()=>unlocked(),6)],balls:['bal',4,'a_balls',0,PG(()=>S.balls.length-1,BALLS.length-1)],endl:['cha',3,'a_endl',0,PG(()=>S.x.best.endless,10)],pres:['exp',3,'a_pres',0,PG(()=>S.x.pres,1)],lab1:['bal',1,'a_lab1',0,PG(()=>nobj(labK_().own),1)],lab10:['bal',2,'a_lab10',0,PG(()=>nobj(labK_().own),10)],lab25:['bal',4,'a_lab25',0,PG(()=>nobj(labK_().own),25)],labsec:['bal',3,'a_labsec',0,null],labmyth:['bal',5,'a_labmyth',0,null]};
+for(const a of ACH){const o=OLDM[a[0]];if(o&&!a[7])a[7]={c:o[0],r:o[1],g:o[2],b:'',p:o[4]||BN(a[6]),rw:{old:1},s:0}}
+function A(id,cat,name,desc,r,g,b,prog,rw){rw=rw||{};const m=rw.m!=null?rw.m:ACMONEY[r],x=rw.x!=null?rw.x:ACXP[r];ACH.push([id,name,desc,'🏆',m,x,()=>{const p=prog();return p[0]>=p[1]},{c:cat,r,g,b:b==null?'':''+b,p:prog,rw,s:cat=='sec'}])}
+// family: [goal,id,name,desc,rarity,glyph,rewardExtra]
+function F(cat,f,list,fmt){for(const[g,id,name,desc,r,gl,rw]of list)A(id,cat,name,desc,r,gl,fmt===false?'':acFmt(g),PG(f,g),rw)}
+const W_=()=>S.x.st.wins,SH_=()=>sxT_().sh;
+// ---- Beginner ----
+F('beg',SH_,[[1,'b_launch','First Launch','Launch your first ball',0,'u_shots'],[3,'b_sh3','Warming Up','Launch 3 balls',0,'a_first'],[25,'b_sh25','Getting Comfortable','Launch 25 balls',0,'a_first']]);
+F('beg',()=>S.level-1,[[1,'b_l1','Level One Down','Complete your first level',0,'mo_classic'],[5,'b_l5','Getting Started','Complete 5 levels',0,'mo_classic',{title:'rook'}],[10,'b_l10','Double Digits','Complete 10 levels',1,'mo_classic']]);
+A('b_win3','beg','Hat Trick','Score 3 successful shots',0,'u_targets','3',PG(W_,3));
+A('b_money','beg','Making Money','Earn your first $100',0,'u_cash','$100',PG(()=>sxT_().money,100));
+A('b_A','beg','Getting Better','Earn your first A rank',1,'rk_A','A',PG(()=>rkN(5),1));
+A('b_S','beg','Perfect Start','Earn your first S rank',2,'rk_S','S',PG(()=>rkN(6),1));
+A('b_pers','beg','Persistent','Attempt a single level 10 times',1,'u_streak','10',PG(()=>Math.max(0,...Object.values(S.x.sx.lv||{}).map(l=>l.a||0)),10));
+A('b_buy','beg','First Purchase','Buy something from the shop',0,'h_shop','1',PG(()=>acs().buys,1));
+A('b_abil','beg','Power Up','Buy your first ability',0,'boost','1',PG(()=>S.x.ab.length,1));
+A('b_daily','beg','Daily Habit','Claim your first daily challenge reward',0,'u_daily','1',PG(()=>sxT_().dly,1));
+A('b_gal','beg','Director','Save a replay to your gallery',0,'a_trick','1',PG(()=>GAL.length,1));
+A('b_xp','beg','Level Up','Reach player level 2',0,'u_xp','2',PG(()=>S.x.pl,2));
+// ---- Shooting ----
+F('sho',W_,[[25,'sh_w25','Sharpshooter','Score 25 successful shots',1,'u_shots'],[50,'sh_w50','Sniper','Score 50 successful shots',2,'u_shots',{title:'snp'}],[250,'sh_w250','Master Shooter','Score 250 successful shots',3,'u_shots'],[500,'sh_w500','Deadeye','Score 500 successful shots',3,'u_shots'],[1000,'sh_w1000','Unstoppable','Score 1,000 successful shots',4,'u_shots'],[2500,'sh_w2500','Cup Magnet','Score 2,500 successful shots',4,'u_shots'],[5000,'sh_w5000','Living Legend','Score 5,000 successful shots',5,'u_shots']]);
+F('sho',SH_,[[100,'sh_s100','Trigger Happy','Launch 100 balls',1,'a_first'],[500,'sh_s500','Ball Slinger','Launch 500 balls',2,'a_first'],[2500,'sh_s2500','Catapult Addict','Launch 2,500 balls',3,'a_first'],[10000,'sh_s10k','Endless Barrage','Launch 10,000 balls',4,'a_first']]);
+F('sho',()=>acs().fa,[[1,'sh_fa1','One Shot Wonder','Beat a level on your first attempt',1,'a_hio'],[10,'sh_fa10','Natural Talent','Beat 10 levels on the first attempt',2,'a_hio'],[50,'sh_fa50','First Try Hero','Beat 50 levels on the first attempt',3,'a_hio'],[250,'sh_fa250','Never Misses','Beat 250 levels on the first attempt',4,'a_hio']]);
+F('sho',()=>acs().bank,[[1,'sh_bk1','Bounce Master','Score after bouncing off an obstacle',1,'sb_ramp'],[10,'sh_bk10','Billiards Pro','Score 10 shots that bounced off obstacles',2,'sb_ramp'],[50,'sh_bk50','Bank Robber','Score 50 shots that bounced off obstacles',3,'sb_ramp']]);
+F('sho',()=>S.x.st.perfect,[[10,'sh_pf10','Clean Shots','Score 10 shots without a single bounce',2,'a_perf'],[50,'sh_pf50','Swish','Score 50 shots without a single bounce',3,'a_perf'],[250,'sh_pf250','Pure Precision','Score 250 shots without a single bounce',4,'a_perf']]);
+F('sho',()=>S.x.st.bestStreak,[[5,'sh_st5','Hot Hand','Score 5 shots in a row',1,'u_streak'],[25,'sh_st25','On Fire','Score 25 shots in a row',4,'u_streak'],[50,'sh_st50','Untouchable','Score 50 shots in a row',5,'u_streak']]);
+F('sho',()=>S.x.st.hio,[[5,'sh_h5','Ace','Score 5 first-try perfect shots',4,'a_hio'],[25,'sh_h25','Hole in One Club','Score 25 first-try perfect shots',5,'a_hio']]);
+A('sh_acc10','sho','Perfect Accuracy','Score 10 shots in a row without a miss (100% over 10 shots)',2,'u_targets','100%',()=>{const l=acs().last;return[l.length==10?l.filter(v=>v).length:l.filter(v=>v).length,10]});
+A('sh_acc75','sho','Reliable','Keep 75% accuracy over at least 100 shots',3,'u_targets','75%',()=>{const t=sxT_();return[t.sh>=100&&t.win/t.sh>=.75?1:0,1]});
+A('sh_acc90','sho','Marksman','Keep 90% accuracy over at least 250 shots',5,'u_targets','90%',()=>{const t=sxT_();return[t.sh>=250&&t.win/t.sh>=.9?1:0,1]});
+// ---- Distance ----
+const D_=()=>sxT_().dist,M_=()=>S.x.st.maxd;
+F('dis',D_,[[100,'di_100','Long Shot','Travel 100 metres in total',0,'u_long'],[500,'di_500','Far Away','Travel 500 metres in total',1,'u_long'],[1000,'di_1k','Distance Champion','Travel 1,000 metres in total',2,'u_long'],[5000,'di_5k','Frequent Flyer','Travel 5,000 metres in total',2,'u_long'],[10000,'di_10k','Around the World','Travel 10,000 metres in total',3,'u_long',{title:'trv'}],[50000,'di_50k','Orbit','Travel 50,000 metres in total',4,'u_long'],[250000,'di_250k','To the Moon','Travel 250,000 metres in total',5,'u_long']]);
+F('dis',M_,[[20,'di_m20','Warming Range','Score from 20 m or farther',0,'a_far'],[50,'di_m50','Half Century','Score from 50 m or farther',3,'a_far2'],[60,'di_m60','Cannon Shot','Score from 60 m or farther',4,'a_far2'],[75,'di_m75','Artillery','Score from 75 m or farther',4,'a_far2'],[100,'di_m100','Century Shot','Score from 100 m or farther',5,'a_far2']]);
+F('dis',()=>acs().rec,[[1,'di_r1','Maximum Range','Beat your own longest shot record',1,'u_long'],[10,'di_r10','Record Breaker','Beat your longest shot record 10 times',3,'u_long']]);
+A('di_acc','dis','Daily Commute','Score 10 shots from 25 m or farther',2,'a_far','10',PG(()=>acs().smax,10));
+// ---- Money ----
+const MO_=()=>sxT_().money,SP_=()=>sxT_().spent;
+F('mon',MO_,[[1000,'mo_1k','Pocket Change','Earn $1,000 in total',1,'u_cash'],[10000,'mo_10k','Steady Income','Earn $10,000 in total',2,'u_cash'],[100000,'mo_100k','Six Figures','Earn $100,000 in total',3,'u_cash',{title:'tyc'}],[500000,'mo_500k','Half Millionaire','Earn $500,000 in total',4,'u_cash'],[1000000,'mo_1m','Millionaire','Earn $1,000,000 in total',5,'u_cash']]);
+F('mon',SP_,[[500,'mo_sp500','Window Shopper','Spend $500',0,'h_shop'],[5000,'mo_sp5k','Big Spender','Spend $5,000',2,'h_shop'],[50000,'mo_sp50k','Shopaholic','Spend $50,000',3,'h_shop'],[500000,'mo_sp500k','Whale','Spend $500,000',5,'h_shop']]);
+F('mon',()=>acs().buys,[[10,'mo_b10','Shopping Spree','Purchase 10 items',1,'h_shop'],[25,'mo_b25','Regular Customer','Purchase 25 items',2,'h_shop'],[50,'mo_b50','Best Customer','Purchase 50 items',3,'h_shop'],[100,'mo_b100','Hoarder','Purchase 100 items',4,'h_shop']]);
+F('mon',itemsOwned,[[10,'mo_o10','Starter Stash','Own 10 items',1,'h_coll'],[25,'mo_o25','Growing Collection','Own 25 items',2,'h_coll'],[50,'mo_o50','Wealthy Collector','Own 50 items',3,'h_coll',{title:'col'}],[80,'mo_o80','Museum Curator','Own 80 items',4,'h_coll']]);
+F('mon',()=>S.money,[[10000,'mo_h10k','Rainy Day Fund','Hold $10,000 at once',2,'b12'],[100000,'mo_h100k','Dragon Hoard','Hold $100,000 at once',4,'b12']]);
+// ---- Balls ----
+const BO_=()=>S.balls.length-1;
+F('bal',BO_,[[1,'ba_o1','First Upgrade Ball','Unlock your first ball add-on',0,'b1'],[5,'ba_o5','Ball Collector','Unlock 5 ball add-ons',1,'b4'],[10,'ba_o10','Ball Enthusiast','Unlock 10 ball add-ons',2,'b7'],[BALLS.length-1,'ba_all','Ball Master','Unlock every standard ball add-on',4,'b13']]);
+const BWN=[null,['Spring Loaded','Score using the Internal Spring'],['Heavy Hitter','Score using the Iron Weight'],['Pogo Pro','Score using the Pogo Springs'],['Rocket Rider','Score using the Rocket Booster'],['Thruster Pilot','Score using the Strap-on Thrusters'],['Demolition Ball','Score using the Explosive Cap'],['Magnetic Personality','Score using the Magnet'],['Event Horizon','Score using the Black Hole Core'],['Royal Shot','Score using the Tiny Crown'],['Fragile Victory','Score using the Glass Shell'],['Blink and Win','Score using the Blink Module'],['Golden Touch','Score using the Gold Plating'],['Future Shot','Score using the Futuristic Core']];
+for(let i=1;i<BWN.length;i++)A('ba_w'+i,'bal',BWN[i][0],BWN[i][1],i>=8?3:i>=5?2:1,'b'+i,'',PG(()=>acs().bw[i],1));
+const LO_=()=>nobj(labK_().own),LD_=()=>nobj(labK_().disc);
+F('bal',()=>labK_().st.crafted,[[1,'la_c1','Experimental','Craft your first custom ball',1,'h_lab'],[10,'la_c10','Lab Assistant','Craft 10 balls in the Ball Lab',2,'h_lab'],[50,'la_c50','Production Line','Craft 50 balls in the Ball Lab',3,'h_lab'],[150,'la_c150','Mass Production','Craft 150 balls in the Ball Lab',4,'h_lab']]);
+F('bal',LD_,[[10,'la_d10','Mad Scientist','Discover 10 combinations in the Ball Lab',2,'a_lab10',{title:'alc'}],[25,'la_d25','Researcher','Discover 25 combinations in the Ball Lab',3,'a_lab25'],[40,'la_d40','Professor','Discover 40 combinations in the Ball Lab',4,'a_lab25'],[Object.keys(LRC).length,'la_dall','Material Expert','Discover every material combination',5,'a_lab25']]);
+F('bal',()=>Object.values(labK_().mat||{}).filter(v=>v>0).length,[[5,'la_m5','Material Girl','Hold 5 different materials at once',1,'m_iron'],[9,'la_m9','Stockpile','Hold 9 different materials at once',2,'m_steel'],[14,'la_m14','Periodic Table','Hold all 14 materials at once',4,'m_titanium']]);
+A('la_ep','bal','Epic Brew','Craft an Epic lab ball',3,'m_titanium','',PG(()=>Object.keys(labK_().own).filter(k=>LRC[k]&&LRC[k].rar>=3).length,1));
+A('la_lg','bal','Legendary Brew','Craft a Legendary lab ball',4,'m_electric','',PG(()=>Object.keys(labK_().own).filter(k=>LRC[k]&&LRC[k].rar>=4).length,1));
+A('la_set','bal','Set Collector','Claim 3 lab rarity set rewards',3,'h_coll','3',PG(()=>Object.keys(labK_().rew).filter(k=>/^r\d/.test(k)).length,3));
+A('la_test','bal','Test Pilot','Take 25 shots in the Ball Lab test chamber',2,'mo_classic','25',PG(()=>labK_().st.tests,25));
+A('la_up','bal','Tinkerer','Upgrade a lab ball',2,'st_sp','',PG(()=>Object.values(labK_().up).reduce((a,u)=>a+nobj(u),0),1));
+F('bal',()=>nobj(acs().lw),[[1,'la_w1','Lab Rat','Score using a lab-crafted ball',1,'a_lab1'],[5,'la_w5','Test Subject','Score using 5 different lab balls',2,'h_lab'],[15,'la_w15','Chemistry Set','Score using 15 different lab balls',3,'h_lab'],[30,'la_w30','Full Spectrum','Score using 30 different lab balls',4,'h_lab']]);
+A('la_wm','bal','Mythical Touch','Score using a Mythical lab ball',5,'a_labmyth','',PG(()=>Object.keys(acs().lw).filter(k=>LRC[k]&&LRC[k].rar>=5).length,1));
+A('ba_sk','bal','Skin Deep','Own 3 ball skins',1,'s1','3',PG(()=>S.skins.length-1,3));
+// ---- Catapult ----
+const CO_=()=>S.cats.length-1;
+F('cat',CO_,[[1,'ca_o1','First Upgrade','Purchase your first catapult upgrade',0,'c1'],[5,'ca_o5','Handyman','Own 5 catapult upgrades',1,'c4'],[10,'ca_o10','Master Builder','Own 10 catapult upgrades',3,'c8'],[CATS.length-1,'ca_all','Fully Loaded','Unlock every standard catapult upgrade',4,'c13']]);
+F('cat',()=>S.cOn.length,[[3,'ca_f3','Tinkerer','Have 3 upgrades fitted at once',1,'c2'],[5,'ca_f5','Engineer','Build a custom catapult with 5 upgrades fitted',2,'c11',{title:'eng'}],[8,'ca_f8','Overbuilt','Have 8 upgrades fitted at once',3,'c8']]);
+F('cat',()=>power()*100,[[150,'ca_p15','Stronger Arm','Reach 1.5x launch power',1,'c3'],[200,'ca_p20','Double Power','Reach 2x launch power',3,'c5'],[Math.floor(maxPow*100),'ca_pmax','Powerhouse','Reach maximum launch power',5,'c8']],false);
+A('ca_ps','cat','Perfect Setup','Complete a level with 8 or more upgrades fitted',3,'c13','',PG(()=>acs().ps||0,1));
+A('ca_sk','cat','Fresh Paint','Own a second catapult skin',1,'k1','',PG(()=>S.x.cks.length-1,1));
+A('ca_sk3','cat','Fashion Forward','Own 3 catapult skins',3,'k3','3',PG(()=>S.x.cks.length-1,3));
+A('ca_pl','cat','Higher Ground','Own a launch platform',1,'p1','',PG(()=>S.x.plats.length-1,1));
+A('ca_pl3','cat','Sky High','Own every launch platform',4,'p3','',PG(()=>S.x.plats.length-1,PLATS.length-1));
+A('ca_dc','cat','Interior Decorator','Own 3 environment decorations',2,'e2','3',PG(()=>S.x.decs.length-1,3));
+A('ca_ab','cat','Gadget Guru','Own 3 abilities',2,'xb','3',PG(()=>S.x.ab.length,3));
+A('ca_ab6','cat','Utility Belt','Own every ability',3,'boost','6',PG(()=>S.x.ab.length,ABIL.length));
+A('ca_fx','cat','Showman','Own 3 ball trails',2,'t5','3',PG(()=>S.x.trails.length-1,3));
+
+// ---- Ranking ----
+F('rnk',()=>rkN(6),[[5,'rk_s5','S Rank Beginner','Earn 5 S ranks',2,'rk_S'],[25,'rk_s25','S Rank Expert','Earn 25 S ranks',3,'rk_S'],[50,'rk_s50','S Rank Master','Earn 50 S ranks',4,'rk_S'],[100,'rk_s100','S Rank Legend','Earn 100 S ranks',5,'rk_S']]);
+F('rnk',()=>rkN(5),[[10,'rk_a10','A Student','Earn 10 A ranks',1,'rk_A'],[50,'rk_a50','Honour Roll','Earn 50 A ranks',3,'rk_A']]);
+F('rnk',()=>rkN(4),[[1,'rk_b1','Solid Work','Earn a B rank',0,'rk_B'],[25,'rk_b25','Dependable','Earn 25 B ranks',1,'rk_B']]);
+A('rk_c1','rnk','Room to Grow','Earn a C rank',0,'rk_C','',PG(()=>rkN(3),1));
+A('rk_d1','rnk','Needs Practice','Earn a D rank',0,'rk_D','',PG(()=>rkN(2),1));
+A('rk_f1','rnk','Rock Bottom','Earn an F rank',0,'rk_F','',PG(()=>rkN(0),1));
+A('rk_all','rnk','Rank Collector','Earn at least one of every rank (F to S)',3,'h_troph','7',PG(()=>[0,1,2,3,4,5,6].filter(i=>rkN(i)>0).length,7));
+F('rnk',()=>acs().scb,[[3,'rk_c3','Streak Starter','Earn an S rank on 3 consecutive levels',2,'rk_S'],[5,'rk_c5','Flawless Five','Earn an S rank on 5 consecutive levels',3,'rk_S'],[10,'rk_c10','Perfectionist','Earn an S rank on 10 consecutive levels',5,'rk_S',{title:'rnk'}]]);
+for(let i=0;i<6;i++)A('rk_w'+i,'rnk','Perfect '+MAPS[WORLDS[i]][0].replace(' (low gravity)',''),'Earn an S rank on all 10 levels of '+MAPS[WORLDS[i]][0].replace(' (low gravity)',''),i>=3?5:4,'w'+i,'S',PG(()=>rkWorld(i).S,10));
+// ---- Challenge ----
+F('cha',()=>sxT_().dly,[[7,'ch_d7','Daily Player','Complete 7 daily challenges',1,'u_daily'],[25,'ch_d25','Dedicated','Complete 25 daily challenges',2,'u_daily'],[50,'ch_d50','Challenge Master','Complete 50 daily challenges',3,'u_daily'],[100,'ch_d100','Daily Devotion','Complete 100 daily challenges',4,'u_daily'],[250,'ch_d250','Never Skips a Day','Complete 250 daily challenges',5,'u_daily']]);
+F('cha',()=>S.x.best.trick,[[3,'ch_t3','Trick Apprentice','Clear trick shot level 3',1,'mo_trick'],[10,'ch_t10','Trick Artist','Clear trick shot level 10',2,'mo_trick'],[20,'ch_t20','Trick Master','Clear trick shot level 20',3,'mo_trick'],[35,'ch_t35','Trick Legend','Clear trick shot level 35',5,'mo_trick']]);
+F('cha',()=>S.x.best.endless,[[5,'ch_e5','Warming Up Endlessly','Reach round 5 in Endless Challenge',1,'mo_endless'],[25,'ch_e25','Iron Will','Reach round 25 in Endless Challenge',4,'mo_endless'],[50,'ch_e50','Infinite Loop','Reach round 50 in Endless Challenge',5,'mo_endless']]);
+F('cha',()=>S.x.best.tp,[[3,'ch_p3','Target Locked','Clear round 3 of Target Practice',1,'mo_target'],[8,'ch_p8','Bullseye Hunter','Clear round 8 of Target Practice',3,'mo_target']]);
+A('ch_tt','cha','Speed Demon','Complete a Time Trial',1,'mo_time','',PG(()=>S.x.best.tt>0?1:0,1));
+A('ch_tt90','cha','Beat the Clock','Finish a Time Trial in under 90 seconds',3,'mo_time','90s',PG(()=>S.x.best.tt>0&&S.x.best.tt<=90?1:0,1));
+A('ch_tt70','cha','Lightning Reflexes','Finish a Time Trial in under 70 seconds',4,'mo_time','70s',PG(()=>S.x.best.tt>0&&S.x.best.tt<=70?1:0,1));
+A('ch_tt5','cha','Time Lord','Complete 10 Time Trials',3,'mo_time','10',PG(()=>acs().ttc,10));
+A('ch_nm','cha','No Mistakes','Complete a trick shot challenge on your first try',2,'mo_trick','',PG(()=>acs().nm,1));
+A('ch_nm10','cha','Flawless Performer','Complete 10 trick shots on your first try',4,'mo_trick','10',PG(()=>acs().nm,10));
+F('cha',()=>Object.keys(S.x.med).filter(k=>/^c\d/.test(k)).length,[[1,'ch_c1','Challenge Accepted','Complete a world trick challenge',2,'a_trick'],[3,'ch_c3','Daredevil','Complete 3 world trick challenges',3,'a_trick',{title:'dev'}],[6,'ch_c6','Impossible?','Complete every world trick challenge',5,'a_trick']]);
+F('cha',()=>nobj(acs().tt),[[2,'ch_tp3','Trick Variety','Score 2 different kinds of trick shots (hoops, bell, bank, low)',2,'a_trick'],[4,'ch_tp6','Trick Shot Artist','Score all 4 kinds of trick shots: hoops, bell, bank and low',4,'a_trick']]);
+// ---- Exploration ----
+F('exp',unlocked,[[2,'ex_w2','Moving On','Unlock the second world',0,'w1'],[3,'ex_w3','Frozen Frontier','Unlock the third world',1,'w2'],[5,'ex_w5','World Traveler','Unlock 5 worlds',2,'w4'],[6,'ex_w6','Off World','Unlock every world',4,'w5']]);
+F('exp',()=>S.level-1,[[25,'ex_l25','Quarter Century','Complete 25 levels',1,'mo_classic'],[50,'ex_l50','Fifty Levels','Complete 50 levels',2,'mo_classic'],[60,'ex_l60','Completionist','Complete every standard level (levels 1 to 60)',4,'mo_classic'],[100,'ex_l100','Beyond the Map','Complete 100 levels',4,'mo_classic'],[150,'ex_l150','Legendary Run','Complete 150 levels',5,'mo_classic']]);
+F('exp',()=>nobj(S.x.sec),[[3,'ex_s3','Treasure Hunter','Find 3 hidden stars',1,'a_secret'],[10,'ex_s10','Star Seeker','Find 10 hidden stars',3,'a_secret'],[12,'ex_s12','Constellation','Find all 12 hidden stars',4,'a_secrets']]);
+A('ex_sl1','exp','Explorer','Discover a secret level',2,'k_vault','',PG(()=>nobj(S.x.sx.sl||{}),1));
+F('exp',()=>S.x.pres,[[2,'ex_p2','Second Wind','Prestige twice',4,'a_pres'],[5,'ex_p5','Prestige Veteran','Prestige 5 times',5,'a_pres']]);
+F('exp',()=>S.x.pl,[[5,'ex_pl5','Rising Star','Reach player level 5',0,'u_xp'],[10,'ex_pl10','Seasoned','Reach player level 10',1,'u_xp'],[20,'ex_pl20','Veteran','Reach player level 20',2,'u_xp'],[35,'ex_pl35','Elite','Reach player level 35',3,'u_xp'],[50,'ex_pl50','Grand Master','Reach player level 50',4,'u_xp'],[75,'ex_pl75','Pinnacle','Reach player level 75',5,'u_xp',{title:'exv'}]]);
+F('exp',()=>nobj(S.x.med),[[1,'ex_m1','First Medal','Earn a medal',1,'md_bronze'],[6,'ex_m6','Medal Haul','Earn 6 medals',3,'md_silver'],[12,'ex_m12','Medal Cabinet','Earn 12 medals',4,'md_gold']]);
+A('ex_ww','exp','Globe Trotter','Score on every world',3,'a_worlds','6',PG(()=>nobj(acs().wm),6));
+A('ex_ss','exp','Secret Keeper','Unlock 5 secret achievements',3,'u_q','5',PG(()=>ACH.filter(a=>a[7]&&a[7].s&&S.x.ach[a[0]]).length,5));
+A('ex_ss15','exp','Hidden Secrets','Unlock 15 secret achievements',5,'u_q','15',PG(()=>ACH.filter(a=>a[7]&&a[7].s&&S.x.ach[a[0]]).length,15));
+// ---- Physics ----
+F('phy',()=>acs().bnmax,[[5,'ph_b5','Bouncy','Bounce 5 times in one shot',1,'dbounce'],[10,'ph_b10','Pogo Master','Bounce 10 times in one shot',3,'dbounce']]);
+F('phy',()=>S.x.st.breaks,[[100,'ph_k100','Destruction Expert','Destroy 100 objects',2,'a_smash'],[500,'ph_k500','Wrecking Crew','Destroy 500 objects',3,'a_smash'],[2000,'ph_k2k','Demolition Derby','Destroy 2,000 objects',5,'a_smash']]);
+F('phy',()=>acs().lowg,[[1,'ph_g1','Gravity Defier','Score in a low-gravity world',2,'grav'],[10,'ph_g10','Zero-G Specialist','Score 10 times in low gravity',3,'grav']]);
+F('phy',()=>acs().strongw,[[1,'ph_w1','Wind Warrior','Score during extremely strong wind',3,'wx_windy'],[10,'ph_w10','Storm Chaser','Score 10 times in extremely strong wind',4,'wx_windy']]);
+for(const[t,n,d,r]of[['sunny','Sunny Side','Score in sunny weather',0],['windy','Against the Wind','Score in windy weather',1],['rainy','Rain Check','Score in the rain',1],['snowy','Snow Day','Score in the snow',1],['stormy','Thunder Shot','Score in a storm',2],['foggy','Lost in the Fog','Score in fog',2]])A('ph_wx_'+t,'phy',n,d,r,'wx_'+t,'',PG(()=>acs().wx[t],1));
+F('phy',()=>S.x.st.abil,[[10,'ph_a10','Ability Apprentice','Use abilities 10 times',1,'boost'],[100,'ph_a100','Ability Expert','Use abilities 100 times',3,'boost']]);
+A('ph_ab6','phy','Gadgeteer Deluxe','Score using 3 different abilities',2,'brake','3',PG(()=>nobj(acs().abw),3));
+F('phy',()=>S.x.st.rings,[[10,'ph_r10','Hoop Dreams','Pass through 10 rings or hoops',1,'sb_hoop'],[100,'ph_r100','Ring Leader','Pass through 100 rings or hoops',3,'sb_hoop']]);
+F('phy',()=>S.x.st.targets,[[25,'ph_t25','Target Practice','Hit 25 targets',1,'sb_target'],[250,'ph_t250','Target Destroyer','Hit 250 targets',3,'sb_target']]);
+A('ph_na','phy','Pure Skill','Complete 25 levels without using an ability',2,'u_perf','25',PG(()=>acs().noab,25));
+// ---- Secret achievements (hidden until unlocked) ----
+const SA=(id,name,desc,r,g,cond,rw)=>A(id,'sec',name,desc,r,g,'',BN(cond),rw);
+SA('se_night','Night Owl','Score a shot between midnight and 5 AM',2,'k3',()=>acs().night>=1);
+SA('se_low','Limbo','Score with the lowest possible launch angle',2,'c10',()=>acs().ang0>=1);
+SA('se_high','Moonshot','Score with the highest possible launch angle',2,'w5',()=>acs().ang1>=1);
+SA('se_range','Full Range','Score with both the lowest and the highest launch angle',3,'u_long',()=>acs().ang0>=1&&acs().ang1>=1);
+SA('se_basic','Back to Basics','Beat level 20 or higher with the plain wooden ball and no catapult upgrades',3,'b0',()=>acs().basic>=1);
+SA('se_never','Never Give Up','Beat a level after 15 or more attempts',2,'st_du',()=>acs().nev>=1);
+SA('se_miss','Practice Makes Perfect','Miss 10 shots in a row',1,'u_done',()=>acs().msb>=10);
+SA('se_pin','Pinball Wizard','Bounce 12 times in a single shot',3,'dbounce',()=>acs().bnmax>=12);
+SA('se_gad','Gadgeteer','Score using 5 different abilities',3,'tele',()=>nobj(acs().abw)>=5);
+SA('se_star','Astronomer','Find all 12 hidden stars',4,'a_secrets',()=>nobj(S.x.sec)>=12);
+SA('se_egg','Curious Clicker','Discover the secret on the title screen',2,'u_mfx',()=>S.x.egg>=7);
+SA('se_vault','Vault Raider','Clear both secret levels',4,'md_gold',()=>!!(S.x.sx.sl&&S.x.sx.sl.vault&&S.x.sx.sl.ring));
+SA('se_eye','Eye of the Storm','Score from 30 m or farther in a storm',4,'shock',()=>acs().stormfar>=1);
+SA('se_laser','Laser Guided','Score without a bounce from 40 m or farther',4,'c9',()=>acs().laser>=1);
+SA('se_unst','Unstoppable Force','Score 25 shots in a row',4,'u_streak',()=>S.x.st.bestStreak>=25);
+SA('se_dragon','Dragon Hoard','Hold $100,000 at once',3,'u_gift',()=>S.money>=100000);
+SA('se_wx','Weather Master','Score in all six kinds of weather',3,'u_weather',()=>['sunny','windy','rainy','snowy','stormy','foggy'].every(t=>acs().wx[t]>0));
+SA('se_ghost','Boo!','Unlock the Ghost catapult',4,'k5',()=>S.x.cks.includes(5));
+SA('se_shiny','Shiny Things','Own both the Golden Ball and the Cosmic Ball',4,'s8',()=>S.skins.includes(8)&&S.skins.includes(9));
+SA('se_p3','Prestige Veteran III','Prestige three times',5,'t7',()=>S.x.pres>=3);
+SA('se_tri','Triple Threat','Beat three levels in a row on the first attempt',2,'a_hio',()=>acs().facb>=3);
+SA('se_wreck','Wrecking Ball','Smash 5 objects in a single shot',3,'u_smashed',()=>acs().smash5>=1);
+SA('se_hoop','Hoop Hero','Pass through 3 hoops in a single shot',2,'sb_hoop',()=>acs().hoop3>=1);
+SA('se_space','Space Cadet','Score from 25 m or farther in the space world',3,'grav',()=>acs().spacefar>=1);
+SA('se_buzz','Photo Finish','Finish a Time Trial with less than 5 seconds left',3,'sb_cup',()=>acs().buzz>=1);
+SA('se_all','Overachiever','Unlock 100 other achievements',5,'tr_cosmic',()=>ACH.filter(a=>a[0]!='se_all'&&S.x.ach[a[0]]).length>=100);
+// ---- rewards for chosen achievements (cosmetics, materials, titles) ----
+const RWX={sh_w50:{title:'snp'},sh_acc10:{item:['trail',5]},sh_w250:{item:['trail',1]},sh_bk10:{item:['lfx',1]},sh_pf10:{item:['dfx',1]},di_10k:{item:['lfx',2]},di_m50:{item:['trail',2]},mo_100k:{item:['ck',1]},mo_o50:{item:['dec',1]},ba_o10:{mat:['steel',3]},la_d25:{mat:['titanium',2]},la_dall:{mat:['electric',3],item:['trail',6]},rk_s25:{item:['ck',2]},rk_s50:{item:['trail',4]},rk_s100:{item:['ck',4],mat:['electric',2]},ch_d50:{item:['dfx',2]},ch_c6:{item:['dec',3],mat:['rocket',3]},ex_l60:{item:['plat',1]},ph_w10:{item:['dfx',3]},ph_g10:{item:['lfx',3]},ex_p5:{mat:['explosive',5]},ca_pmax:{item:['ck',3],mat:['titanium',3]},sh_w1000:{item:['trail',3],title:'spr'},rk_c10:{mat:['electric',5]},mo_1m:{title:'tyc',item:['dec',4]},ex_s12:{mat:['rocket',2]},se_all:{title:'leg'},se_p3:{title:'myt'},se_vault:{title:'shd'}};
+for(const a of ACH)if(RWX[a[0]]&&a[7])a[7].rw=Object.assign({},a[7].rw,RWX[a[0]]);
+
+// ---- engine: hooks, unlocking, rewards ----
+const AC_MS=[[10,'$300 bonus',{m:300}],[25,'a special ball trail (Lightning) and $600',{m:600,item:['trail',6]}],[50,'the exclusive Golden Ball and the Collector title',{item:['skin',8],title:'col'}],[75,'the Achiever title and $3,000',{m:3000,title:'ach'}],[100,'a Legendary trophy, $6,000 and 5 Titanium',{m:6000,mat:['titanium',5],trophy:1}],[150,'a Mythical cosmetic set: Cosmic Ball, Prestige aura and Ghost catapult',{item:['skin',9],item2:['trail',7],item3:['ck',5],m:10000,title:'myt',trophy:1}],[200,'the Ball-istic Legend title and $25,000',{m:25000,title:'leg',mat:['electric',10]}]];
+const acPts=()=>ACH.reduce((s,a)=>s+(S.x.ach[a[0]]&&a[7]?ACPT[a[7].r]:0),0);
+const acMeta=a=>a[7]||{c:'beg',r:0,g:'',b:'',p:BN(a[6]),rw:{},s:0};
+function rwText(a){const m=acMeta(a),rw=m.rw||{},t=['$'+a[4],a[5]+' XP'];if(rw.mat)t.push(rw.mat[1]+' '+LMI[rw.mat[0]].name);if(rw.item){const k=rw.item[0],L=k=='skin'?SKINS:COS[k].L;t.push((L[rw.item[1]]||['item'])[0]+' ('+(k=='ck'?'catapult skin':k=='trail'?'trail':k=='lfx'?'launch effect':k=='dfx'?'landing effect':k=='dec'?'decoration':k=='plat'?'platform':'ball skin')+')')}if(rw.title)t.push('title: '+TITLES[rw.title]);return t.join(' + ')}
+function acGive(rw){if(!rw)return;if(rw.mat&&LMI[rw.mat[0]])labAdd(rw.mat[0],rw.mat[1],'Achievement reward');for(const k of['item','item2','item3'])if(rw[k])giveItem(rw[k][0],rw[k][1]);if(rw.title&&TITLES[rw.title]&&!S.x.ti.includes(rw.title))S.x.ti.push(rw.title)}
+let acQ=[];
+function acGrant(a){const id=a[0];if(S.x.ach[id])return;S.x.ach[id]=nowDay();const m=acMeta(a),rw=m.rw||{};S.money+=a[4];S.x.xp+=a[5];S.x.acr.m+=a[4];S.x.acr.x+=a[5];labAdd(labRoll(1),1,'Achievement reward');acGive(rw);S.x.acl.push(id);S.x.acl=S.x.acl.slice(-8);acQ.push(a)}
+function acMile(){const n=Object.keys(S.x.ach).length;for(const[k,txt,rw]of AC_MS){if(n>=k&&!S.x.acm[k]){S.x.acm[k]=nowDay();if(rw.m){S.money+=rw.m;S.x.acr.m+=rw.m}acGive(rw);acPop({ms:1,k,txt})}}}
+function achCheck(){if(!live())return;acs();acQ=[];for(const a of ACH){if(S.x.ach[a[0]])continue;let ok=false;try{ok=!!a[6]()}catch(e){ok=false}if(ok)acGrant(a)}
+ if(acQ.length){const big=acQ.filter(a=>acMeta(a).r>=3),few=acQ.length<=3;if(few)acQ.forEach(a=>acPop({a}));else{acPop({sum:acQ.length,pts:acQ.reduce((s,a)=>s+ACPT[acMeta(a).r],0)});big.slice(0,2).forEach(a=>acPop({a}))}
+  acQ=[]}acMile();addXP(0);ui()}
+// ---- notification popups (small, non-blocking) ----
+function acSound(r){usnd('ach');if(!ac||(S.x&&S.x.mute))return;const seq=r<=1?[[784,0],[988,.09]]:r<=3?[[659,0],[784,.09],[988,.18],[1319,.27]]:[[523,0],[659,.1],[784,.2],[1047,.3],[1319,.42],[1568,.56]];seq.forEach(([f,w])=>beep(f,.2,r>=4?'triangle':'square',w))}
+function acPop(o){let box=$('acn');if(!box){box=document.createElement('div');box.id='acn';document.body.appendChild(box)}
+ let h,r=0;
+ if(o.ms){r=4;h=`<div class="dot ico rr4">${ic('tr_gold')}</div><div class="act"><small style="color:${RARC[4]}">MILESTONE REWARD</small><b>${o.k} achievements!</b><span>You earned ${o.txt}</span></div>`}
+ else if(o.sum){r=2;h=`<div class="dot ico rr2">${ic('h_ach')}</div><div class="act"><small style="color:${RARC[2]}">ACHIEVEMENTS</small><b>${o.sum} achievements unlocked!</b><span>+${o.pts} achievement points. See the Achievements menu.</span></div>`}
+ else{const a=o.a,m=acMeta(a);r=m.r;h=`<div class="dot ico rr${r}">${achIc(a)}</div><div class="act"><small style="color:${RARC[r]}">${RARN[r].toUpperCase()} ACHIEVEMENT</small><b>${a[1]}</b><span>${a[2]}</span><em>${rwText(a)}</em></div>`}
+ const d=document.createElement('div');d.className='acp r'+r+(r>=4?' acfx':'')+(r==5?' acmy':'');d.innerHTML=h;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();acSound(r);if(r>=4)burst(d,r==5?['👑','🌟','✨','💎']:['⭐','✨','🏆'],r==5?22:14);
+ setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},r>=4?6500:4500)}
+// ---- tracking hooks (only real, live play; replays never count) ----
+function acLaunch(){if(!live())return;AC_B0=S.x.st.breaks}
+var AC_B0=0;
+function acShot(w){if(!live())return;const a=acs();a.last.push(w?1:0);a.last=a.last.slice(-10);if(w)a.ms=0;else{a.ms++;a.msb=Math.max(a.msb,a.ms)}const bn=(SXF&&SXF.bn)||0;if(bn>a.bnmax)a.bnmax=bn}
+function acWin(m,L,first,perfect,wc,card,after){if(!live())return;const a=acs(),F=SXF||{},bn=F.bn||0,tries=G.tries||1,w=rec&&rec.w?rec.w.type:'',auto=S.set&&S.set.force=='auto';
+ if(rec&&rec.ev&&rec.ev.some(e=>e[1]=='obstacle'))a.bank++;
+ if(m=='classic'&&first&&tries<=1){a.fa++;a.fac++;a.facb=Math.max(a.facb,a.fac)}else if(m=='classic'&&first)a.fac=0;
+ if(wc.x>=25)a.smax++;
+ if(m=='classic')a.wm[S.map||0]=1;
+ if((S.map||0)==3){a.lowg++;if(wc.x>=25)a.spacefar=1}
+ if(auto){if(w)a.wx[w]=(a.wx[w]||0)+1;if(Math.hypot(cur.wx,cur.wz)>=.8)a.strongw++;if(w=='stormy'&&wc.x>=30)a.stormfar=1}
+ for(let i=1;i<BALLS.length;i++)if(B(i))a.bw[i]=(a.bw[i]||0)+1;
+ if(LC&&LC.key)a.lw[LC.key]=(a.lw[LC.key]||0)+1;
+ if(AB&&AB.used){for(const id in AB.used)if(ABIL.some(x=>x[0]==id))a.abw[id]=(a.abw[id]||0)+1}
+ if(AB&&!AB.any)a.noab++;
+ if(card&&card.r!=null){if(card.r==6){a.sc++;a.scb=Math.max(a.scb,a.sc)}else a.sc=0}
+ if(m=='trick'&&G.plan&&G.plan.type){a.tt[G.plan.type]=1;if(tries<=1)a.nm++}
+ const[lo,hi]=elRange();if(el<=lo+1)a.ang0++;if(el>=hi-1)a.ang1++;
+ if(new Date().getHours()<5)a.night++;
+ if(m=='classic'&&L>=20&&!S.bOn.length&&!S.cOn.length&&!LC)a.basic++;
+ if(tries>=15)a.nev++;
+ if(perfect&&wc.x>=40)a.laser++;
+ if(S.x.st.breaks-AC_B0>=5)a.smash5++;
+ if((G.hoops||0)>=3)a.hoop3++;
+ if(S.cOn.length>=8)a.ps=1;
+ if(after=='ttend'){a.ttc++;const left=G.run?Math.floor(G.run.left):99;if(left<5)a.buzz++}}
+// wrappers
+{const _e=sxEnd;sxEnd=function(w){const on=SXF&&SXF.on;_e(w);if(on)acShot(w)}}
+{const _r=sxRec;sxRec=function(k,v){const X=S.x.sx,r=X&&X.rc[k];_r(k,v);if(k=='dist'&&live()&&r&&Math.round(v*100)/100>r.v)acs().rec++}}
+const acOwn=()=>S.balls.length+S.cats.length+S.skins.length+S.x.ab.length+S.x.trails.length+S.x.lfxs.length+S.x.dfxs.length+S.x.cks.length+S.x.decs.length+S.x.plats.length;
+function acBuyWrap(fn){return function(){const b=acOwn();const r=fn.apply(this,arguments);const d=acOwn()-b;if(d>0&&live()){acs().buys+=d;achCheck()}return r}}
+ACT.buy=acBuyWrap(ACT.buy);ACT.abuy=acBuyWrap(ACT.abuy);
+shop.addEventListener('click',e=>{if(!e.target.dataset||!e.target.dataset.k)return;const b=acOwn();setTimeout(()=>{const d=acOwn()-b;if(d>0&&live()){acs().buys+=d;achCheck()}},0)},true);
+{const lb=LACT.buy;LACT.buy=function(id){const m=LMI[id],K=labK(),b=K.mat[id]||0;lb.apply(this,arguments);if((K.mat[id]||0)>b&&live()){acs().buys++;achCheck()}}}
+setInterval(()=>{if(!document.hidden&&!ghost&&S.x&&S.x.sx&&!home)achCheck()},4000);
+setInterval(()=>{if(!document.hidden&&!ghost&&S.x&&S.x.sx&&home)achCheck()},6000);
+
+// ---- interface ----
+const acName=a=>{const m=acMeta(a);return m.s&&!S.x.ach[a[0]]?'Secret Achievement':a[1]};
+const acDesc=a=>{const m=acMeta(a);return m.s&&!S.x.ach[a[0]]?'Its requirement stays hidden until you unlock it.':a[2]};
+let AF={c:'all',r:-1,s:'all',q:''};
+function acFiltered(){const q=AF.q.trim().toLowerCase(),ci=Object.fromEntries(ACAT.map((c,i)=>[c[0],i]));
+ return ACH.map((a,i)=>[a,i]).filter(([a])=>{const m=acMeta(a),got=!!S.x.ach[a[0]];if(AF.c!='all'&&m.c!=AF.c)return false;if(AF.r>=0&&m.r!=AF.r)return false;if(AF.s=='done'&&!got)return false;if(AF.s=='todo'&&got)return false;if(q&&!(m.s&&!got?'secret achievement':a[1]+' '+a[2]).toLowerCase().includes(q))return false;return true})
+ .sort((x,y)=>ci[acMeta(x[0]).c]-ci[acMeta(y[0]).c]||acMeta(x[0]).r-acMeta(y[0]).r||x[1]-y[1]).map(x=>x[0])}
+function acCard(a){const m=acMeta(a),got=!!S.x.ach[a[0]],hid=m.s&&!got;let p=[0,1];if(!hid){try{p=m.p()}catch(e){}}
+ const rl=`<span class="arl" style="background:${RARC[m.r]}">${RARN[m.r]}</span> <span class="apt">${ACPT[m.r]} pts</span>`,cat=ACAT.find(c=>c[0]==m.c);
+ let d=`${rl}<br>${acDesc(a)}<br>`;
+ if(hid)d+='<small>Reward: ???</small>';
+ else{if(got)d+=`<small>Unlocked ${S.x.ach[a[0]]}</small>`;else{const tot=p[1]>1;d+=(tot?`${bar(p[0],p[1])}<small class="aprg">${acFmt(p[0])} / ${acFmt(p[1])}</small>`:'<small class="aprg">Not yet achieved</small>')}d+=`<br><small>Reward: ${rwText(a)}</small>`}
+ return card(got?achIc(a):hid?'i:u_q':achIc(a),acName(a),d,'',got?'on ac'+m.r:'locked',got?m.r:(hid?0:m.r))}
+const acListHtml=()=>{const L=acFiltered();return L.length?L.map(acCard).join(''):'<p>No achievements match these filters.</p>'};
+function acStatCards(){acs();const n=ACH.filter(a=>S.x.ach[a[0]]).length,tot=ACH.length,pts=acPts(),all=ACH.reduce((s,a)=>s+(a[7]?ACPT[a[7].r]:0),0);
+ const got=ACH.filter(a=>S.x.ach[a[0]]),rare=got.reduce((b,a)=>!b||acMeta(a).r>acMeta(b).r?a:b,null),last=S.x.acl.length?ACH.find(a=>a[0]==S.x.acl[S.x.acl.length-1]):null;
+ return{n,tot,pts,all,rare,last,pct:Math.round(n/tot*1000)/10}}
+function acSummary(){const s=acStatCards(),nx=AC_MS.find(m=>!S.x.acm[m[0]]);
+ return`<h3>Achievements</h3><div class="pills acpills"><span class="pill">${ic('h_ach','sm')} <b>${s.n}</b> / ${s.tot} unlocked (${s.pct}%)</span><span class="pill">${ic('u_xp','sm')} <b>${s.pts}</b> achievement points</span><span class="pill">${ic('u_cash','sm')} Rewards earned: <b>$${sxN(S.x.acr.m)}</b> + ${sxN(S.x.acr.x)} XP</span></div><p><small>Rarest: <b>${s.rare?s.rare[1]+' ('+RARN[acMeta(s.rare).r]+')':'none yet'}</b> | Most recent: <b>${s.last?s.last[1]:'none yet'}</b>${nx?' | Next milestone: '+nx[0]+' achievements ('+nx[1]+')':''}</small></p>`}
+function acTitles(){acs();return`<h3>Player title</h3><div class="pills">${bt('acti:','No title',!S.x.title)}`+S.x.ti.map(t=>bt('acti:'+t,TITLES[t],S.x.title==t)).join('')+`</div>${S.x.ti.length?'':'<small>Earn titles from achievements and milestones.</small>'}`}
+SCR.ach=function(){acs();const s=acStatCards(),cnt=c=>{const L=ACH.filter(a=>c=='all'||acMeta(a).c==c);return L.filter(a=>S.x.ach[a[0]]).length+'/'+L.length};
+ const chip=(t,v,cur,lab,col)=>`<button class="acf${cur?' on':''}" data-a="acf:${t}:${v}"${col?` style="--c:${col}"`:''}>${lab}</button>`;
+ return nav('Achievements','prof')+`<div class="acs"><b class="cu" data-v="${s.n}">${s.n}</b> / ${s.tot} unlocked <b>(${s.pct}%)</b> &nbsp;|&nbsp; <b>${s.pts}</b> / ${s.all} points &nbsp;|&nbsp; Rewards: $${sxN(S.x.acr.m)} + ${sxN(S.x.acr.x)} XP</div>${bar(s.n,s.tot)}
+<div class="actabs">${ACAT.map(c=>chip('c',c[0],AF.c==c[0],ic(c[2],'sm')+' '+c[1]+' <small>'+cnt(c[0])+'</small>')).join('')}</div>
+<div class="actabs">${chip('r',-1,AF.r<0,'Any rarity')}${RARN.map((r,i)=>chip('r',i,AF.r==i,r,RARC[i])).join('')}<span class="acsep"></span>${[['all','All'],['done','Unlocked'],['todo','Locked']].map(x=>chip('s',x[0],AF.s==x[0],x[1])).join('')}<input id="acq" type="search" placeholder="Search achievements" value="${AF.q.replace(/"/g,'&quot;')}"></div>
+<p class="acm"><small>Milestones: ${AC_MS.map(m=>(S.x.acm[m[0]]?'✓ ':'')+m[0]).join(' · ')} achievements (rewards: money, trail, ball, titles, trophies, Mythical cosmetics)</small></p><div class="grid" id="acl">${acListHtml()}</div>`};
+Object.assign(ACT,{acf(t,v){AF[t]=t=='r'?+v:v;redraw()},acti(t){acs();S.x.title=t&&S.x.ti.includes(t)?t:'';save();redraw();if(home)hmDraw(0)}});
+ov.addEventListener('input',e=>{if(e.target&&e.target.id=='acq'){AF.q=e.target.value.slice(0,40);const l=$('acl');if(l)l.innerHTML=acListHtml()}});
+{const p0=SCR.prof;SCR.prof=function(){return p0().replace('<h3>Prestige (optional)</h3>',acSummary()+acTitles()+'<h3>Prestige (optional)</h3>')}}
+{const o0=sxView.over;sxView.over=function(){return o0()+acSummary()}}
+
+
 // ---------- main menu hub ----------
 var hmCat=null,hmOk=false;
 const hmGo=id=>()=>{prC=false;$(id).onclick()};
@@ -2426,7 +2704,7 @@ const HM={
 function hmDailyLeft(){try{dailyCheck();return S.x.daily.list.filter(c=>!c.c).length}catch(e){return 0}}
 function hmDraw(anim){
  const n=$('hNav'),need_=need(S.x.pl),xp=Math.min(100,Math.round(S.x.xp/need_*100));
- $('hPlayer').innerHTML='<div class="hpt"><div class="hav">'+S.x.pl+'</div><div style="flex:1"><b>Player level '+S.x.pl+(S.x.pres?' ★'+S.x.pres:'')+'</b><div class="hxp"><i style="width:'+xp+'%"></i></div><small>'+Math.floor(S.x.xp)+' / '+need_+' XP</small></div></div>'+
+ $('hPlayer').innerHTML='<div class="hpt"><div class="hav">'+S.x.pl+'</div><div style="flex:1"><b>Player level '+S.x.pl+(S.x.pres?' ★'+S.x.pres:'')+(S.x.title&&TITLES[S.x.title]?' · '+TITLES[S.x.title]:'')+'</b><div class="hxp"><i style="width:'+xp+'%"></i></div><small>'+Math.floor(S.x.xp)+' / '+need_+' XP</small></div></div>'+
   '<div class="hrow"><span>'+ic('r_money','sm')+'</span><b>$'+S.money+'</b></div><div class="hrow"><span>'+ic('r_map','sm')+'</span><span>Game level <b>'+S.level+'</b></span></div><div class="hrow pd"><span>'+ic('r_ball','sm')+'</span><span>Ball: <b>'+hmBall()+'</b></span></div><div class="hrow pd"><span>'+ic('r_cparts','sm')+'</span><span>Catapult: <b>'+hmCata()+'</b></span></div>';
  $('hLv').innerHTML=ic('r_lv','sm')+' Level '+S.level;$('hMoney').innerHTML=ic('r_money','sm')+' $'+S.money;
  if(!hmCat){n.className='hp main';n.innerHTML='<h4>MENU</h4>'+Object.entries(HM).map(([k,c])=>'<button class="hcat" data-k="'+k+'" style="--c:'+c[3]+'"><span class="hi">'+ico(c[0])+'</span><span class="ht"><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="hc">›</span></button>').join('')}
