@@ -337,6 +337,41 @@ body.fxoff .dot.ico,body.fxoff .dot.ico::before,body.fxoff .dot.ico::after{anima
 .scpills{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important}
 #hTag .sp{pointer-events:auto;padding:8px 6px;margin:-8px -2px;position:relative}
 
+/* ---- menu overhaul ---- */
+#play{display:none!important}
+#hNav .hcat[data-k=play]{padding:12px 12px;border-width:3px;background:linear-gradient(180deg,#ff6f86,#d6354f);box-shadow:0 5px 0 #6b1426,0 0 22px #ff5d7388;animation:hplay 2.4s ease-in-out infinite}
+#hNav .hcat[data-k=play] b{font-size:1.35em;letter-spacing:.14em}
+@keyframes hplay{50%{box-shadow:0 5px 0 #6b1426,0 0 34px #ff5d73cc}}
+#hNav.main .hcat[data-k=play]{grid-column:1/3}
+#hNav .hsrch{float:right;background:#ffffff22;border:1px solid #ffffff44;color:#fff;border-radius:999px;font-size:12px;padding:1px 10px;cursor:pointer}
+#ov .nav{border-bottom:3px solid var(--c,#8b7dff);flex-wrap:wrap}
+#ov .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px 4px}
+#ov .crumbs .cr{background:#ffffffaa;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font:700 12px "Segoe UI",system-ui,sans-serif;color:var(--ink);cursor:pointer;margin:0;box-shadow:none}
+#ov .crumbs b.cr.cur{background:var(--c);cursor:default}
+#ov .crumbs i{font-style:normal;opacity:.5}
+#ov .mtabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+#ov .mtabs button{border-radius:999px;padding:5px 14px;font-weight:800;margin:0}
+#ov .mtabs button.on{background:var(--c,#ffd23f);outline:3px solid var(--ink)}
+#ov .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#ov .room{display:block;text-align:left;margin:0;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;color:#fff;background:linear-gradient(150deg,var(--c),#241046 130%);box-shadow:0 5px 0 var(--ink);cursor:pointer;font:inherit;position:relative;overflow:hidden;min-height:120px;transition:transform .15s}
+#ov .room:hover{transform:translateY(-3px) rotate(-.4deg)}
+#ov .room .ri{display:block;margin-bottom:4px}
+#ov .room b{display:block;font:900 18px Impact,"Arial Black",sans-serif;letter-spacing:.05em;text-shadow:0 2px 0 #0006}
+#ov .room small{display:block;opacity:.92;margin-top:2px;white-space:normal}
+#ov .room em{display:block;margin-top:6px;font-style:normal;font-weight:800;font-size:12px;background:#0005;border-radius:999px;padding:2px 10px;width:max-content;max-width:100%}
+#ov .room::after{content:"";position:absolute;right:-26px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:#ffffff1c}
+#ov .sbox{display:flex;gap:8px;margin:6px 0 12px}#ov .sbox input{flex:1;font:700 18px "Segoe UI",system-ui,sans-serif;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:#222}
+#ov .sres{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:4px 0;padding:6px 10px;border-radius:12px}#ov .sres small{opacity:.7;margin-left:auto}
+#ov .sres .k{font-size:11px;font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:1px 8px}
+#ov .own{color:#1a8f4d;font-weight:800}#ov .rw{color:#8a5a00;font-weight:800}#ov .pr{font-weight:800}
+body.ts1 #ov,body.ts1 #hNav,body.ts1 #hPlayer,body.ts1 #hDaily{zoom:1.12}
+body.ts2 #ov,body.ts2 #hNav,body.ts2 #hPlayer,body.ts2 #hDaily{zoom:1.28}
+body.hc #ov,body.hc #home{filter:contrast(1.3) saturate(1.1)}body.hc #ov .item{border-width:3px}
+@media(max-width:700px){#ov{inset:44px 2% 8px}#ov .nav button{padding:4px 8px}#ov .rooms{grid-template-columns:1fr 1fr}#ov .room{min-height:100px;padding:9px}}
+#hNav .hsrch{background:#fff;color:#3b2a78;border:2px solid #3b2a78;font-weight:800}
+#hNav .hcat[data-k=play] small,#hNav .hcat[data-k=play] b{color:#fff;text-shadow:0 2px 0 #0005}#hNav .hcat[data-k=play] small{opacity:.95}
+#ov .room .ri{width:60px;height:60px}#ov .room .ri>*{width:60px;height:60px}#ov .room .ri svg{width:100%;height:100%}
+@media(max-width:700px){#hNav.main .hcat b{font-size:clamp(10px,3.3vw,14px);letter-spacing:0}#ov .room .ri,#ov .room .ri>*{width:44px;height:44px}}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
@@ -951,11 +986,11 @@ if(!S[own].includes(n)){if(S.money<list[n][1])return;S.money-=list[n][1];S[own].
 if(sel=='skin')S.skin=n;else{const k=sel=='ball'?'bOn':'cOn';if(S[k].includes(n))S[k]=S[k].filter(x=>x!=n);else{if(sel=='ball'&&(n<4||n==10))S.bOn=S.bOn.filter(x=>x>3&&x!=10);S[k].push(n)}}save();buildCat();reset();drawShop()};
 $('shopBtn').onclick=()=>{if(state=='fly')return;shop.style.display='block';drawShop()};
 $('reset').onclick=()=>reset();$('cam').onclick=()=>over=!over;
-onkeydown=e=>{const k=e.key.toLowerCase();if(e.key=='F3'){e.preventDefault();pdToggle();return}if(k=='z')bspin(-.5);if(k=='x')bspin(.5);if(k=='r')reset();if(k=='h')lvAssist();if(k=='c')over=!over;if(k=='w')angle(2);if(k=='s')angle(-2);if(k=='q')spin(-.5);if(k=='e')spin(.5);if(k=='t')blink();if(k=='f')labUse();if(k>='1'&&k<='3')useAb(+k-1);if(k==' '){e.preventDefault();thrust=true}if(k=='w'||k=='s')$('hint').textContent='Arc angle: '+el+'°'};
+onkeydown=e=>{if(e.target&&e.target.id=='sq')return;const k=e.key.toLowerCase();if(e.key=='F3'){e.preventDefault();pdToggle();return}if(k=='z')bspin(-.5);if(k=='x')bspin(.5);if(k=='r')reset();if(k=='h')lvAssist();if(k=='c')over=!over;if(k=='w')angle(2);if(k=='s')angle(-2);if(k=='q')spin(-.5);if(k=='e')spin(.5);if(k=='t')blink();if(k=='f')labUse();if(k>='1'&&k<='3')useAb(+k-1);if(k==' '){e.preventDefault();thrust=true}if(k=='w'||k=='s')$('hint').textContent='Arc angle: '+el+'°'};
 onkeyup=e=>{if(e.key==' ')thrust=false};
 const c=ren.domElement;
 c.onpointerdown=e=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(labOn)return;if(sxOn){sxDown(e);return}if(state!='aim'||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('ov').hidden)return;if(G.edit){sbxClick(e);return}drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
-c.onpointermove=e=>{if(sxDrag){sxMove(e);return}if(!drag)return;aim.p=Math.max(0,Math.min(1,(e.clientY-drag[1])/(innerHeight*.4)));aim.yaw=Math.max(-.6,Math.min(.6,-(e.clientX-drag[0])*.0018))};
+c.onpointermove=e=>{if(sxDrag){sxMove(e);return}if(!drag)return;aim.p=Math.max(0,Math.min(1,(e.clientY-drag[1])/(innerHeight*.4)));aim.yaw=Math.max(-.6,Math.min(.6,-(e.clientX-drag[0])*.0018*(UIS.sens||1)))};
 c.onpointerup=()=>{if(sxDrag){sxDrag=null;return}if(!drag)return;drag=null;if(aim.p>.04){fly=0;launch()}};
 onresize=()=>{ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
 // ---------- replay ----------
@@ -1865,7 +1900,7 @@ const ICO={trail:'☄️',lfx:'💨',dfx:'🎆',ck:'🎨',dec:'🎈',plat:'🏗�
 function ovShow(n,a,b){OV=[n,a,b];ov.innerHTML=SCR[n](a,b);ov.hidden=false;ov.scrollTop=0}
 function ovHide(){ov.hidden=true;OV=null}
 const redraw=()=>{if(OV){const t=ov.scrollTop;ov.innerHTML=SCR[OV[0]](OV[1],OV[2]);ov.scrollTop=t;ovFx(true)}};
-const nav=(t,back)=>`<div class="nav"><button data-a="close">✕ Close</button>${back?`<button data-a="go:${back}">◀ Back</button>`:''}<h2>${t}</h2></div>`;
+const nav=(t,back)=>navX(t,back);
 const card=(ic0,t,d,btn,cls='',ra)=>`<div class="item ${cls}"><div class="dot${isIc(ic0)?' ico rr'+(ra||0):''}">${ico(ic0)}</div><b>${t}</b><br>${d}${btn?'<br>'+btn:''}</div>`;
 const btC=a=>/^(mode|lvl|claim|buy|special|secret|prest|craft)/.test(a)?'pri':/^(eq|setworld|use)/.test(a)?'go':'',bt=(a,l,dis)=>`<button class="${btC(a)}" data-a="${a}" ${dis?'disabled':''}>${l}</button>`;
 const bar=(v,m)=>`<div class="pbar"><i style="width:${Math.max(0,Math.min(100,v/m*100))}%"></i></div>`;
@@ -2174,7 +2209,7 @@ if(!K.kit){K.kit=1;for(const id of['wood','rubber','iron'])K.mat[id]=(K.mat[id]|
 labOn=true;labSnap=1;LS={a:null,b:null,v:undefined,msg:'Pick materials on the left, then press Craft or Experiment.'};
 try{labHid=scene.children.filter(c=>(c.isPoints||c.isLineSegments)&&c.visible)}catch(e){labHid=[]}
 ovHide();$('home').style.visibility='hidden';$('lab').hidden=false;$('lab').classList.remove('hide');labPvK='';labRefresh()}
-function labExit(toTest){labOn=false;labSnap=1;$('lab').hidden=true;$('home').style.visibility='';for(const c of labHid)c.visible=true;labHid=[];if(!toTest)ovShow('cust')}
+function labExit(toTest){labOn=false;labSnap=1;$('lab').hidden=true;$('home').style.visibility='';for(const c of labHid)c.visible=true;labHid=[];if(!toTest)ovRet('hq')}
 function labCraft(exp){const K=labK(),a=LS.a,b=LS.b;if(!a)return labMsg('Pick a material first.');if(exp&&!b)return labMsg('Experiments need two materials. Pick a second one.');
 const key=LRK(b?[a,b]:[a]),d=LRC[key],have=id=>(K.mat[id]||0)>=1;
 if(!have(a)||(b&&!have(b)))return labMsg('You do not have enough of those materials. Buy or find more!');
@@ -2398,7 +2433,7 @@ for(const c of $('sxP').querySelectorAll('canvas[data-c]')){const g=c.getContext
 function sxEnter(){if(!sxBuilt)guard('stats',sxBuild);if(!sxG)return;sxOn=true;labSnap=1;sxT0=performance.now();sxLast=0;sxFin=0;sxYaw=0;sxAuto=1;sxTab='over';sxSesI=-1;sxPvK='';sxSelK=sxBest();sxBA=sxBB='';
 try{sxHid=scene.children.filter(c=>(c.isPoints||c.isLineSegments)&&c.visible)}catch(e){sxHid=[]}
 ovHide();$('home').style.visibility='hidden';$('sx').hidden=false;$('sx').classList.remove('hide');sxTrophies();sxRing();sxPreview();sxDraw(0);sxView_()}
-function sxExit(keep){sxOn=false;labSnap=1;$('sx').hidden=true;$('home').style.visibility='';for(const c of sxHid)c.visible=true;sxHid=[];if(!keep)ovShow('prof')}
+function sxExit(keep){sxOn=false;labSnap=1;$('sx').hidden=true;$('home').style.visibility='';for(const c of sxHid)c.visible=true;sxHid=[];if(!keep)ovRet('hq')}
 const SXACT={tab(t){$("sx").classList.remove("hide");sxTab=t;sxView_();$('sxP').scrollTop=0},ball(k){sxSelK=k;sxPreview();sxView_()},world(i){sxWorld=+i;sxView_()},ses(i){sxSesI=+i;sxView_()},look(d){sxAuto=0;sxYaw+=+d*.6;sxView_()},auto(){sxAuto=sxAuto?0:1;sxView_()},
 eye(){$('sx').classList.toggle('hide')},exit(){sxExit()},rep(i){const g=GAL[+i];if(!g)return;sxExit(1);playSaved(g)}};
 $('sx').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-x]');if(!b)return;const s=b.dataset.x,i=s.indexOf(':'),a=i<0?s:s.slice(0,i),x=i<0?undefined:s.slice(i+1);if(SXACT[a])SXACT[a](x)};
@@ -2740,33 +2775,14 @@ const hmGo=id=>()=>{prC=false;$(id).onclick()};
 const hmWorld=()=>Math.max(0,WORLDS.indexOf(S.map||0));
 const hmBall=()=>{try{const l=S.x.lab.eq;if(l&&LRC[l])return LRC[l].name;return S.skin&&SKINS[S.skin]?SKINS[S.skin][0]:'Wooden ball'}catch(e){return'Wooden ball'}};
 const hmCata=()=>{try{return CSK[S.x.ck][0]}catch(e){return'Classic wood'}};
-const HM={
- play:['▶','PLAY','Start your next shot','#ff5d73',[
-  ['▶','Continue game',()=>$('play').click(),()=>'Classic, level '+S.level],
-  ['i:h_modes','Game modes',hmGo('bModes'),()=>MODES.length+' ways to play'],
-  ['i:h_maps','World map',hmGo('mapsBtn'),()=>unlocked()+' of '+WORLDS.length+' worlds open'],
-  ['i:h_chal','Challenges',()=>{prC=false;ovShow('levels',hmWorld())},()=>'Trick shots and secret levels']]],
- prog:['i:h_prog','PROGRESSION','Your career so far','#7dffb0',[
-  ['i:h_prof','Player profile',hmGo('bProf'),()=>'Level '+S.x.pl+', rank and gallery'],
-  ['i:h_stats','Statistics room',()=>{prC=false;sxEnter()},()=>'Records, charts, history'],
-  ['i:h_ach','Achievements',hmGo('bAch'),()=>Object.keys(S.x.ach).length+' unlocked'],
-  ['i:h_troph','Trophy room',hmGo('bTroph'),()=>'Medals and trophies']]],
- cust:['i:h_cust','CUSTOMIZATION','Make it yours','#6ec6ff',[
-  ['i:h_coll','Ball collection',hmGo('bColl'),()=>'Collections and cosmetics'],
-  ['i:h_lab','Ball lab',()=>{prC=false;labEnter()},()=>Object.keys(S.x.lab.own).length+' lab balls owned'],
-  ['i:h_work','Catapult workshop',()=>{$('homeShop').onclick();const t=[...shop.querySelectorAll('h3')].find(x=>/Catapult/.test(x.textContent));if(t)t.scrollIntoView()},()=>S.cOn.length+' add-ons fitted'],
-  ['i:h_custom','Customize',hmGo('bCust'),()=>'Loadout, skins, trails, platforms']]],
- ext:['i:hc_extras','EXTRAS','Daily goodies and options','#ffd23f',[
-  ['i:h_daily','Daily challenges',hmGo('bDaily'),()=>hmDailyLeft()+' left to claim'],
-  ['i:h_shop','Shop',()=>$('homeShop').onclick(),()=>'$'+S.money+' to spend'],
-  ['i:h_set','Settings',hmGo('bSet'),()=>'Sound, graphics, new game']]]};
+const HM={};
 function hmDailyLeft(){try{dailyCheck();return S.x.daily.list.filter(c=>!c.c).length}catch(e){return 0}}
 function hmDraw(anim){
  const n=$('hNav'),need_=need(S.x.pl),xp=Math.min(100,Math.round(S.x.xp/need_*100));
  $('hPlayer').innerHTML='<div class="hpt"><div class="hav">'+S.x.pl+'</div><div style="flex:1"><b>Player level '+S.x.pl+(S.x.title&&TITLES[S.x.title]?' · '+TITLES[S.x.title]:'')+'</b><div class="hxp"><i style="width:'+xp+'%"></i></div><small>'+Math.floor(S.x.xp)+' / '+need_+' XP</small></div></div>'+
   '<div class="hrow"><span>'+ic('r_money','sm')+'</span><b>$'+S.money+'</b></div><div class="hrow"><span>'+ic('r_map','sm')+'</span><span>Game level <b>'+S.level+'</b></span></div><div class="hrow pd"><span>'+ic('r_ball','sm')+'</span><span>Ball: <b>'+hmBall()+'</b></span></div><div class="hrow pd"><span>'+ic('r_cparts','sm')+'</span><span>Catapult: <b>'+hmCata()+'</b></span></div>';
  $('hLv').innerHTML=ic('r_lv','sm')+' Level '+S.level;$('hMoney').innerHTML=ic('r_money','sm')+' $'+S.money;
- if(!hmCat){n.className='hp main';n.innerHTML='<h4>MENU</h4>'+Object.entries(HM).map(([k,c])=>'<button class="hcat" data-k="'+k+'" style="--c:'+c[3]+'"><span class="hi">'+ico(c[0])+'</span><span class="ht"><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="hc">›</span></button>').join('')}
+ if(!hmCat){n.className='hp main';n.innerHTML='<h4>MENU <button class="hsrch" data-k2="1">🔍 Search</button></h4>'+Object.entries(HM).map(([k,c])=>'<button class="hcat" data-k="'+k+'" style="--c:'+c[3]+'"><span class="hi">'+ico(c[0])+'</span><span class="ht"><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="hc">›</span></button>').join('')}
  else{const c=HM[hmCat];n.className='hp';n.innerHTML='<div class="hsh"><button class="hback" data-k="">◀ Menu</button><h4 style="margin:0">'+c[1]+'</h4></div>'+c[4].map((o,i)=>'<button class="hopt" data-o="'+i+'" style="--c:'+c[3]+'"><span class="hi">'+ico(o[0])+'</span><span class="ht"><b>'+o[1]+'</b><small>'+o[3]()+'</small></span></button>').join('')}
  if(anim){n.classList.remove('anim');void n.offsetWidth;n.classList.add('anim')}
  hmRes();hmDaily()}
@@ -2784,7 +2800,7 @@ function hmDaily(){
  if(!c){$('hDaily').innerHTML='';return}
  const done=c.p>=c.g,st=c.c?'Claimed ✓':done?'Ready to claim!':'In progress';
  $('hDaily').innerHTML='<h4>'+ic('h_daily','sm')+' TODAY\'S CHALLENGE</h4><div class="hdq"><b>'+c.t+'</b><div class="hxp"><i style="width:'+Math.min(100,c.p/c.g*100)+'%"></i></div><span>'+c.p+' / '+c.g+' · <span class="st">'+st+'</span></span><span class="rw">Reward: $'+c.m+' + '+c.x+' XP'+(c.sp?' + special item':'')+'</span><button class="hmini" data-d="1">View full challenge</button></div>'}
-$('hNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('k' in b.dataset){hmCat=b.dataset.k||null;hmDraw(1);return}if(b.dataset.o!==undefined)HM[hmCat][4][+b.dataset.o][2]()};
+$('hNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('k2' in b.dataset){prC=false;ovShow('srch');return}if(b.dataset.k&&HM[b.dataset.k]){prC=false;HM[b.dataset.k][4]()}};
 $('hDaily').onclick=e=>{if(e.target.dataset.d){prC=false;ovShow('daily')}};
 {const o=ovHide;ovHide=function(){o();if(home&&hmOk)hmDraw(0)}}
 hmOk=true;if(home)hmDraw(0);
@@ -3241,7 +3257,7 @@ SCR.room=function(id){id=id||scUI.room;if(!SCRM[id])id='vault';const R=SCRM[id],
  if(!s.v[id])return nav('Locked')+'<p>This place is closed to you.</p>';
  const hs=(SCHS[id]||[]).filter(h=>!h[6]||h[6]()),b=`<div class="scscene" style="--bg:${R[2]};--ac:${R[3]}">${scArt(id)}`+hs.map(h=>`<button class="hs${h[4]?' dim':''}" style="left:${h[1]/3.2}%;top:${h[2]/1.8}%" data-a="schs:${id}:${h[0]}" aria-label="">${h[3]}</button>`).join('')+'</div>';
  const code=(R[4]&&SCCD.WOODEN12)?'':'';
- let h=`<div class="nav"><button data-a="close">✕ Close</button><button data-a="go:scbook">${ic('u_sec','sm')} Secrets</button><h2>${R[0]}</h2></div>`+b+`<p class="scmsg">${scUI.msg||({vault:'A round door, a humming machine and a poster with tally marks.',basement:'Cold air. A lantern sways though nothing moves it.',workshop:'Warm. Smells of oil.',golden:'Everything glitters. Nothing feels cheap.',forbidden:'A place that was shut for a reason.',master:'The stars are painted on the inside of a dome. Six pedestals wait.',ulab:'Green light, and something bubbling.',factory:'Dust, rust and the shape of a catapult in the shadows.',testing:'A clean room that smells like thunder.',dev:'Glowing monitors, a warm mug and a lot of lint.',ancient:''}[id]||'')}</p>`;
+ let h=`${navX(R[0])}`+b+`<p class="scmsg">${scUI.msg||({vault:'A round door, a humming machine and a poster with tally marks.',basement:'Cold air. A lantern sways though nothing moves it.',workshop:'Warm. Smells of oil.',golden:'Everything glitters. Nothing feels cheap.',forbidden:'A place that was shut for a reason.',master:'The stars are painted on the inside of a dome. Six pedestals wait.',ulab:'Green light, and something bubbling.',factory:'Dust, rust and the shape of a catapult in the shadows.',testing:'A clean room that smells like thunder.',dev:'Glowing monitors, a warm mug and a lot of lint.',ancient:''}[id]||'')}</p>`;
  h+=scPanel(id,R)+scCharBox(R)+scShelf(id);
  if(!scUI.panel&&(id=='vault'||id=='basement'||id=='dev'))h+='<p><small>'+bt('scpanel:code','Open the terminal')+'</small></p>';
  if(id=='ancient'&&typeof scAncientExtra=='function')h+=scAncientExtra();
@@ -3538,7 +3554,6 @@ Object.assign(ACT,{scbt(t){scTab=t;if(OV&&OV[0]=='scbook')redraw()}});
 {const o0=sxView.over;sxView.over=function(){return o0()+scSummary()}}
 function scSummary(){const s=scs();return`<h4>Secrets</h4><div class="g2"><div class="st"><span>Secrets discovered</span><b>${scPct()}% (${scFound()}/${scN()})</b></div><div class="st"><span>Vaults unlocked</span><b>${scVaults()}/6</b></div><div class="st"><span>Codes</span><b>${Object.keys(s.c).length}/${Object.keys(SCCD).length}</b></div><div class="st"><span>Collectibles</span><b>${Object.keys(s.k).length}/${SCCOLN.length}</b></div></div>`}
 {const g0=sxProg;sxProg=function(){const r=g0(),s=scs();return r.concat([['Secrets discovered',scFound(),scN(),scFound()+'/'+scN()+' ('+scPct()+'%)'],['The Forgotten Launcher',scStage()[0],6,scStage()[1]]])}}
-HM.prog[4].push(['i:u_sec','Secrets',()=>{prC=false;ovShow('scbook')},()=>scPct()+'% discovered']);
 {const l0=SCR.levels;SCR.levels=function(i){let h=l0.call(this,i);const s=scs(),L=SCGEN.filter(k=>s.qd[k]||s.q[k]);if(L.length)h+='<h3>Hidden challenges</h3><div class="grid">'+L.map(k=>card(s.q[k]?'i:fl_ach':'i:u_sq',SCQ[k].n,SCQ[k].d,bt('scplay:'+k,s.q[k]?'Again':'Attempt'),s.q[k]?'on':'',3)).join('')+'</div>';return h}}
 // hidden symbols placed in menu screens
 {const spots=[['cust','cust','◈'],['troph','troph','✦'],['prof','prof','·'],['ach','ach','◇'],['daily','daily','◈'],['modes','modes','✧'],['worlds','worlds','◈'],['coll','coll','·'],['set','set','♪'],['levels','levels','◇'],['labbook','lab','◍']];
@@ -3636,4 +3651,199 @@ fixSave();
   if(Q.lab&&Q.lab.up&&typeof Q.lab.up=='object')for(const k in Q.lab.up)if(k[0]=='x'&&LRC[k]&&S.x.lab.own[k]&&!S.x.lab.up[k]&&Q.lab.up[k]&&typeof Q.lab.up[k]=='object')S.x.lab.up[k]=Q.lab.up[k]}}
 scFix();scReady=1;
 labRecalc();if(S.x.lab.eq&&LRC[S.x.lab.eq]&&LRC[S.x.lab.eq].x)guard('scload',buildBall);
+// ===================== MENU OVERHAUL =====================
+var NS=[],NAVB=0,CURT='',NSK=null,SQ_='',SIX=[];
+const CATC={mplay:'#ff5d73',modes:'#ff5d73',worlds:'#ff5d73',levels:'#ff5d73',daily:'#ff5d73',career:'#4fd88a',collect:'#4aa8ff',coll:'#4aa8ff',cust:'#4aa8ff',load:'#4aa8ff',hq:'#b58cff',prof:'#b58cff',ach:'#b58cff',troph:'#b58cff',work:'#b58cff',chal:'#ff9f1c',shopx:'#ffd23f',secm:'#38d6b8',scbook:'#38d6b8',sct:'#38d6b8',room:'#38d6b8',setm:'#9aa7c7',set:'#9aa7c7',srch:'#e8e8ff'};
+const mEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function navX(t,back){CURT=t;const c=CATC[OV&&OV[0]]||'#8b7dff',cr=['<button class="cr" data-a="close">🏠 Home</button>'];
+ NS.forEach((s,i)=>cr.push('<button class="cr" data-a="crumb:'+i+'">'+mEsc(s.t||s.n)+'</button>'));cr.push('<b class="cr cur">'+t+'</b>');
+ return '<div class="nav" style="--c:'+c+'"><button data-a="back">◀ '+(NS.length?'Back':'Menu')+'</button><button data-a="srch">🔍 Search</button><button data-a="close">✕ Close</button><h2>'+t+'</h2></div><div class="crumbs" style="--c:'+c+'">'+cr.join('<i>›</i>')+'</div>'}
+{const o=ovShow;ovShow=function(n,a,b){
+ if(NAVB)NAVB=0;
+ else if(OV&&!ov.hidden){if(!(OV[0]==n&&OV[1]==a&&OV[2]==b)){NS.push({n:OV[0],a:OV[1],b:OV[2],t:CURT});if(NS.length>14)NS.shift()}}
+ else NS=[];
+ o(n,a,b);if(n=='srch')setTimeout(()=>{const q=$('sq');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},40)}}
+{const o=ovHide;ovHide=function(){NS=[];CURT='';o()}}
+function keepNav(){NSK={st:NS.slice(),cur:OV?[OV[0],OV[1],OV[2]]:null,t:CURT}}
+function ovRet(fb){const k=NSK;NSK=null;if(k&&k.cur){NS=k.st;CURT=k.t;NAVB=1;ovShow(k.cur[0],k.cur[1],k.cur[2])}else if(fb)ovShow(fb)}
+const mtabs=(tabs,cur)=>'<div class="mtabs" style="--c:'+(CATC[OV&&OV[0]]||'#ffd23f')+'">'+tabs.map(t=>`<button class="${t[0]==cur?'on':''}" data-a="mtab:${t[0]}">${t[1]}</button>`).join('')+'</div>';
+const mgrid=a=>'<div class="grid">'+a.join('')+'</div>';
+const mrar=p=>{const r=RAR[rarOf(Math.max(0,p))];return`<small style="color:${r[1]};font-weight:800">${r[0]}</small>`};
+const stg_=L=>{try{return STG[stageOf(L)][1]}catch(e){return''}};
+const secs_=n=>n?(n<60?n.toFixed(1)+' s':Math.floor(n/60)+':'+String(Math.round(n%60)).padStart(2,'0')):'–';
+Object.assign(ACT,{
+ back(){if(NS.length){const s=NS.pop();NAVB=1;ovShow(s.n,s.a,s.b)}else ovHide()},
+ crumb(i){i=+i;const s=NS[i];if(!s)return;NS=NS.slice(0,i);NAVB=1;ovShow(s.n,s.a,s.b)},
+ mtab(t){if(OV){OV[1]=t;redraw();ov.scrollTop=0}},
+ srch(){ovShow('srch')},
+ mcont(){ovHide();$('play').click()},
+ lab(){keepNav();labEnter()},sx(){keepNav();sxEnter()},
+ shp(t){ovShow('shopx',t)},
+ shpv(){keepNav();NSK.shop=1;ovHide();shop.style.display='block';drawShop()},
+ scb(t){scTab=t;ovShow('scbook')},
+ achsec(){AF.c='sec';AF.r=-1;AF.s='all';AF.q='';ovShow('ach')},
+ stog(sel,i){i=+i;const own=sel=='ball'?'balls':'cats',k=sel=='ball'?'bOn':'cOn';if(!S[own].includes(i))return;if(S[k].includes(i))S[k]=S[k].filter(x=>x!=i);else{if(sel=='ball'&&(i<4||i==10))S.bOn=S.bOn.filter(x=>x>3&&x!=10);S[k].push(i)}save();buildCat();reset();redraw()},
+ cskin(i){i=+i;if(!S.skins.includes(i))return;S.skin=i;save();buildCat();reset();redraw()},
+ sbuy(sel,i){i=+i;const own={ball:'balls',cat:'cats',skin:'skins'}[sel],list={ball:BALLS,cat:CATS,skin:SKINS}[sel];if(!list[i]||S[own].includes(i)||list[i][1]<0||S.money<list[i][1])return;S.money-=list[i][1];S[own].push(i);beep(880,.15);if(sel=='skin'){S.skin=i;save();buildCat();reset();ui();redraw()}else{save();ACT.stog(sel,i);ui()}},
+ gfx(k){$('gset').onclick({target:{dataset:{k}}});redraw()},
+ wx(k){$('set').onclick({target:{dataset:{k}}});redraw()},
+ sens(){const a=[.6,.8,1,1.25,1.5],i=a.indexOf(UIS.sens||1);UIS.sens=a[(i+1)%a.length];uiSave();redraw()},
+ ts(){UIS.ts=((UIS.ts||0)+1)%3;uiSave();uiA11y();redraw()},
+ hc(){UIS.hc=UIS.hc?0:1;uiSave();uiA11y();redraw()},
+ camt(){over=!over;redraw()},
+ pdv(){pdToggle();redraw()},
+ steady(){S.gfx.shake=0;over=true;save();redraw()},
+ sgo(i){const r=SIX[+i];if(r)r.f()}});
+function uiA11y(){const b=document.body.classList;b.toggle('ts1',UIS.ts==1);b.toggle('ts2',UIS.ts==2);b.toggle('hc',!!UIS.hc)}
+// ---------- Play ----------
+SCR.mplay=function(){const un=unlocked(),nx=un<WORLDS.length?'Next world opens at level '+(un*10+1):'Every world is open',w=hmWorld();
+ return nav('Play')+mgrid([
+  card('i:hc_play','Continue game','Classic mode, level '+S.level+' ('+stg_(S.level)+').',bt('mcont','Continue'),'rdy'),
+  card('i:h_chal','Level selection','Pick any level you have reached in '+MAPS[WORLDS[w]][0].replace(' (low gravity)','')+'.',bt('levels:'+w,'Choose level')),
+  card('i:h_modes','Game modes',MODES.length+' modes: '+MODES.map(m=>m[1]).join(', ')+'.<br><small>All modes are unlocked.</small>',bt('go:modes','Open')),
+  card('i:h_maps','World map',un+' of '+WORLDS.length+' worlds open.<br><small>'+nx+'.</small>',bt('go:worlds','Open')),
+  card('i:mo_endless','Endless mode','The cup keeps moving farther. Three lives.',bt('mode:endless','Start')),
+  card('i:mo_sandbox','Custom levels','Build, save and test your own levels in the sandbox.',bt('mode:sandbox','Open builder')),
+  card('i:h_daily','Daily challenges',hmDailyLeft()+' left to claim today.',bt('go:daily','Open'))])};
+// ---------- Career ----------
+SCR.career=function(tab){tab=tab||'over';const L=S.level,un=unlocked(),w=Math.min(5,Math.floor((L-1)/10)),st=S.x.st,b=S.x.best,done=n=>S.x.done[n]||n<S.level,nd=need(S.x.pl);
+ let h=nav('Career')+mtabs([['over','Overview'],['worlds','Worlds'],['ranks','Ranks and levels'],['best','Personal bests'],['mile','Milestones']],tab);
+ if(tab=='over'){h+=mgrid([
+  card('i:r_lv','Current level','<b>Level '+L+'</b> · '+stg_(L)+'<br>'+bar((L-1)%10,10)+'World '+(w+1)+': '+MAPS[WORLDS[w]][0].replace(' (low gravity)','')+' ('+((L-1)%10)+'/10)','', 'on'),
+  card('i:h_prog','Level progression','Levels cleared: <b>'+Math.max(0,L-1)+'</b><br>'+(un<WORLDS.length?'Next world opens at level '+(un*10+1)+'.':'All worlds open.'),bt('levels:'+hmWorld(),'Level list')),
+  card('i:u_xp','Player level '+S.x.pl,bar(S.x.xp,nd)+Math.floor(S.x.xp)+' / '+nd+' XP',bt('go:prof','Player profile')),
+  card('i:u_shots','Shots and wins',st.shots+' shots fired, '+st.wins+' cups sunk.<br>Best streak: '+st.bestStreak)])}
+ else if(tab=='worlds'){h+=mgrid(WORLDS.map((wm,i)=>{const ok=i<un,dn=[...Array(10)].filter((_,j)=>done(i*10+j+1)).length,r=rkWorld(i);
+  return card('i:w'+i,MAPS[wm][0].replace(' (low gravity)',''),ok?bar(dn,10)+'Cleared '+dn+'/10'+(S.x.med['w'+i]?' 🥇':'')+'<br><small>S: '+r.S+' · A: '+r.A+' · Avg '+(r.avg===undefined?'–':RK[r.avg])+'</small>':'<small>Reach level '+(i*10+1)+' to unlock</small>',ok?bt('levels:'+i,'Levels'):'🔒',ok?(dn==10?'on':''):'locked')}))}
+ else if(tab=='ranks'){const c=rkCounts(),rec=[];for(let n=Math.max(1,L-16);n<L;n++){const r=S.x.rk.b['c'+n];rec.push(`<span class="pill">Lv ${n}: <b>${r===undefined?'–':RK[r]}</b></span>`)}
+  h+=mgrid([card('i:rk_S','Rank history',c.done+' levels ranked<br>S ranks: <b>'+c.S+'</b> · A ranks: <b>'+c.A+'</b> · A or better: <b>'+c.SA+'</b>',bt('sx','Statistics Room')),card('i:u_done','Completed levels','<b>'+Math.max(0,L-1)+'</b> levels cleared in total.')])+'<h3>Recent levels</h3><div class="pills">'+(rec.join('')||'<small>Clear a level to start your history.</small>')+'</div>'}
+ else if(tab=='best'){h+=mgrid([
+  card('i:u_trick','Trick shot best','Best trick score: <b>'+(b.trick||'–')+'</b>'),card('i:u_targets','Target practice best','Best score: <b>'+(b.tp||'–')+'</b>'),
+  card('i:mo_endless','Endless best','Furthest round: <b>'+(b.endless||'–')+'</b>'),card('i:mo_time','Time trial best','Fastest clear: <b>'+secs_(b.tt)+'</b>'),
+  card('i:u_long','Longest shot','<b>'+(st.maxd?Math.round(st.maxd)+' m':'–')+'</b>'),card('i:u_streak','Best streak','<b>'+st.bestStreak+'</b> in a row'),
+  card('i:u_perf','Perfect shots','<b>'+st.perfect+'</b> perfect shots'),card('i:u_smashed','Holes in one','<b>'+st.hio+'</b>')])}
+ else{const m=Object.keys(S.x.med).length;h+='<p>Career milestones: player-level rewards and world medals.</p>'+mgrid(Object.keys(PLREW).map(Number).sort((a,b)=>a-b).map(l=>{const ok=S.x.pl>=l;return card(ok?'i:u_done':'i:u_lock','Player level '+l,PLREW[l][2],'<small>'+(ok?'Reached':'Reach player level '+l)+'</small>',ok?'on':'locked')}))+'<h3>World medals</h3>'+mgrid(WORLDS.map((wm,i)=>card(S.x.med['w'+i]?'i:w'+i:'i:u_lock','World '+(i+1)+' complete',MAPS[wm][0].replace(' (low gravity)',''),'<small>'+(S.x.med['w'+i]?'Earned 🥇':'Not yet')+'</small>',S.x.med['w'+i]?'on':'locked')))+'<p><small>'+m+' medals earned in total.</small></p>'}
+ return h};
+
+// ---------- Collection ----------
+const partList=(sel,t)=>{const L=sel=='ball'?BALLS:CATS,own=sel=='ball'?S.balls:S.cats,on=sel=='ball'?S.bOn:S.cOn,pre=sel=='ball'?'b':'c',a=[],lk=[];
+ L.forEach((it,i)=>{if(!i)return;if(own.includes(i)){const f=on.includes(i);a.push(card('i:'+pre+i,it[0],(sel=='ball'?it[5]:it[4]||'')+'<br>'+mrar(it[1]),bt('stog:'+sel+':'+i,f?'Fitted ✓ (remove)':'Fit it'),f?'on':'',rarP(it[1])))}else if(it[1]>=0)lk.push(card('i:u_lock',it[0],'Locked · $'+it[1]+' in the Shop<br>'+mrar(it[1]),'','locked'))});
+ return`<h3>${t} · owned ${a.length}</h3>`+(a.length?mgrid(a):'<p><small>None owned yet.</small></p>')+(lk.length?`<h3>${t} · locked ${lk.length}</h3>`+mgrid(lk):'')};
+function colSec(k,t){const c=COS[k],a=[],lk=[];c.L.forEach((it,i)=>{const o=S.x[c.own].includes(i),on=S.x[c.sel]==i,d=k=='plat'?it[3]:k=='ck'?`<span style="color:${it[2]}">■■■</span>`:'Cosmetic only.';
+ if(o)a.push(card('i:'+CK[k]+i,it[0],d+'<br>'+mrar(it[1]),bt('eq:'+k+':'+i,on?'Equipped':k=='plat'?'Use':'Equip',on),on?'on':'',rarP(it[1])));else if(it[1]>=0)lk.push(card('i:u_lock',it[0],'Locked · $'+it[1]+' in the Shop','','locked'))});
+ return`<h3>${t} · owned ${a.length}</h3>`+mgrid(a)+(lk.length?`<details><summary>Locked (${lk.length})</summary>`+mgrid(lk)+'</details>':'')}
+const rewItems=()=>{const r=[];for(const k in COS){const c=COS[k];c.L.forEach((it,i)=>{if(i&&it[1]<0&&S.x[c.own].includes(i))r.push(card('i:'+CK[k]+i,it[0],c.t+'<br><small>Reward item</small>','','on',5))})}SKINS.forEach((it,i)=>{if(i&&(it[1]<0||it[1]>=999999)&&S.skins.includes(i))r.push(card('i:s'+i,it[0],'Ball skin<br><small>Reward item</small>','','on',5))});return r};
+SCR.collect=function(tab){tab=tab||'balls';let h=nav('Collection')+mtabs([['balls','Balls'],['cust','Ball customization'],['cat','Catapults'],['other','Other collectibles']],tab);
+ if(tab=='balls'){h+=partList('ball','Ball parts')+'<h3>Ball collection</h3>'+mgrid([card('i:h_lab','Ball Lab balls','You own <b>'+Object.keys(S.x.lab.own).length+'</b> crafted balls.<br>Equipped: '+hmBall(),bt('lab','Open Ball Lab'))])
+  +'<h3>Ball skins</h3>'+mgrid(SKINS.map((it,i)=>{if(S.skins.includes(i))return card('i:s'+i,it[0],mrar(it[1]),bt('cskin:'+i,S.skin==i?'Equipped':'Equip',S.skin==i),S.skin==i?'on':'',rarP(it[1]));return it[1]>=0&&it[1]<999999?card('i:u_lock',it[0],'Locked · $'+it[1]+' in the Shop','','locked'):''}).filter(Boolean))+'<p>'+bt('shp:cosm','Open the Shop')+'</p>'}
+ else if(tab=='cust'){const mat=S.x.lab.mat||{},tot=Object.values(mat).reduce((a,b)=>a+b,0);h+=colSec('trail','Trails')+colSec('lfx','Launch effects')+colSec('dfx','Landing effects')+'<h3>Materials</h3>'+mgrid([card('i:r_mat','Lab materials','You hold <b>'+tot+'</b> materials of '+Object.keys(mat).filter(k=>mat[k]>0).length+' kinds. Use them to craft balls.',bt('lab','Open Ball Lab'))])+colSec('dec','Accessories and decorations')}
+ else if(tab=='cat'){h+='<h3>Owned setup</h3>'+mgrid([card('i:h_work','Catapult','Skin: <b>'+hmCata()+'</b><br>Platform: <b>'+PLATS[S.x.plat||0][0]+'</b><br>Upgrades fitted: <b>'+S.cOn.length+'</b>',bt('go:work','Catapult Workshop'),'on')])+colSec('ck','Catapult skins')+partList('cat','Catapult upgrades')+colSec('plat','Custom catapults: launch platforms')+'<p>'+bt('go:load','Loadout and abilities')+'</p>'}
+ else{const ti=S.x.ti||[],rew=rewItems(),sc=scs(),kc=Object.keys(sc.k||{}).length,rare=[];
+  for(const k in COS){const c=COS[k];c.L.forEach((it,i)=>{if(i&&it[1]>=400&&S.x[c.own].includes(i))rare.push(card('i:'+CK[k]+i,it[0],c.t,'','on',rarP(it[1])))})}
+  h+='<h3>Player titles</h3>'+(ti.length?'<div class="pills">'+ti.map(t=>`<button class="pill" data-a="acti:${t}" style="${S.x.title==t?'outline:3px solid #ffd23f':''}">${TITLES[t]||t}</button>`).join('')+'</div>':'<p><small>Titles are earned from achievements.</small></p>')
+  +'<h3>Cosmetics</h3>'+mgrid([card('i:h_custom','Cosmetic items','Trails, effects, skins and decorations you own: <b>'+(S.x.trails.length+S.x.lfxs.length+S.x.dfxs.length+S.x.decs.length+S.x.cks.length+S.skins.length-6)+'</b>',bt('mtab:cust','Ball customization'))])
+  +'<h3>Special items</h3>'+(rew.length?mgrid(rew):'<p><small>Reward-only items you earn will be listed here.</small></p>')
+  +'<h3>Rare collectibles</h3>'+(rare.length||kc?mgrid(rare):'<p><small>Rare finds appear here once you own them.</small></p>')+(kc?'<p>Hidden collectibles found: <b>'+kc+'</b> '+bt('scb:items','Secrets Book')+'</p>':'')+'<p>'+bt('go:coll','Collection Museum')+'</p>'}
+ return h};
+// ---------- Headquarters ----------
+SCR.hq=function(){const rooms=[
+ ['Ball Lab','i:h_lab','#2bb5c9','Craft, upgrade and test your balls.',Object.keys(S.x.lab.own).length+' lab balls','lab'],
+ ['Statistics Room','i:h_stats','#3d7be0','Records, charts and your full history.',S.x.st.shots+' shots tracked','sx'],
+ ['Trophy Room','i:h_troph','#e0a21b','Medals, trophies and rare items.',Object.keys(S.x.med).length+' medals','go:troph'],
+ ['Catapult Workshop','i:h_work','#d9742a','Your catapult, parts and platform.',S.cOn.length+' upgrades fitted','go:work'],
+ ['Player Profile','i:h_prof','#8a5cf0','Level, titles, rank and gallery.','Level '+S.x.pl,'go:prof'],
+ ['Achievement Room','i:h_ach','#e0487e','Every achievement and its progress.',Object.keys(S.x.ach).length+' unlocked','go:ach'],
+ ['Secrets Room','i:u_secret','#1fa88f','A book of everything you have found so far.',scPct()+'% discovered','go:secm'],
+ ['Collection Museum','i:h_coll','#5a8f3a','Everything in the game on display.',(S.balls.length+S.cats.length+S.skins.length-3)+' parts owned','go:coll']];
+ return nav('Headquarters')+'<p>Pick a room.</p><div class="rooms">'+rooms.map(r=>`<button class="room" data-a="${r[5]}" style="--c:${r[2]}"><span class="ri">${ic(r[1].slice(2),'')}</span><b>${r[0]}</b><small>${r[3]}</small><em>${r[4]}</em></button>`).join('')+'</div>'};
+SCR.work=function(){const fit=CATS.map((c,i)=>i&&S.cats.includes(i)?card('i:c'+i,c[0],c[4]||'',bt('stog:cat:'+i,S.cOn.includes(i)?'Fitted ✓ (remove)':'Fit it'),S.cOn.includes(i)?'on':'',rarP(c[1])):'').filter(Boolean);
+ return nav('Catapult Workshop')+mgrid([card('i:h_work','Your catapult','Skin: <b>'+hmCata()+'</b><br>Platform: <b>'+PLATS[S.x.plat||0][0]+'</b>',bt('colt:cat','Skins and platforms'),'on'),card('i:r_abil','Loadout','Abilities and launch platforms.',bt('go:load','Open loadout')),card('i:h_shop','Catapult parts','Buy more upgrades in the Shop.',bt('shp:cats','Open the Shop'))])+'<h3>Fitted and owned upgrades</h3>'+(fit.length?mgrid(fit):'<p><small>You own no catapult upgrades yet.</small></p>')};
+
+// ---------- Challenges ----------
+ACT.colt=t=>ovShow('collect',t);
+const dif_=m=>m<60?'Easy':m<120?'Medium':m<250?'Hard':'Expert';
+const lvDif_=(L,w)=>{try{return DRN[lvSpec(L,w).R]}catch(e){return''}};
+const wkIdx=()=>{const d=new Date(),t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());return Math.floor(t/864e5/7)%6};
+const spCard=(i,wk)=>{const ok=i<unlocked(),dn=S.x.med['c'+(i+1)];return card(dn?'i:u_done':ok?'i:a_trick':'i:u_lock','World '+(i+1)+' trick challenge'+(wk?' · this week':''),MAPS[WORLDS[i]][0].replace(' (low gravity)','')+'<br><small>Difficulty: '+(lvDif_(3+i*3,WORLDS[i])||'–')+' · Reward: challenge medal</small>',ok?bt('special:'+i,dn?'Play again':'Play'):'<small>Reach level '+(i*10+1)+'</small>',dn?'on':ok?'':'locked')};
+SCR.chal=function(tab){tab=tab||'daily';const T=[['daily','Daily'],['weekly','Weekly'],['special','Special'],['trick','Trick shot'],['time','Time trials'],['prec','Precision'],['boss','Boss'],['secret','Secret']];let h=nav('Challenges')+mtabs(T,tab),b=S.x.best;
+ if(tab=='daily'){dailyCheck();h+='<p>Three new challenges every day. <span class="dcd">⏳ New in <b id="dcd">--:--:--</b></span></p>'+mgrid(S.x.daily.list.map((c,i)=>card('i:dq_'+c.ev,c.t,bar(c.p,c.g)+c.p+' / '+c.g+'<br><small>Difficulty: '+dif_(c.m)+'</small><br>Reward: $'+c.m+' + '+c.x+' XP'+(c.sp?' + a special item':''),c.c?'<b>Claimed ✓</b>':bt('claim:'+i,c.p>=c.g?ic('u_gift','sm')+' Claim reward':'Claim',c.p<c.g),c.c?'on':(c.p>=c.g?'rdy':c.sp?'rare':''))))}
+ else if(tab=='weekly'){dailyCheck();h+='<p>A featured world challenge every week, and your daily streak.</p>'+mgrid([card('i:u_daily','Daily streak','<b>'+((S.x.daily&&S.x.daily.sk)||0)+'</b> days in a row completing dailies.'),spCard(wkIdx(),1)])}
+ else if(tab=='special'){h+='<p>One trick challenge for every world.</p>'+mgrid(WORLDS.map((_,i)=>spCard(i)))}
+ else if(tab=='trick'){h+=mgrid([card('i:mo_trick','Trick Shot mode','Hoops, bells, banks and low ceilings.<br>Best score: <b>'+(b.trick||'–')+'</b>',bt('mode:trick','Play'))])+'<h3>World trick challenges</h3>'+mgrid(WORLDS.map((_,i)=>spCard(i)))}
+ else if(tab=='time'){const tt=b.tt;h+=mgrid([card('i:mo_time','Time Trial','Clear 5 levels before the clock runs out.<br>Best time: <b>'+secs_(tt)+'</b>',bt('mode:time','Play')),card(tt&&tt<=115?'i:md_bronze':'i:u_lock','Bronze','Under 115 s','',tt&&tt<=115?'on':'locked'),card(tt&&tt<=90?'i:md_silver':'i:u_lock','Silver','Under 90 s','',tt&&tt<=90?'on':'locked'),card(tt&&tt<=70?'i:md_gold':'i:u_lock','Gold','Under 70 s','',tt&&tt<=70?'on':'locked')])}
+ else if(tab=='prec'){h+=mgrid([card('i:mo_target','Target Practice','Hit stationary and moving targets. 3 shots per round.<br>Best score: <b>'+(b.tp||'–')+'</b><br><small>Smaller targets pay more.</small>',bt('mode:target','Play')),card('i:u_perf','Perfect shots','<b>'+S.x.st.perfect+'</b> perfect shots so far.'),card('i:u_smashed','Holes in one','<b>'+S.x.st.hio+'</b> so far.')])}
+ else if(tab=='boss'){const l=[];for(let i=0;i<WORLDS.length;i++){const n=i*10+10,ok=n<=S.level,dn=S.x.done[n]||n<S.level,r=S.x.rk.b['c'+n];l.push(card(dn?'i:u_done':ok?'i:h_chal':'i:u_lock','Boss level '+n,MAPS[WORLDS[i]][0].replace(' (low gravity)','')+'<br><small>Difficulty: '+(lvDif_(n,WORLDS[i])||'–')+(r!==undefined?' · Best rank '+RK[r]:'')+'</small>',ok?bt('lvl:'+n,dn?'Replay':'Fight'):'<small>Reach level '+n+'</small>',dn?'on':ok?'':'locked'))}h+='<p>The last level of every world is a boss level.</p>'+mgrid(l)}
+ else{const s=scs(),n=Object.keys(s.q||{}).length;h+='<p>Secret challenges stay hidden until you find them.</p>'+mgrid([card(n?'i:u_sq':'i:u_q',n?'Secret challenges':'???',n?'<b>'+n+'</b> completed so far. More may be hiding.':'Nothing discovered yet. Explore, and keep your eyes open.',n?bt('scb:chal','Secrets Book'):'',n?'on':'locked')])}
+ return h};
+// ---------- Shop ----------
+const shCard=(ic0,name,desc,pr,own,buy,eq,on)=>{const st=own?'<span class="own">✔ Owned</span>':'<span class="pr">$'+pr+'</span>',b=own?(eq?bt(eq,on?'Equipped':'Equip',on):'<small>Owned</small>'):bt(buy,'Buy $'+pr,S.money<pr);return card(ic0,name,(desc||'')+'<br>'+mrar(pr)+' '+st,b,own?(on?'on':''):'',rarP(pr))};
+const shList=(L,k,desc)=>{const c=COS[k];return L.map((it,i)=>{if(!i&&k!='plat')return'';const own=S.x[c.own].includes(i);if(!own&&it[1]<0)return'';return shCard('i:'+CK[k]+i,it[0],k=='plat'?it[3]:k=='ck'?`<span style="color:${it[2]}">■■■</span>`:desc,it[1],own,'buy:'+k+':'+i,'eq:'+k+':'+i,S.x[c.sel]==i)}).filter(Boolean)};
+const SHT=[['balls','Balls'],['cats','Catapults'],['upg','Upgrades'],['trails','Ball trails'],['lfx','Launch effects'],['cosm','Cosmetics'],['special','Special items'],['ltd','Limited-time']];
+SCR.shopx=function(tab){tab=tab||'balls';let h=nav('Shop')+'<p>'+ic('r_money','sm')+' <b>$'+S.money+'</b> to spend. '+(tab=='balls'||tab=='cats'||tab=='cosm'?bt('shpv','3D preview'):'')+'</p>'+mtabs(SHT,tab);
+ const parts=(sel,L,own,on,pre)=>L.map((it,i)=>i&&it[1]>=0?shCard('i:'+pre+i,it[0],sel=='ball'?it[5]:it[4],it[1],own.includes(i),'sbuy:'+sel+':'+i,'stog:'+sel+':'+i,on.includes(i)):'').filter(Boolean);
+ if(tab=='balls')h+=mgrid(parts('ball',BALLS,S.balls,S.bOn,'b'));
+ else if(tab=='cats')h+=mgrid(parts('cat',CATS,S.cats,S.cOn,'c'));
+ else if(tab=='upg'){h+='<h3>Abilities</h3>'+mgrid(ABIL.map(a=>{const own=S.x.ab.includes(a[0]);return shCard(a[3],a[1],a[4],a[2],own,'abuy:'+a[0],'abeq:'+a[0],S.x.abOn.includes(a[0]))}))+'<h3>Launch platforms</h3>'+mgrid(shList(PLATS,'plat'))}
+ else if(tab=='trails')h+=mgrid(shList(TRAILS,'trail','Leaves this behind your ball.'));
+ else if(tab=='lfx')h+='<h3>Launch effects</h3>'+mgrid(shList(LFX,'lfx','Plays when you fire.'))+'<h3>Landing effects</h3>'+mgrid(shList(DFX,'dfx','Plays when you sink it.'));
+ else if(tab=='cosm')h+='<h3>Ball skins</h3>'+mgrid(SKINS.map((it,i)=>i&&it[1]>=0&&it[1]<999999?shCard('i:s'+i,it[0],'Cosmetic only.',it[1],S.skins.includes(i),'sbuy:skin:'+i,'cskin:'+i,S.skin==i):'').filter(Boolean))+'<h3>Catapult skins</h3>'+mgrid(shList(CSK,'ck'))+'<h3>Decorations</h3>'+mgrid(shList(DECO,'dec','Dresses up the scenery.'));
+ else if(tab=='special'){const r=rewItems();h+='<p>Special items are earned, never bought. They appear here once you own them.</p>'+(r.length?mgrid(r):'<p><small>None earned yet.</small></p>')+mgrid([card('i:h_lab','Ball Lab','Craft one-of-a-kind balls from materials.',bt('lab','Open Ball Lab'))])}
+ else{dailyCheck();const c=S.x.daily.list.find(x=>x.sp);h+='<p>Limited-time rewards rotate every day. They cannot be bought.</p>'+(c?mgrid([card(c.c?'i:u_done':'i:u_gift',"Today's special reward",'Complete <b>'+c.t+'</b> to unlock a special item.<br>'+bar(c.p,c.g)+c.p+' / '+c.g+'<br><small>Ends when the daily challenges reset.</small>',c.c?'<b>Claimed ✓</b>':bt('go:daily','Open daily challenges'),c.c?'on':'rare')]):'<p>No limited-time item today. Check back tomorrow.</p>')}
+ return h};
+// ---------- Secrets menu ----------
+SCR.secm=function(){const s=scs(),n=o=>Object.keys(o||{}).length,fr=n(s.fr),sa=scSecAchGot(),T=(ic0,t,d,a,k)=>card(k?ic0:'i:u_q',k?t:'???',k?d:'Undiscovered.',k?bt(a,'Open'):'',k?'on':'locked');
+ return nav('Secrets')+'<p>Everything you have found. What you have not found stays hidden.</p><div class="rooms" style="margin-bottom:12px"><div class="room" style="--c:#38d6b8;cursor:default"><b>'+scPct()+'% discovered</b><small>Overall secret progress.</small></div></div>'+mgrid([
+  T('i:u_secret','Secret vaults','<b>'+scVaults()+'</b> opened.','scb:vaults',1),
+  T('i:u_code','Codes','<b>'+n(s.c)+'</b> found.','scb:codes',1),
+  T('i:u_clue','Hidden collectibles','<b>'+n(s.k)+'</b> found.','scb:items',1),
+  T('i:u_sec','Secret achievements','<b>'+sa+'</b> unlocked.','achsec',1),
+  T('i:u_secret','Secret characters','<b>'+n(s.ch)+'</b> met.','scb:people',1),
+  T('i:u_lock','Ancient fragments','<b>'+fr+'</b> found.','scb:quest',fr>0),
+  T('i:u_streak','Ultimate secret progress','Overall: <b>'+scPct()+'%</b>','scb:over',scPct()>=10||fr>0)])+'<p>'+bt('scb:over','Open the Secrets Book')+'</p>'};
+
+// ---------- Settings ----------
+const ST_T=[['gfx','Graphics'],['aud','Audio'],['game','Gameplay'],['acc','Accessibility'],['data','Game']];
+SCR.setm=function(tab){tab=tab||'gfx';const g=S.gfx,cap=s=>s[0].toUpperCase()+s.slice(1),onf=v=>v?'On':'Off',R=(i,t,d,a,l)=>card(i,t,d,bt(a,l));let h=nav('Settings')+mtabs(ST_T,tab),a=[];
+ if(tab=='gfx')a=[R('i:u_gfx','Quality preset','Low, Medium, High or Ultra in one tap.','gfx:preset',cap(g.preset)),R('i:u_gfx','Shadows','Soft shadows from the sun.','gfx:shadow',GN.shadow[g.shadow]),R('i:u_gfx','Texture quality','Ground, wood and metal detail.','gfx:tex',GN.tex[g.tex]),R('i:u_gfx','Effects and particles','Dust, splinters, sparks and exhaust.','gfx:part',GN.part[g.part]),R('i:u_gfx','Render resolution','Lower is faster on weak devices.','gfx:res',GN.res[g.res]),R('i:u_gfx','Environment detail','Grass, trees, clouds and birds.','gfx:env',GN.env[g.env]),R('i:u_gfx','Anti-aliasing','Smooth edges. Applies after a reload.','gfx:aa',onf(g.aa)),R('i:u_gfx','Time of day','Auto changes it as you level up.','gfx:tod',cap(g.tod)),R('i:u_gfx','Auto-reduce quality','Lowers settings if the game runs slowly.','gfx:auto',onf(g.auto)),
+  R('i:u_weather','Dynamic weather','Weather can change during a level.','wx:dyn',onf(S.set.dyn)),R('i:u_weather','Random weather','Off means fixed weather per level.','wx:rnd',onf(S.set.rnd)),R('i:u_weather','Weather effects','Rain, snow, splashes and lightning.','wx:fx',SQ[S.set.fx]),R('i:u_weather','Test weather','Forces one weather type. No bonus money while on.','wx:force',S.set.force=='auto'?'Auto':WXN[S.set.force])];
+ else if(tab=='aud')a=[R('i:u_snd','Sound effects','Game sounds.','snd',S.x.mute?'Muted':'On'),R('i:u_msnd','Menu sounds','Clicks and menu chimes.','uisnd',onf(UIS.snd)),R('i:u_msnd','Menu sound volume','How loud menu sounds are.','uivol',['Low','Medium','High'][UIS.vol]||'High'),R('i:u_weather','Weather sounds','Wind, rain and thunder.','wx:snd',onf(S.set.snd))];
+ else if(tab=='game')a=[R('i:u_phys','Physics quality','Simulation rate. Results are the same at any rate.','pq',['Low','Normal','High'][S.x.pq]),R('i:u_shake','Camera shake','Screen shake on big hits.','shake',onf(S.gfx.shake)),R('i:h_maps','Overhead camera','Top-down view while aiming. Key C.','camt',onf(over)),R('i:u_perf','Physics visualization','Shows the physics debug overlay. Key F3.','pdv',onf(PD.on)),R('i:u_shots','Control sensitivity','How far the ball swings per pixel of drag.','sens',Math.round((UIS.sens||1)*100)+'%'),card('i:u_clue','Aim assistance','Press H while aiming for a hint about the shot you need.','')];
+ else if(tab=='acc')a=[R('i:u_xp','Text size','Makes menu text larger.','ts',['Normal','Large','Extra large'][UIS.ts||0]),R('i:u_gfx','High contrast','Stronger colours and borders in menus.','hc',onf(UIS.hc)),R('i:u_mfx','Menu animation','Turn off animated menu effects.','uifx',onf(UIS.fx)),R('i:u_shake','Camera assistance','Turns camera shake off and uses the overhead view for a steadier picture.','steady',S.gfx.shake?'Apply':'Applied ✓')];
+ else a=[R('i:u_new','New game','Erase all progress and start over.','newgame',window.ngS?'Erase everything? Click again':'New game'),card('i:u_clue','Controls','Drag back and release to fire. W/S angle, Q/E side spin, Z/X lift spin, Space jets, T blink, 1-3 abilities, R reset, C camera, H hint, mouse wheel zoom.','')];
+ return h+mgrid(a)};
+// ---------- Search ----------
+function srIdx(){const L=[],A=(t,k,sub,f,i)=>L.push({t,k,sub,f,i}),sc=scs();
+ const rooms=[['Ball Lab','h_lab','Craft and test balls',()=>ACT.lab()],['Statistics Room','h_stats','Records and charts',()=>ACT.sx()],['Trophy Room','h_troph','Medals and trophies',()=>ovShow('troph')],['Catapult Workshop','h_work','Your catapult',()=>ovShow('work')],['Player Profile','h_prof','Level and titles',()=>ovShow('prof')],['Achievement Room','h_ach','All achievements',()=>ovShow('ach')],['Secrets Room','u_secret','Your discoveries',()=>ovShow('secm')],['Collection Museum','h_coll','Everything on display',()=>ovShow('coll')],['Gallery','h_prof','Saved replays',()=>ACT.gal()]];
+ rooms.forEach(r=>A(r[0],'Room',r[2],r[3],r[1]));
+ [['Play','hc_play',()=>ovShow('mplay')],['Career','h_prog',()=>ovShow('career')],['Collection','h_coll',()=>ovShow('collect')],['Headquarters','hc_extras',()=>ovShow('hq')],['Challenges','h_chal',()=>ovShow('chal')],['Shop','h_shop',()=>ovShow('shopx')],['Settings','h_set',()=>ovShow('setm')],['Daily challenges','h_daily',()=>ovShow('daily')],['World map','h_maps',()=>ovShow('worlds')],['Game modes','h_modes',()=>ovShow('modes')],['Loadout and abilities','r_abil',()=>ovShow('load')]].forEach(r=>A(r[0],'Menu','',r[2],r[1]));
+ MODES.forEach(m=>A(m[1],'Mode',m[3],()=>ACT.mode(m[0]),'mo_'+m[0]));
+ WORLDS.forEach((w,i)=>A(MAPS[w][0].replace(' (low gravity)',''),'World','World '+(i+1),()=>ovShow('levels',i),'w'+i));
+ SHT.forEach(t=>A(t[1],'Shop','Shop category',()=>ovShow('shopx',t[0]),'h_shop'));
+ ST_T.forEach(t=>A(t[1]+' settings','Settings','',()=>ovShow('setm',t[0]),'h_set'));
+ const T_=[['Career overview','career','over'],['Personal bests','career','best'],['Milestones','career','mile'],['Weekly challenge','chal','weekly'],['Boss levels','chal','boss'],['Time trials','chal','time']];T_.forEach(r=>A(r[0],'Menu','',()=>ovShow(r[1],r[2]),'h_prog'));
+ BALLS.forEach((b,i)=>{if(i&&(b[1]>=0||S.balls.includes(i)))A(b[0],'Ball part',S.balls.includes(i)?'Owned':'$'+b[1],()=>ovShow(S.balls.includes(i)?'collect':'shopx',S.balls.includes(i)?'balls':'balls'),'b'+i)});
+ SKINS.forEach((b,i)=>{if(i&&((b[1]>=0&&b[1]<999999)||S.skins.includes(i)))A(b[0],'Ball skin',S.skins.includes(i)?'Owned':'$'+b[1],()=>ovShow(S.skins.includes(i)?'collect':'shopx',S.skins.includes(i)?'balls':'cosm'),'s'+i)});
+ for(const k in LRC){if(k[0]=='x'&&!(S.x.lab.own&&S.x.lab.own[k]))continue;const b=LRC[k];if(b&&b.name)A(b.name,'Lab ball',S.x.lab.own[k]?'Owned':'Ball Lab',()=>ACT.lab(),'r_lab')}
+ CATS.forEach((b,i)=>{if(i&&(b[1]>=0||S.cats.includes(i)))A(b[0],'Catapult upgrade',S.cats.includes(i)?'Owned':'$'+b[1],()=>ovShow(S.cats.includes(i)?'work':'shopx',S.cats.includes(i)?undefined:'cats'),'c'+i)});
+ ABIL.forEach(a=>A(a[1],'Ability',a[4],()=>ovShow('shopx','upg'),'r_abil'));
+ for(const k of ['trail','lfx','dfx','ck','dec','plat']){const c=COS[k];c.L.forEach((it,i)=>{if(i&&(it[1]>=0||S.x[c.own].includes(i)))A(it[0],c.t.replace(/s$/,''),S.x[c.own].includes(i)?'Owned':'$'+it[1],()=>ovShow(S.x[c.own].includes(i)?'collect':'shopx',S.x[c.own].includes(i)?(k=='ck'||k=='plat'?'cat':'cust'):({trail:'trails',lfx:'lfx',dfx:'lfx',ck:'cosm',dec:'cosm',plat:'upg'})[k]),CK[k]+i)})}
+ ACH.forEach(a=>{const m=acMeta(a);if(m.s&&!S.x.ach[a[0]])return;A(a[1],'Achievement',S.x.ach[a[0]]?'Unlocked':a[2],()=>{AF.c='all';AF.r=-1;AF.s='all';AF.q=a[1];ovShow('ach')},typeof achIc=='function'?null:'h_ach')});
+ for(const k of Object.keys(sc.v||{})){if(SCRM[k])A(SCRM[k][0],'Secret '+SCRM[k][1],'Discovered',()=>ACT.scb('vaults'),'u_secret')}
+ return L}
+function srRes(q){q=q.trim().toLowerCase();SIX=[];if(!q)return'<p><small>Type to search rooms, balls, achievements, upgrades, menus and the things you have discovered.</small></p>';const ws=q.split(/\s+/),L=srIdx().filter(r=>{const s=(r.t+' '+r.k).toLowerCase();return ws.every(w=>s.includes(w))}).sort((a,b)=>(b.t.toLowerCase().startsWith(q)-a.t.toLowerCase().startsWith(q))||a.t.localeCompare(b.t)).slice(0,40);
+ if(!L.length)return'<p>Nothing found for “'+mEsc(q)+'”.</p>';SIX=L;return L.map((r,i)=>`<button class="sres" data-a="sgo:${i}"><span class="k">${mEsc(r.k)}</span><b>${mEsc(r.t)}</b><small>${mEsc(r.sub||'')}</small></button>`).join('')}
+SCR.srch=function(){return nav('Search')+'<div class="sbox"><input id="sq" type="search" autocomplete="off" placeholder="Search rooms, balls, achievements, upgrades..." value="'+mEsc(SQ_)+'"></div><div id="sres">'+srRes(SQ_)+'</div>'};
+ov.addEventListener('input',e=>{if(e.target&&e.target.id=='sq'){SQ_=e.target.value;$('sres').innerHTML=srRes(SQ_)}});
+// ---------- main hub ----------
+HM_NEW={play:['▶','PLAY','Start your next shot','#ff5d73',()=>ovShow('mplay')],
+ career:['i:h_prog','CAREER','Levels, worlds and records','#4fd88a',()=>ovShow('career')],
+ collect:['i:h_coll','COLLECTION','Balls, catapults and cosmetics','#4aa8ff',()=>ovShow('collect')],
+ hq:['i:hc_extras','HEADQUARTERS','Lab, stats, trophies and more','#b58cff',()=>ovShow('hq')],
+ chal:['i:h_chal','CHALLENGES','Daily, trick shots and bosses','#ff9f1c',()=>ovShow('chal')],
+ shop:['i:h_shop','SHOP','Parts, trails and cosmetics','#ffd23f',()=>ovShow('shopx')],
+ set:['i:h_set','SETTINGS','Graphics, audio and controls','#9aa7c7',()=>ovShow('setm')]};
+for(const k in HM)delete HM[k];Object.assign(HM,HM_NEW);
+{const o=shop.onclick;shop.onclick=e=>{o(e);const d=e.target&&e.target.dataset;if(d&&'x' in d&&NSK&&NSK.shop)ovRet('shopx')}}
+uiA11y();if(home)hmDraw(0);
+
 </script></body></html>
