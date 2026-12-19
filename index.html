@@ -288,11 +288,60 @@ body.fxoff .dot.ico,body.fxoff .dot.ico::before,body.fxoff .dot.ico::after{anima
 .aprg{font-weight:700}.acm{margin:2px 0}.acpills .pill{font-size:12px}
 .item.ac4,.item.ac5{background:linear-gradient(#fffbe8,#fff1c4)}.item.ac5{background:linear-gradient(115deg,#fff0fa,#efe6ff,#e6f6ff);animation:acmy 6s linear infinite}
 @keyframes acmy{50%{filter:hue-rotate(25deg)}}
+/* ===== secrets ===== */
+.sp{display:inline-block;cursor:pointer;opacity:.12;font-size:13px;padding:6px 8px;color:#fff;transition:opacity .4s,text-shadow .4s;user-select:none}
+.sp:hover{opacity:.55;text-shadow:0 0 8px #ffd23f}
+.spr{text-align:right;padding:2px 6px;min-height:20px}
+#hTag .sp{padding:0 2px;font-size:inherit;opacity:.7}
+.scscene{position:relative;border-radius:14px;overflow:hidden;border:2px solid #3b2a66;background:#0b0818;max-width:640px;margin:8px auto;box-shadow:0 0 30px #6a3cff44 inset}
+.scscene .scart{display:block;width:100%;height:auto}
+.hs{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:0;background:radial-gradient(#ffffff22,#0000);color:#fff;font-size:15px;cursor:pointer;opacity:.5;animation:hsp 3s infinite}
+.hs.dim{opacity:.16;animation:none}.hs:hover{opacity:1;background:radial-gradient(#ffd23f66,#0000)}
+@keyframes hsp{50%{opacity:.22}}
+.scpn{background:#1a1030ee;border:2px solid #6a3cff;border-radius:12px;padding:12px 14px;margin:8px auto;max-width:560px;color:#e8e2ff}
+.scpn .rhyme{font-style:italic;color:#ffe9a8}
+.sccb{background:#120a24;border:1px solid #4a3a88;border-radius:10px;padding:8px 12px;margin:6px auto;max-width:560px}
+.dials{display:flex;gap:8px;justify-content:center;margin:8px}
+.dial{width:48px;height:56px;font-size:24px;border-radius:8px;border:2px solid #ffcf5a;background:#221540;color:#ffcf5a;cursor:pointer}
+.slots{display:flex;gap:8px;justify-content:center;margin:8px}
+.slot{width:54px;height:54px;border-radius:50%;border:2px dashed #ffcf5a88;background:#221540;color:#ffcf5a;cursor:pointer;font-size:22px}.slot.on{border-style:solid;box-shadow:0 0 12px #ffcf5a}
+.simon{display:grid;grid-template-columns:repeat(2,64px);gap:8px;justify-content:center}
+.simon .pad{height:64px;border-radius:12px;border:0;cursor:pointer}
+.scin{font:700 22px monospace;letter-spacing:6px;text-align:center;width:150px;border-radius:8px;border:2px solid #ffcf5a;background:#120a24;color:#ffcf5a;padding:6px}
+.scring{width:120px;height:120px;border-radius:50%;margin:8px auto;background:conic-gradient(#ffd23f calc(var(--p)*1%),#2a2050 0);display:flex;align-items:center;justify-content:center}
+.scring>div{width:92px;height:92px;border-radius:50%;background:#140c28;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px}
+.pbar{height:10px;border-radius:5px;background:#2a2050;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#6fe0d0,#ffd23f)}
+.pill{display:inline-block;padding:3px 10px;margin:2px;border-radius:12px;background:#2a5a4a;color:#bff}.pill.off{background:#2a2050;color:#887aa8}
+.item.locked .sil{filter:brightness(0) opacity(.45)}
+#scn{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);z-index:99999;display:flex;gap:10px;align-items:center;padding:10px 18px 10px 10px;border-radius:16px;background:linear-gradient(135deg,#1a1030,#2a1a50);border:2px solid var(--c,#fff);box-shadow:0 0 22px var(--c,#fff);color:#fff;transition:transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;min-width:240px}
+#scn.on{transform:translate(-50%,0)}#scn.big{padding:16px 26px 16px 16px;box-shadow:0 0 50px var(--c)}
+#scn .sci{width:54px;height:54px}#scn .sci svg{width:100%;height:100%}#scn small{display:block;letter-spacing:2px;color:var(--c);font-size:10px}#scn b{font-size:17px}#scn span{display:block;font-size:12px;opacity:.85;max-width:260px}
+#scn .ring{position:absolute;left:34px;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--c);animation:scr 1.6s infinite}#scn .ring.r2{animation-delay:.6s}
+@keyframes scr{to{transform:scale(7);opacity:0}}
+#scine{position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center}
+#scine canvas{max-width:100%;max-height:100%;aspect-ratio:16/9}#scine .skip{position:absolute;right:14px;bottom:14px;opacity:.6}
+.fltr .ico{animation:flglow 2.4s infinite alternate}@keyframes flglow{to{filter:drop-shadow(0 0 12px #6fe0d0)}}
+.scpills button{margin:2px}
+.sccb{display:flex;gap:12px;align-items:center}
+.scpo{width:92px;height:92px;flex:none;cursor:pointer;border-radius:50%;background:#0d0820;border:2px solid var(--c,#6a3cff);padding:6px;box-shadow:0 0 14px var(--c,#6a3cff)}
+.scpo svg{width:100%;height:100%}
+.scsay{flex:1;color:#e8e2ff;text-align:left}.scsay p{margin:4px 0}.scsay b{color:var(--c,#ffd23f)}.scsay small{opacity:.7}
+.scpills{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.scbk .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.scbk .st{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:#2b1d4e14;border:1px solid #2b1d4e33}
+.scbk h3,.scbk h4{margin:10px 0 4px}
+.scring>div{color:#fff}.scring small{display:block;font-size:11px;color:#c9c0ee}.scring b{font-size:24px;color:#ffd23f}
+.scterm{max-width:520px;margin:10px auto;padding:14px;border-radius:12px;background:#07110c;color:#7dffb0;font-family:monospace;border:2px solid #1f6a45}.scterm pre{margin:0 0 8px;white-space:pre-wrap}.scterm .scmsg{color:#ffe27a}.scterm button{margin-left:6px}
+.scmsg{min-height:1.4em;text-align:center;color:#2b1d4e;font-weight:600}
+.scscene{background:var(--bg,#0b0818)}
+.scpills{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important}
+#hTag .sp{pointer-events:auto;padding:8px 6px;margin:-8px -2px;position:relative}
+
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S angle, Q/E spin, Space jets.</div><div id="ctl">Angle <button data-c="a-">−</button><b id="ang">45°</b><button data-c="a+">+</button> Spin <button data-c="s-">◀</button><b id="spn">none</b><button data-c="s+">▶</button> Lift <button data-c="b-">◀</button><b id="bsv">none</b><button data-c="b+">▶</button> <button id="jetB" style="display:none">Jet</button><button id="blinkB" data-c="blink" style="display:none">Blink</button> <button data-c="hint" title="Aiming suggestion (H). Does not change the physics.">💡 Hint</button></div><div id="pw"><i></i></div></div>
-<div id="home"><div id="hTop"><h1>Ball-istic</h1><div id="hTag">Fling it. Sink it. Bolt more nonsense onto it.</div></div>
+<div id="home"><div id="hTop"><h1>Ball-istic</h1><div id="hTag">Fling it. Sink it. Bolt more nonsense onto it<span class="sp" data-sp="home">.</span></div></div>
 <div id="hMain"><div id="hL"><div class="hp" id="hPlayer"></div><div class="hp" id="hNav"></div></div><div id="hR"><div class="hp" id="hResP"><h4>RESOURCES</h4><div class="hres" id="hRes"></div></div><div class="hp" id="hDaily"></div></div></div>
 <div id="hBot"><div id="hLine"><span id="hLv"></span><span id="hMoney"></span></div><button id="play">PLAY</button><p id="hHint">Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div>
 <span id="stats" hidden></span><div id="hmenu" hidden><button id="bModes">Game modes</button><button id="mapsBtn">World map</button><button id="homeShop">Shop</button><button id="bLoad">Loadout</button><button id="bCust">Customize</button><button id="bDaily">Daily</button><button id="bAch">Achievements</button><button id="bProf">Profile</button><button id="bTroph">Trophy room</button><button id="bColl">Collections</button><button id="galBtn">Gallery</button><button id="wipe">New game</button></div><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div></div>
@@ -335,9 +384,10 @@ const CATS=[ // name, price, colour, power, description
 const SKINS=[['No skin',0,'⚪'],['Giant Potato',10,'🥔',0xb08a55],['Cheese Wheel',25,'🧀',0xffd23f],['Watermelon',40,'🍉',0x2f8f3a],['Rubber Duck',60,'🦆',0xffe135],['Sunglasses Ball',80,'😎',0xffcc33],['Googly Bowling Ball',120,'👀',0x1d2a6b],['Tiny Planet',300,'🪐',0x3d8bd9],['Golden Ball',999999,'🥇',0xffc928],['Cosmic Ball',999999,'🌌',0x3a1d8a]];
 // ---------- save ----------
 let S={level:1,money:0,balls:[0],cats:[0],skins:[0],ball:0,cat:0,skin:0};
+var scRawS=null;try{scRawS=JSON.parse(localStorage.getItem('bonkers'))}catch(e){}
 try{Object.assign(S,JSON.parse(localStorage.getItem('bonkers')))}catch(e){}
 S.bOn=S.bOn||(S.ball?[S.ball]:[]);S.cOn=S.cOn||(S.cat?[S.cat]:[]);
-const B=i=>S.bOn.includes(i),C=i=>S.cOn.includes(i),power=()=>S.cOn.reduce((a,i)=>a*CATS[i][3],1);
+var scReady=0;const B=i=>!SQL&&S.bOn.includes(i),C=i=>!SQL&&S.cOn.includes(i),power=()=>SQL?1:S.cOn.reduce((a,i)=>a*CATS[i][3],1);
 let ghost=false;const save=()=>{if(ghost)return;try{localStorage.setItem('bonkers',JSON.stringify(S))}catch(e){}};
 // ---------- sound ----------
 let ac;
@@ -719,6 +769,7 @@ if(B(2)){add(box(.2,.2,.2),0x55585f,-.17,-.2,0);add(ball3(.04),0xd5dbe5,-.28,-.2
 if(B(10)){const gl=mesh(new R.SphereGeometry(.275,32,24),mat(0xcfefff,{transparent:true,opacity:.35,roughness:.05}),0,0,0,ballM);gl.castShadow=false}
 if(B(11)){add(new R.OctahedronGeometry(.1),mat(0xb35bff,{emissive:0xb35bff,emissiveIntensity:1}),0,.32,0);add(new R.TorusGeometry(.3,.02,8,32),mat(0xb35bff,{emissive:0xb35bff,emissiveIntensity:.8}),0,0,0).rotation.x=1.1}
 if(B(12))ballM.material=mat(0xffc928,{metalness:.55,roughness:.35});
+if(LC&&LC.x&&scReady)guard('scball',()=>scBallLook(LC));
 if(B(13)){for(const r of[1.2,.3])add(new R.TorusGeometry(.33,.02,8,40),mat(0x35d0ff,{emissive:0x35d0ff,emissiveIntensity:1.5}),0,0,0).rotation.x=r;add(ball3(.12),mat(0x35d0ff,{emissive:0x35d0ff,emissiveIntensity:1.5}),0,0,0)}
 if(B(9)){add(cyl(.13,.11,.09,true),mat(0xffc928,{metalness:.8,side:R.DoubleSide}),0,.34,0);for(let i=0;i<5;i++)add(new R.ConeGeometry(.035,.1,6),0xffc928,Math.cos(i*1.257)*.12,.43,Math.sin(i*1.257)*.12)}
 if(B(5)){add(new R.TorusGeometry(.262,.028,6,32),0x4a2a14,0,0,0).rotation.x=1.57;for(const z of[-.35,.35]){add(cyl(.1,.1,.42),0x3f7cff,0,0,z).rotation.z=1.57;add(new R.ConeGeometry(.1,.16,12),0xd5dbe5,.29,0,z).rotation.z=-1.57;add(cyl(.06,.09,.1),0x333333,-.26,0,z).rotation.z=1.57;add(box(.07,.22,.04),0x4a2a14,0,0,z*1.29)}}}
@@ -877,9 +928,9 @@ if(B(8)&&d<7){V.addScaledVector(to.normalize(),16*h);V.multiplyScalar(1-.8*h);pu
 if(LB.on)labStep(h,cup.x-P.x,cup.y+cup.h+.2-P.y,cup.z-P.z,d);if(LT.on&&P.y>LT.h)LT.h=P.y;
 PXV.copy(P);P.addScaledVector(V,h);qInt(h);featStep(h);if(state!='fly')return;if(SXF.on){const sp=V.length();if(sp>SXF.spd)SXF.spd=sp;SXF.d+=P.distanceTo(PXV);if(hit&&P.y>SXF.h)SXF.h=P.y}
 if(P.y<.25){P.y=.25;bounce(0,1,0);groundRoll(h)}
-if(!B(8))for(const o of obs){if(o.dead)continue;const oz=o.m.position.z,cx=Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),cy=Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),cz=Math.max(oz-o.sz,Math.min(P.z,oz+o.sz));let dx=P.x-cx,dy=P.y-cy,dz=P.z-cz,l=Math.hypot(dx,dy,dz);
+if(!B(8)&&!(LB.dv>0))for(const o of obs){if(o.dead)continue;const oz=o.m.position.z,cx=Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),cy=Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),cz=Math.max(oz-o.sz,Math.min(P.z,oz+o.sz));let dx=P.x-cx,dy=P.y-cy,dz=P.z-cz,l=Math.hypot(dx,dy,dz);
 if(l<.25){let pen;if(l>1e-6){dx/=l;dy/=l;dz/=l;pen=.25-l}else{const c=[[P.x-(o.x-o.sx),-1,0,0],[o.x+o.sx-P.x,1,0,0],[P.y-(o.y-o.sy),0,-1,0],[o.y+o.sy-P.y,0,1,0],[P.z-(oz-o.sz),0,0,-1],[oz+o.sz-P.z,0,0,1]].sort((a,b)=>a[0]-b[0])[0];dx=c[1];dy=c[2];dz=c[3];pen=c[0]+.25}
-P.x+=dx*pen;P.y+=dy*pen;P.z+=dz*pen;if(!(o.brk&&breakOb(o,dx,dy,dz))){ob=1;bounce(dx,dy,dz,o.mv?Math.cos(performance.now()/900)*3.33:0);ob=0}}}if(G.dead){obs=obs.filter(o=>!o.dead);G.dead=0}
+P.x+=dx*pen;P.y+=dy*pen;P.z+=dz*pen;if(!(o.brk&&breakOb(o,dx,dy,dz))){const vn0=-(V.x*dx+V.y*dy+V.z*dz);ob=1;bounce(dx,dy,dz,o.mv?Math.cos(performance.now()/900)*3.33:0);ob=0;if(o.sc&&scReady)scHitOb(o,vn0,dx,dy,dz)}}}if(G.dead){obs=obs.filter(o=>!o.dead);G.dead=0}
 let wc=null;for(const cp of cups){if(cp.hidden)continue;cup=cp;if(cupPhys(h))wc=cp}cup=cups[0];const inside=!!wc;
 cupEntry();if(inside&&!inCup)rec.ev.push([T,'cup',P.x,P.y,P.z]);if(inside){inCup+=h}else inCup=0;
 still=V.length()<.5?still+h:0;
@@ -939,7 +990,7 @@ if(d.a=='exit'){if(ghost){endGhost();return}exitUI();state='done';const k=(S.lev
 $('rsl').oninput=e=>{rp.t=e.target.value/1000*rec.dur;seek()};
 let GAL=[];try{GAL=JSON.parse(localStorage.getItem('bonkersGallery'))||[]}catch(e){}
 const saveGal=()=>{try{localStorage.setItem('bonkersGallery',JSON.stringify(GAL));return true}catch(e){return false}};
-function saveGallery(){if(ghost||!rec||rec.saved)return;if(rec.mode=='target'){flash('Target Practice shots cannot be saved','#ff5d73');return}if(GAL.length>=12){flash('Gallery full! Delete one first','#ff5d73');return}
+function saveGallery(){if(ghost||!rec||rec.saved)return;if(rec.mode=='target'||rec.mode=='sq'){flash('Target Practice shots cannot be saved','#ff5d73');return}if(GAL.length>=12){flash('Gallery full! Delete one first','#ff5d73');return}
 GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:rec.dur,ev:rec.ev,gone:rec.gone.map(([t,m])=>[t,rec.om.indexOf(m)]),f:rec.f.map(x=>Math.round(x*100)/100),q:(rec.q||[]).map(x=>Math.round(x*1000)/1000),d:new Date().toLocaleDateString(),w:rec.w,bonus:rec.bonus,mode:rec.mode||'classic',ck:rec.ck||0,sb:rec.sb||null,fl:rec.fl||0,dist:rec.dist||0,sv:rec.sv||0});
 if(!saveGal()){GAL.pop();flash('Could not save','#ff5d73');return}rec.saved=true;flash('Saved to gallery!','#7dffb0');lab()}
 function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b><br>${MAPS[g.map][0]}${g.w?', '+WXN[g.w.type]:''}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
@@ -992,7 +1043,7 @@ function wxBonusPct(){if(S.set.force!='auto'||ghost)return 0;const s=Math.hypot(
 // --- physics ---
 function windAcc(T){const s=Math.hypot(cur.wx,cur.wz);if(s<.02){WA.x=WA.z=0;return}
 const gA=.12+.55*cur.storm,k=cur.seed,g=1+gA*(.55*Math.sin(1.7*T+k)+.35*Math.sin(3.9*T+2*k)),r=gA*.6*Math.sin(1.1*T+3*k),c=Math.cos(r),sn=Math.sin(r),ux=cur.wx/s,uz=cur.wz/s,a=Math.min(2.4,1.6*s*g)/ballMass;
-WA.x=(ux*c-uz*sn)*a;WA.z=(ux*sn+uz*c)*a}
+WA.x=(ux*c-uz*sn)*a*scWm();WA.z=(ux*sn+uz*c)*a*scWm()}
 function wxLaunch(){const wet=Math.min(1,cur.rain*1.25),sn=Math.max(cur.snow,cur.cover*.8),fm=Math.max(.22,1-.55*wet-.7*sn);
 ballMass=bMassNow();
 gWet=wet;gSn=sn;gFric=1.2*fm;gDamp=1-.005*fm;gBnc=1-.12*wet-.18*sn;
@@ -1409,7 +1460,7 @@ const isIc=x=>typeof x=='string'&&(x.startsWith('i:')||x.startsWith('<svg'));
 const rarP=p=>p<0||p>=999999?5:p>3000?5:p>1000?4:p>400?3:p>150?2:p>30?1:0;
 const achR=a=>a[7]?a[7].r:(a[4]>=500?4:a[4]>=250?3:a[4]>=100?2:1);
 const achIc=a=>{const m=a[7];if(IC['a_'+a[0]])return ic('a_'+a[0]);if(m&&m.g&&IC[m.g]){const t=m.b||'',fs=t.length>3?8.5:t.length>2?10:t.length>1?12:14,col=RARC[m.r];return iWrap(`<g transform="translate(${t?3:0} ${t?-2:0}) scale(${t?.84:1})">${IC[m.g]()}</g>`+(t?iC(47,47,13,col,2.5)+`<text x="47" y="${47+fs*.36}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${fs}" fill="#fff" stroke="#2b1d4e" stroke-width=".6">${t}</text>`:''))}return ic('u_q')};
-const labI=d=>iWrap(labIc(d));
+const labI=d=>d.x?ic('xb_'+d.x):iWrap(labIc(d));
 const CK={trail:'t',lfx:'l',dfx:'d',ck:'k',dec:'e',plat:'p'};
 
 for(const k in LMI)LMI[k].ic=ic('m_'+k,'sm');
@@ -1471,7 +1522,7 @@ for(const k in LRC){const d=LRC[k],st={w:5,sp:5,bn:5,du:5,ae:5,fr:5,val:5};for(c
 const LAB0=()=>({mat:{},disc:{},own:{},eq:null,up:{},rew:{},kit:0,er:'',st:{crafted:0,exp:0,tests:0,found:0}});
 let LC=null,LB={on:0,fr:1,wf:1,drag:0},LT={on:0,res:{},h:0,bn:0,A:'',B:''};
 function labDef(k){const d=LRC[k];if(!d)return null;const st=Object.assign({},d.base),u=(S.x&&S.x.lab&&S.x.lab.up[k])||{};for(const s in u)st[s]=Math.min(10,st[s]+u[s]);return Object.assign({},d,{st})}
-function labRecalc(){const k=S.x&&S.x.lab&&S.x.lab.eq;LC=k?labDef(k):null}
+function labRecalc(){const k=S.x&&S.x.lab&&S.x.lab.eq;LC=k&&!SQL?labDef(k):null}
 function labInit(){const c=LC;if(!c)return{on:0,fr:1,wf:1,drag:0};const st=c.st;return{on:1,st,ab:c.ab,e:Math.max(.1,Math.min(1.05,BALLS[0][4]*(1+(st.bn-5)*.16))),fr:(1+(st.fr-5)*.12)*(c.ab=='ice'?.35:1),wf:Math.max(.2,1-(st.ae-5)*.08),drag:st.ae<5?(5-st.ae)*.012:0,crack:0,cr:0,dbn:0,exp:0,used:0,rk:0,gT:0,tk:0,mk:0,ik:0,bn:0}}
 // ---------- statistics: data ----------
 // key, name, unit, lower is better?
@@ -1514,7 +1565,7 @@ for(const[k,l]of L){S.x[k]=ar(S.x[k],[0],l.length);if(!S.x[k].includes(0))S.x[k]
 for(const[k,own]of[['plat','plats'],['trail','trails'],['lfx','lfxs'],['dfx','dfxs'],['ck','cks'],['dec','decs']])if(!S.x[own].includes(S.x[k]))S.x[k]=0;
 S.set=S.set&&typeof S.set=='object'?S.set:{};PH.h=PLATS[S.x.plat][2]}
 fixSave();
-const payMul=()=>(B(12)?1.12:1)*(LC?1+Math.min(.25,Math.max(-.1,(LC.st.val-5)*.05)):1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const payMul=()=>(B(12)?1.12:1)*(LC&&LC.ab=='gmb'?1.5:1)*(LC?1+Math.min(.25,Math.max(-.1,(LC.st.val-5)*.05)):1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const need=l=>80+40*l;
 let toastQ=[],toastB=false;
 function toast(t,c='#ffd23f'){t=String(t).replace(/<svg[\s\S]*?<\/svg>\s*/g,'');toastQ.push([t,c]);if(!toastB)nextToast()}
@@ -1619,7 +1670,8 @@ mesh(cyl(.04,.04,3),0xffffff,c.x+c.r+.3,c.y+1.5,c.z,g);const f=mesh(box(.9,.5,.0
 function modeCup(L){const m=G.mode;
 if(m=='trick'){cup.z=0;cup.y=0;cup.r=.9;cup.x=G.plan.d}
 else if(m=='target'){cup.x=28;cup.z=0;cup.y=0;cup.hidden=1}
-else if(m=='sandbox'){Object.assign(cup,G.sb.cup)}}
+else if(m=='sandbox'){Object.assign(cup,G.sb.cup)}
+else if(m=='sq'){Object.assign(cup,SCQ[G.sq].cup)}}
 function worldFeat(L,d,r){const w=S.map||0,mid=Math.max(4,d*.45);
 if(GSP){specFeat(GSP,L,d,r);return}
 if(L<8)return;
@@ -1650,10 +1702,10 @@ for(let i=0;i<c;i++){const id='t'+i,pick=Math.floor(r()*(1+Math.min(3,n/2))),rad
 const t=mkTarget(x,y,z,rad,id);if(n>=3&&mv){const a=ax=='z'?1.5+am*2:Math.min(1.2,y-.6),b=t.pos[ax];FT.mov.push(tt=>{t.pos[ax]=b+a*Math.sin(sp*tt)})}
 if(n>=5&&i==c-1)mkOb(x-3,1.2,z,.3,1.2,1.3,0xc96b3c)}}
 function buildExtra(L,d){FT=newFT();cups=[cup];const r=rs(L*7919+(S.map||0)*131+(G.mode=='trick'?5:0)),m=G.mode;
-if(m=='trick')trickLevel(L,d,r);else if(m=='target')targetRound(L,d,r);else if(m=='sandbox')sbxBuild();else worldFeat(L,d,r);
-if(m!='sandbox')secretsFor();decoBuild();moveAt(G.ck)}
+if(m=='trick')trickLevel(L,d,r);else if(m=='target')targetRound(L,d,r);else if(m=='sandbox')sbxBuild();else if(m=='sq')sqBuild(d);else worldFeat(L,d,r);
+if(m!='sandbox'&&m!='sq')secretsFor();if(scReady)scBuild(L,d,r);decoBuild();moveAt(G.ck)}
 // ----- shot-time systems -----
-function featStep(h){
+function featStep(h){if(scReady)scStep(h);
 if(FT.mov.length)moveAt(G.ck0+T);
 if(AB.brakeT>0){AB.brakeT-=h;const k=Math.exp(-2.6*h);V.x*=k;V.y*=k;V.z*=k}
 if(AB.windT>0){AB.windT-=h;if(AB.windT<=0)AB.wind=1}
@@ -1683,20 +1735,20 @@ const dx=P.x-cup.x,dz=P.z-cup.z,r=Math.hypot(dx,dz)||1e-6,qy=Math.max(cup.y,Math
 if(l<.29&&l>0){const nr=a/l,ny=c/l,push=.29-l;P.x+=dx/r*nr*push;P.z+=dz/r*nr*push;P.y+=ny*push;bounce(dx/r*nr,ny,dz/r*nr)}
 return r<cup.r&&P.y<cup.y+cup.h-.1&&P.y>cup.y}
 // ----- abilities, blink, overcharge, launch hooks -----
-function useAb(i){if(state!='fly')return;const id=S.x.abOn[i];if(!id||AB.used[id]||AB.cd>0)return;AB.used[id]=1;AB.cd=1.2;AB.any=1;stat('abil');evt('abil',P);
+function useAb(i){if(state!='fly'||SQL)return;const id=S.x.abOn[i];if(!id||AB.used[id]||AB.cd>0)return;AB.used[id]=1;AB.cd=1.2;AB.any=1;stat('abil');evt('abil',P);
 if(id=='slow'){AB.slowT=2.5;AB.ts=.35}else if(id=='boost'){V.addScaledVector(V.clone().normalize(),6);puff(P,0xffa040,24,6,'fire')}else if(id=='wind'){AB.windT=4;AB.wind=-1}else if(id=='brake')AB.brakeT=1.2;else if(id=='xb')AB.xb=1;else if(id=='magn')AB.magnT=4;abHud()}
 function blink(){if(state!='fly'||!B(11)||AB.blink)return;AB.blink=1;evt('tele',P);P.addScaledVector(V.clone().normalize(),7);evt('tele',P);abHud()}
-function launchPre(v){if(C(13)&&aim.p>.97){v.multiplyScalar(1.12);flash('OVERCHARGED!','#ff5d73')}}
+function launchPre(v){if(scReady&&scUp('echo'))v.multiplyScalar(1.05);if(C(13)&&aim.p>.97){v.multiplyScalar(1.12);flash('OVERCHARGED!','#ff5d73')}}
 function launchPost(){LB=labInit();SXF=sxBegin();LT.h=0;LT.bn=0;AB={ts:1,wind:1,xb:0,slowT:0,windT:0,brakeT:0,magnT:0,used:{},cd:0,any:0,blink:0};G.ck0=G.ck;rec.ck=G.ck0;rec.mode=G.mode;rec.sb=G.sb;rec.lv=G.lv;G.hits=0;G.hoops=0;G.tgPay=0;G.teleCd=0;
 const key=G.lv+G.mode;if(G.tl!==key){G.tl=key;G.tries=0;G.ft=0}G.tries++;
-stat('shots');acLaunch();if(G.mode=='target')G.ammo--;
-const lf=S.x.lfx;if(lf==1)puff(start,0xcccccc,20,4);else if(lf==2)puff(start,0xffe27a,30,6,'spark');else if(lf==3){puff(start,0xff8a00,26,5,'spark');puff(start,0xff8a00,10,3)}
+stat('shots');acLaunch();if(scReady)scShotStart();if(G.mode=='target')G.ammo--;
+const lf=S.x.lfx;if(lf==1)puff(start,0xcccccc,20,4);else if(lf==2)puff(start,0xffe27a,30,6,'spark');else if(lf==3){puff(start,0xff8a00,26,5,'spark');puff(start,0xff8a00,10,3)}else if(lf>=4&&scReady)scLfx(lf);if(S.x.ck==10&&scReady)scLfx(6);
 abHud();modeHud()}
 
 // ---------- expansion: game modes ----------
 const MODES=[['classic','Classic','🎯','The original game. Sink the ball, earn money, go farther every level.'],['trick','Trick Shot','🤹','Hoops, bells, banks and low ceilings. Big bonuses for tricky shots.'],['target','Target Practice','🎪','Hit stationary and moving targets. Smaller means bigger rewards. 3 shots per round.'],['endless','Endless Challenge','♾️','The cup keeps moving farther. Three lives. Milestone bonuses.'],['time','Time Trial','⏱️','Clear 5 levels before the clock runs out. Faster means more money.'],['sandbox','Sandbox','🧪','Free play with every part. Build, save and test your own levels. No money changes.']];
 const elRange=()=>C(10)?[10,80]:[20,70];
-function angle(d){const[a,b]=elRange();el=Math.max(a,Math.min(b,el+d));angHud()}
+function angle(d){if(SQL)return;const[a,b]=elRange();el=Math.max(a,Math.min(b,el+d));angHud()}
 function spin(d){SP=Math.max(-1,Math.min(1,SP+d));angHud()}
 function angHud(){const[a,b]=elRange();el=Math.max(a,Math.min(b,el));$('ang').textContent=el+'°';$('spn').textContent=SP==0?'none':(SP<0?'L ':'R ')+Math.abs(SP).toFixed(1);$('bsv').textContent=!BS?'none':(BS>0?'Back ':'Top ')+Math.abs(BS).toFixed(1);$('jetB').style.display=B(5)?'':'none';$('blinkB').style.display=B(11)?'':'none'}
 function abHud(){const b=$('abar');b.innerHTML=S.x.abOn.map((id,i)=>{const a=ABIL.find(x=>x[0]==id);return`<button data-u="${i}" ${(AB.used[id]||state!='fly')?'disabled':''}>${a[3]} ${i+1}</button>`}).join('')+labBtn();b.style.display=(S.x.abOn.length||labAct())&&!home&&state!='replay'?'flex':'none'}
@@ -1706,16 +1758,18 @@ function modeHud(){const m=G.mode,e=$('mh');let t='';
 if(m=='target')t='Ammo '+G.ammo+' | Hit '+G.tgHit+'/'+G.tgTotal;
 else if(m=='endless'&&G.run)t='Lives '+'♥'.repeat(Math.max(0,G.run.lives))+' | Earned $'+G.run.earned;
 else if(m=='time'&&G.run){const s=Math.max(0,Math.ceil(G.run.left));t='Time '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+else if(m=='sq')t=sqHud();
 else if(m=='trick'&&G.req)t=(G.req.hoops?'Hoops '+G.hoops+'/'+G.req.hoops+' ':'')+(G.plan&&G.plan.type=='bell'?(G.req.bell?'Hit the bell first! ':'Bell hit! '):'')+(G.plan?G.plan.type=='bank'?'Go over the wall':G.plan.type=='low'?'Keep it low':'':'');
 e.textContent=t;e.style.display=t?'':'none'}
-let deckH=-1;function modePrep(){PH.h=PLATS[S.x.plat][2];if(deckH!==PH.h&&typeof buildDeck=='function'&&deck){deckH=PH.h;guard('deck',buildDeck)}start.y=1.6+PH.h;if(!ghost){G.fl=0;G.dist=0}else{G.fl=G.rf||0;G.dist=G.rd||0}
-let m=G.mode;if((m=='endless'||m=='time')&&!G.run){G.mode=m='classic';G.follow=true}
+let deckH=-1;function modePrep(){PH.h=(G.mode=='sq'&&SCQ[G.sq]&&SCQ[G.sq].lock)?SCQ[G.sq].lock.ph:PLATS[S.x.plat][2];if(deckH!==PH.h&&typeof buildDeck=='function'&&deck){deckH=PH.h;guard('deck',buildDeck)}start.y=1.6+PH.h;if(!ghost){G.fl=0;G.dist=0}else{G.fl=G.rf||0;G.dist=G.rd||0}
+let m=G.mode;if(m!='sq')SQL=0;if((m=='endless'||m=='time')&&!G.run){G.mode=m='classic';G.follow=true}
 if(m=='classic'){if(G.follow)G.lv=S.level}
 else if(m=='trick'){G.plan=trickPlan(G.lv);G.dist=G.plan.d}
 else if(m=='target'){G.lv=G.round;G.dist=28}
 else if(m=='endless'){G.lv=G.run.n;G.dist=Math.min(8+1.6*(G.run.n-1),44);G.fl=G.run.n+5}
 else if(m=='time'){G.lv=G.run.lv0+G.run.i}
 else if(m=='sandbox'){G.dist=G.sb.cup.x}
+else if(m=='sq'){G.lv=1;G.dist=SCQ[G.sq].x;const lk=SCQ[G.sq].lock;SQL=lk?1:0;if(lk)el=lk.el}
 if(!ghost&&G.mode=='classic'&&G.lv<1)G.lv=1}
 function startMode(m,opt={}){if(G.mode=='sandbox'&&m!='sandbox')sbxExit();G.mode=m;G.run=null;G.follow=m=='classic';G.ck=0;G.special=0;G.secret=0;
 if(m=='classic'){G.lv=opt.lv||S.level;G.follow=!opt.lv||opt.lv==S.level}
@@ -1724,12 +1778,12 @@ else if(m=='target'){G.round=opt.round||Math.max(1,S.x.best.tp+1);G.gone={};G.tg
 else if(m=='endless')G.run={n:1,lives:3,earned:0};
 else if(m=='time')G.run={lv0:Math.max(1,S.level-4),i:0,left:120,earned:0,sum:0};
 else if(m=='sandbox'){sbxEnter()}
-ovHide();setHome(false);reset();if(m=='sandbox')sbxPanel(true);toast(MODES.find(x=>x[0]==m)[1]+' mode','#8fe3ff')}
+ovHide();setHome(false);reset();if(m=='sandbox')sbxPanel(true);toast(m=='sq'?'Secret challenge':MODES.find(x=>x[0]==m)[1]+' mode','#8fe3ff')}
 // ----- results -----
-function shotFx(){const d=S.x.dfx,p=P;if(d==1)puff(p,0xffe27a,50,9,'spark');else if(d==2){for(let i=0;i<5;i++){const q=p.clone();q.x+=rnd(-2,2);q.y+=2+rnd(0,3);q.z+=rnd(-2,2);puff(q,[0xff5d73,0x7dffb0,0x8fe3ff,0xffd23f,0xc07bff][i],40,9,'spark')}}else if(d==3)puff(new R.Vector3(p.x,p.y+1,p.z),0xff6fa5,30,5)}
+function shotFx(){const d=S.x.dfx,p=P;if(d==1)puff(p,0xffe27a,50,9,'spark');else if(d==2){for(let i=0;i<5;i++){const q=p.clone();q.x+=rnd(-2,2);q.y+=2+rnd(0,3);q.z+=rnd(-2,2);puff(q,[0xff5d73,0x7dffb0,0x8fe3ff,0xffd23f,0xc07bff][i],40,9,'spark')}}else if(d==3)puff(new R.Vector3(p.x,p.y+1,p.z),0xff6fa5,30,5);else if(d>=4&&scReady)scDfx(d,p)}
 function worldDone(L){const w=Math.floor((L-1)/10);if(w>5)return;for(let i=w*10+1;i<=w*10+10;i++)if(!S.x.done[i])return;if(S.x.med['w'+w])return;S.x.med['w'+w]=nowDay();const m=150*(w+1);S.money+=m;toast('🥇 World complete: '+MAPS[WORLDS[w]][0]+'! +$'+m,'#ffd23f');addXP(120)}
 function dBase(L){return GSP&&G.mode=='classic'?Math.round(2*L*rwMul(GSP)):2*L}
-function win(wc){if(state!='fly')return;state='done';endRec(1);G.ck=G.ck0+T;wc=wc||cups[0];const m=G.mode,mult=wc.mult||1,L=G.lv;let pay=0,xp=0,html='',first=0,after=null,card=null;const lv=live();
+function win(wc){if(state!='fly')return;if(G.mode=='sq'){const f=sqVerify();if(f){miss(f);return}}state='done';endRec(1);G.ck=G.ck0+T;wc=wc||cups[0];if(scReady)scWinHook(wc);const m=G.mode,mult=wc.mult||1,L=G.lv;let pay=0,xp=0,html='',first=0,after=null,card=null;const lv=live()&&m!='sq';
 const perfect=!!rec.perfect;
 if(m=='classic'||m=='endless'||m=='time'){
  if(m=='classic'){first=L==S.level;const sp=GSP,base=dBase(L),bon=Math.round(base*(rec.bonus||0)/100),ab=sp&&first?(G.tries<=1?Math.round(base*.25):(sp.par&&G.tries<=sp.par?Math.round(base*.15):0)):0;pay=Math.round(((first?(base+bon+ab)*mult:Math.ceil((base+bon)*mult*.25)))*payMul());xp=first?10+L*1.5:3;
@@ -1751,20 +1805,20 @@ if(m=='classic'||m=='endless'||m=='time'){
    if(G.secret=='ring')labElec();if(G.secret=='ring'&&!S.skins.includes(9)){giveItem('skin',9);toast('🌌 Rare skin unlocked: Cosmic Ball','#c07bff')}}
   if(!G.secret){card=rankFlow('t'+n,{L:n,tries:G.tries,ft:(G.ft||0)+T,wc,perfect,base:3*n,pay,first,k:'trick',bt:(G.req.hoops||0)+(P2.type=='bell'?1:0),bn:G.hoops+(P2.type=='bell'?1:0)});if(card){pay+=card.extra;S.money+=card.extra}}}
  else{pay=Math.round(n*.5*payMul());html='In the cup, but the trick was not completed!<br>+$'+pay+'<br><small>'+(G.req.hoops?'Pass all the hoops. ':'')+(G.req.bell?'Hit the bell first.':'')+'</small>';if(lv)S.money+=pay;xp=2;G.hio=false}
-}else{html='Test shot scored!'}
+}else if(m=='sq'){html=sqWin(wc)}else{html='Test shot scored!'}
 if(lv){stat('wins');const st=S.x.st;st.streak++;st.bestStreak=Math.max(st.bestStreak,st.streak);st.maxd=Math.max(st.maxd,Math.round(wc.x));if(perfect){stat('perfect');xp+=10}if(G.hio){stat('hio');html+='<br><small>HOLE IN ONE!</small>'}
  const dd=S.x.daily;dailyCheck();S.x.daily.sk++;for(const c of S.x.daily.list)if(c.ev=='streak'&&!c.c)c.p=Math.max(c.p,Math.min(c.g,S.x.daily.sk));
  dpush('win');labDrop(first);if(!AB.any)dpush('noab');if(rec.w&&rec.w.type=='stormy')dpush('storm');if(wc.x>=30)dpush('far');addXP(xp);acWin(m,L,first,perfect,wc,card,after);achCheck()}
-sxWin(pay,card);G.hio=false;save();ui();msg.innerHTML=card?'':html;if(card)rkShow(card,m,first,after);cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);shotFx();[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));
+if(m!='sq')sxWin(pay,card);G.hio=false;save();ui();msg.innerHTML=card?'':html;if(card)rkShow(card,m,first,after);cheer();puff(P,0xffd23f,80,8);puff(P,0xff5d73,60,7);shotFx();[523,659,784,1047].forEach((f,i)=>beep(f,.18,'square',i*.11));
 if(card){}
 else if(m=='endless'||m=='time'||m=='classic'||m=='trick'){const k=(S.level-1)/10;
  if(m=='classic'&&first&&Number.isInteger(k)&&k<WORLDS.length)timer=setTimeout(()=>{msg.textContent='';travelPrompt(k)},1500);
  else if(after=='ttend')timer=setTimeout(()=>{msg.textContent='';endRun('Time trial complete!')},2500);
  else timer=setTimeout(reset,quick()?3200:5000)}
-else timer=setTimeout(reset,2500)}
+else timer=setTimeout(m=='sq'?sqAfter:reset,2500)}
 const quick=()=>C(6)||C(12);
 function miss(why){if(state!='fly')return;state='done';endRec(0);G.ck=G.ck0+T;G.ft=(G.ft||0)+T;const m=G.mode;
-if(live()){S.x.st.streak=0;S.x.daily.sk=0}
+if(live()&&m!='sq'){S.x.st.streak=0;S.x.daily.sk=0}
 if(m=='target'){const left=G.ammo,all=G.tgHit>=G.tgTotal,half=G.tgHit*2>=G.tgTotal;let t=G.hits?G.hits+' target'+(G.hits>1?'s':'')+' hit! +$'+G.tgPay:'No targets hit.';
  if(all){const b=Math.round((5+3*G.round)*payMul());if(live()){S.money+=b;stat('allt');if(!G.secret&&G.round>S.x.best.tp)S.x.best.tp=G.round;addXP(20+G.round*2);achCheck()}t+='<br>ROUND CLEARED! +$'+b;G.round++;G.gone={};G.tgHit=0;G.ammo=3;if(G.secret=='vault'&&live()&&!S.skins.includes(8)){giveItem('skin',8);toast('🥇 Rare skin unlocked: Golden Ball','#ffd23f')}if(G.secret=='vault'){if(live()){S.money+=Math.round(150*payMul());labAdd('gold',2,'Vault loot');labAdd('carbon',1,'Vault loot')}G.secret=0;G.round=Math.max(1,S.x.best.tp+1)}}
  else if(left<=0){t+='<br>Out of shots. '+(half?'Next round!':'Try this round again.');if(half){if(live()&&G.round>S.x.best.tp)S.x.best.tp=G.round;G.round++}G.gone={};G.tgHit=0;G.ammo=3}
@@ -1788,8 +1842,8 @@ case 3:for(let i=0;i<2;i++)sp(1,p,[(r()-.5)*4,(r()-.5)*4,(r()-.5)*4],.15,.14,.02
 case 4:sp(1,p,[(r()-.5)*.5,(r()-.5)*.5,(r()-.5)*.5],.6,.32,.05,new R.Color().setHSL(trH,1,.55),.95,0,.5);break;
 case 5:sp(1,p,[(r()-.5)*2,(r()-.2)*2,(r()-.5)*2],.8,.2,.02,C0(r()<.5?0xffe27a:0xffffff),1,2,.6);break;
 case 6:for(let i=0;i<3;i++)sp(1,p,[(r()-.5)*6,(r()-.5)*6,(r()-.5)*6],.12,.13,.02,C0(r()<.5?0xfff3a0:0xffffff),1,0,.1);break;
-case 7:sp(1,p,[Math.cos(trH*12.5)*1.5,.5,Math.sin(trH*12.5)*1.5],.7,.3,.05,C0(0xffd23f),.9,0,.5);break}}
-function modeTick(dt,now){FT.anim.forEach(f=>f(now/1000));if(AB.cd>0)AB.cd=Math.max(0,AB.cd-dt);
+case 7:sp(1,p,[Math.cos(trH*12.5)*1.5,.5,Math.sin(trH*12.5)*1.5],.7,.3,.05,C0(0xffd23f),.9,0,.5);break;default:if(k>=8&&scReady)scTrail(k,p)}}
+function modeTick(dt,now){FT.anim.forEach(f=>f(now/1000));if(scReady)scTick(dt);if(AB.cd>0)AB.cd=Math.max(0,AB.cd-dt);
 if(AB.slowT>0){AB.slowT-=dt;if(AB.slowT<=0)AB.ts=1}
 if(!home&&state=='aim'&&FT.mov.length&&ovHidden()){G.ck+=dt;moveAt(G.ck)}
 if(G.mode=='time'&&G.run&&!home&&(state=='aim'||state=='fly')&&ovHidden()){G.run.left-=dt;if(G.run.left<=0){G.run.left=0;if(state=='fly')state='done';clearTimeout(timer);endRun("Time's up!")}}
@@ -1799,7 +1853,7 @@ function decoBuild(){const k=S.x.dec;if(!k)return;const g=new R.Group();lvl.add(
 for(const s of[-1,1]){if(k==1){const cols=[0xff5d73,0xffd23f,0x7dffb0,0x8fe3ff];for(let i=0;i<18;i++){const f=mesh(new R.ConeGeometry(.28,.6,3),cols[i%4],-3+i*3,3.2-Math.sin(i*Math.PI/6)*.0,s*6.5,g);f.rotation.x=Math.PI;f.castShadow=false}mesh(cyl(.03,.03,2.6),0x6b4a2b,-3,1.3,s*6.5,g);mesh(cyl(.03,.03,2.6),0x6b4a2b,48,1.3,s*6.5,g)}
 else if(k==2){for(let i=0;i<8;i++){const x=-2+i*6;mesh(cyl(.04,.04,2.4),0x4a3a2a,x,1.2,s*5.5,g);mesh(ball3(.25),mat(0xffd27a,{emissive:0xffb347,emissiveIntensity:1.4}),x,2.5,s*5.5,g).castShadow=false}}
 else if(k==3){for(let i=0;i<4;i++){const x=4+i*11,c=[0xff5d73,0xffd23f,0x8fe3ff,0x7dffb0][i];mesh(ball3(.7),c,x,3.2+Math.sin(i)*.4,s*(7+(i%2)*2),g).scale.y=1.2;mesh(cyl(.01,.01,3),0xffffff,x,1.6,s*(7+(i%2)*2),g)}}
-else if(k==4){for(let i=0;i<9;i++){const x=-2+i*5.5,z=s*(5+(i%3)),h=2+(i%3)*.4;mesh(cyl(.06,.06,h),0x3f8f4a,x,h/2,z,g);const hd=mesh(new R.CylinderGeometry(.5,.5,.08,18),0xffc928,x,h,z,g);hd.rotation.z=Math.PI/2.4;mesh(ball3(.2),0x5a3a1a,x+.05,h,z,g)}}}}
+else if(k==4){for(let i=0;i<9;i++){const x=-2+i*5.5,z=s*(5+(i%3)),h=2+(i%3)*.4;mesh(cyl(.06,.06,h),0x3f8f4a,x,h/2,z,g);const hd=mesh(new R.CylinderGeometry(.5,.5,.08,18),0xffc928,x,h,z,g);hd.rotation.z=Math.PI/2.4;mesh(ball3(.2),0x5a3a1a,x+.05,h,z,g)}}else if(k==5&&scReady)scDeco(g,s)}}
 // ----- level select / secrets helpers -----
 const SECRETS=[['vault','Gold Vault','🏆','Find 3 hidden stars to unlock.',()=>Object.keys(S.x.sec).length>=3,'Eight tiny gold targets. Reward: the rare Golden Ball skin.'],['ring','Ring Run','🌌','Hidden on the title screen. Click the title 7 times!',()=>S.x.egg>=7,'Five hoops in a row. Reward: the rare Cosmic Ball skin.']];
 function startSecret(id){sxSecret(id);setMap(0);if(id=='vault')startMode('target',{secret:'vault',round:6});else startMode('trick',{secret:'ring',lv:13})}
@@ -2107,7 +2161,7 @@ if(own)h+=`<small>Upgrades used: ${nUp}/3. Each costs money and one matching mat
 else if(d)h+=`<small>Craft cost: $${lfee(d)} + ${d.mats.map(i=>LMI[i].name).join(' + ')}</small><br>`;
 if(own)h+=lb('equip',K.eq==d.key?'Unequip':'Equip',K.eq==d.key?'':d.key)+' ';else if(tg.std)h+=lb('equip','Use standard ball','',!K.eq)+' ';
 h+=lb('test','🎯 Test this ball',d&&own?d.key:'');return h}
-function labDraw(){const K=labK(),tg=labTarget(),own=Object.keys(K.own).length,tot=Object.keys(LRC).length;
+function labDraw(){const K=labK(),tg=labTarget(),own=Object.keys(K.own).filter(k=>LRC[k]&&!LRC[k].x).length,tot=scLK().length;
 $('labT').innerHTML=`<b style="font-size:18px">${ic('h_lab','sm')} Ball Laboratory</b><span>${ic('r_money','sm')} $${S.money}</span><span style="flex:1"></span>${lb('test',ic('mo_classic','sm')+' Test chamber')}${lb('book','📖 Collection '+own+'/'+tot)}${lb('eye','👁')}${lb('exit','✕ Exit')}`;
 $('labL').innerHTML='<h4>Materials</h4><small>Tap a name to put it in the machine. Rare materials cost more, or must be found.</small>'+MATS.map(m=>{const M=LMI[m[0]],n=K.mat[M.id]||0,sel=LS.a==M.id||LS.b==M.id,
 bl=M.price<0?'Not sold':S.x.pl<M.lvl?'🔒 Lv.'+M.lvl:'Buy $'+M.price;return`<div class="mr ${sel?'sel':''}"><button class="mn" style="color:${RARC[M.rar]}" data-l="pick:${M.id}" title="${M.desc}">${M.ic} ${M.name}</button><b>×${n}</b>${lb('buy',bl,M.id,M.price<0||S.x.pl<M.lvl||S.money<M.price)}<br><small>${RARN[M.rar]}: ${M.desc}</small></div>`}).join('');
@@ -2146,7 +2200,7 @@ test(k){labTest(k)},book(){ovShow('labbook')},eye(){$('lab').classList.toggle('h
 function labEquip(k){const K=labK();k=k||'';if(k&&!K.own[k])return;K.eq=k||null;labRecalc();buildBall();ballM.position.copy(P);save();ui();LS.msg=k?LRC[k].name+' equipped. It is used in your shots now.':'Standard ball equipped.';LS.v=undefined;labRefresh()}
 $('lab').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-l]');if(!b||b.disabled)return;const i=b.dataset.l.indexOf(':'),a=i<0?b.dataset.l:b.dataset.l.slice(0,i),x=i<0?undefined:b.dataset.l.slice(i+1);if(LACT[a])LACT[a](x)};
 // ----- collection book -----
-SCR.labbook=()=>{const K=labK(),all=Object.values(LRC),own=all.filter(d=>K.own[d.key]).length;
+SCR.labbook=()=>{const K=labK(),all=scLV(),own=all.filter(d=>K.own[d.key]).length;
 let h=nav('Ball collection book')+`<p>${own} / ${all.length} balls collected. Finish a rarity to claim a reward.</p>`;
 for(let r=0;r<6;r++){const L=all.filter(d=>d.rar==r),n=L.filter(d=>K.own[d.key]).length,done=n==L.length,got=K.rew['r'+r],rw=LREW[r];
 h+=`<h3 style="color:${RARC[r]}">${RARN[r]} (${n}/${L.length})</h3><p><small>Set reward: $${rw[0]} + ${rw[2]} ${LMI[rw[1]].name}</small> ${got?'<b>Claimed ✓</b>':bt('lclaim:'+r,'Claim reward',!done)}</p><div class="grid">`+L.map(d=>{const o=K.own[d.key],known=labKnown(d),st=labDef(d.key).st,ab=d.ab?LABA[d.ab]:null;
@@ -2156,8 +2210,8 @@ return card('i:u_q','???','<small>Secret combination. Experiment with different 
 const allDone=all.every(d=>K.own[d.key]);
 h+=`<h3>Master chemist</h3><p><small>Collect every ball: $25000 and 500 XP</small> ${K.rew.all?'<b>Claimed ✓</b>':bt('lclaim:all','Claim reward',!allDone)}</p>`;return h};
 ACT.leq=k=>{labEquip(k);redraw()};
-ACT.lclaim=r=>{const K=labK();if(r=='all'){if(K.rew.all||!Object.values(LRC).every(d=>K.own[d.key]))return;K.rew.all=1;S.money+=25000;addXP(500);toast('🏆 Master chemist! +$25000','#ffd23f')}
-else{const i=+r,L=Object.values(LRC).filter(d=>d.rar==i);if(!(i>=0&&i<6)||K.rew['r'+i]||!L.every(d=>K.own[d.key]))return;K.rew['r'+i]=1;const w=LREW[i];S.money+=w[0];addXP(30+i*30);labAdd(w[1],w[2],RARN[i]+' set reward');toast('📚 '+RARN[i]+' set complete! +$'+w[0],RARC[i])}
+ACT.lclaim=r=>{const K=labK();if(r=='all'){if(K.rew.all||!scLV().every(d=>K.own[d.key]))return;K.rew.all=1;S.money+=25000;addXP(500);toast('🏆 Master chemist! +$25000','#ffd23f')}
+else{const i=+r,L=scLV().filter(d=>d.rar==i);if(!(i>=0&&i<6)||K.rew['r'+i]||!L.every(d=>K.own[d.key]))return;K.rew['r'+i]=1;const w=LREW[i];S.money+=w[0];addXP(30+i*30);labAdd(w[1],w[2],RARN[i]+' set reward');toast('📚 '+RARN[i]+' set complete! +$'+w[0],RARC[i])}
 beep(880,.2,'triangle');save();ui();redraw();if(labOn)labDraw()};
 // ----- economy: where materials come from -----
 function labAdd(id,n=1,why){const K=labK();if(!LMI[id])return;K.mat[id]=Math.min(9999,(K.mat[id]||0)+n);K.st.found+=n;toast('🧪 '+(why||'Found')+': '+LMI[id].ic+' '+LMI[id].name+(n>1?' ×'+n:''),RARC[LMI[id].rar])}
@@ -2175,12 +2229,15 @@ if(a=='rocket'){LB.rk=1.1;evt('lrk',P)}
 else if(a=='shock'){evt('lshock',P);labSmash(3.6);const n=V.length()||1;V.multiplyScalar(1+1.6/n)}
 else if(a=='tele'){evt('tele',P);P.addScaledVector(V.clone().normalize(),6);evt('tele',P)}
 else if(a=='grav'){LB.gT=2.6;evt('lgrav',P)}
-else if(a=='brake'){AB.brakeT=1.3;evt('lbrake',P)}}
+else if(a=='brake'){AB.brakeT=1.3;evt('lbrake',P)}
+else if(a=='glitch'){evt('tele',P);P.addScaledVector(V.clone().normalize(),5);V.z+=(cup.z-P.z)*.9;evt('tele',P)}
+else if(a=='dev'){LB.dv=3;evt('lgrav',P)}
+else if(a=='cosmic'){LB.cs=3.6;evt('lgrav',P)}}
 function labSmash(r){for(const q of obs)if(!q.dead&&q.brk&&q.m.position.distanceTo(P)<r){q.dead=1;G.dead=1;lvl.remove(q.m);rec.gone.push([T,q.m]);evt('break',q.m.position);stat('breaks');dpush('break')}}
 function labBounce(vn){if(vn>-1)return 1;const du=LB.st.du;let m=1;
-if(vn<-(5.5+du*1.5)){if(!LB.crack){LB.crack=1;LB.cr++;evt('lcrack',P)}else if(du<=1){evt('break',P);miss('Shattered!');return -1}}
+if(vn<-(5.5+du*1.5)&&LB.ab!='anc'){if(!LB.crack){LB.crack=1;LB.cr++;evt('lcrack',P)}else if(du<=1){evt('break',P);miss('Shattered!');return -1}}
 if(LB.crack)m*=.55;
-if(vn<-2){LB.bn++;if(LT.on)LT.bn++;
+if(vn<-2){LB.bn++;if(LT.on)LT.bn++;if(LB.ab=='anc'&&!LB.an){LB.an=1;m*=1.35;evt('ldb',P)}
 if(LB.ab=='dbounce'&&!LB.dbn){LB.dbn=1;m*=1.9;evt('ldb',P)}
 if(LB.ab=='expl'&&!LB.exp){LB.exp=1;evt('lboom',P);labSmash(4.2);V.y+=2.2}}
 return m}
@@ -2189,7 +2246,11 @@ if(LB.drag>0){const k=1-LB.drag*h;V.x*=k;V.y*=k;V.z*=k}
 if(LB.rk>0){LB.rk-=h;const n=V.length()||1,f=10*h/n;V.x+=V.x*f;V.y+=V.y*f;V.z+=V.z*f;if((LB.tk-=h)<=0){LB.tk=.06;evt('lthr',P)}}
 if(LB.gT>0){LB.gT-=h;V.y+=grav*.7*h;if((LB.tk-=h)<=0){LB.tk=.12;evt('lgrav',P)}}
 if(a=='magnet'&&d<7&&d>.3){const f=8*h/d;V.x+=dx*f;V.y+=dy*f;V.z+=dz*f;if((LB.mk-=h)<=0){LB.mk=.2;evt('lmag',P)}}
-if(a=='ice'&&P.y<.4&&(LB.ik-=h)<=0&&V.length()>1){LB.ik=.08;evt('lice',P)}}
+if(a=='ice'&&P.y<.4&&(LB.ik-=h)<=0&&V.length()>1){LB.ik=.08;evt('lice',P)}
+if(a=='void'&&d<11&&d>.3){const f=9*h/d;V.x+=dx*f;V.y+=dy*f;V.z+=dz*f}
+if(LB.dv>0){LB.dv-=h;V.y+=grav*h;V.x-=WA.x*h;V.z-=WA.z*h}
+if(LB.cs>0){LB.cs-=h;V.y+=grav*.7*h}
+if(a=='fgt'){if(!LB.fa&&V.y<0&&P.y>1.5){LB.fa=1;V.x*=1.1;evt('lthr',P)}if(LB.bn>=1&&d>.3)V.z+=dz*Math.min(1,3/d)*h*1.6}}
 // ----- test chamber (no rewards, no progress) -----
 function labTest(k){const K=labK();labExit(1);LT={on:1,res:LT.res||{},h:0,bn:0,A:k!==undefined&&k!==''&&K.own[k]?k:(K.eq||''),B:'',sb:G.sb};
 G.sb=sbxClean({name:'Test',cup:{x:30,z:0},items:[]});startMode('sandbox');G.edit=false;sbxPanel(false);
@@ -2275,9 +2336,9 @@ g.textAlign='left';g.font='bold '+Math.round(h*.045)+'px monospace';const rk=S.x
 rec:['PERSONAL RECORDS',1024,576,(g,w,h,A)=>{sxC.bg(g,w,h,'PERSONAL RECORDS');const rc=S.x.sx.rc;g.textBaseline='middle';g.font=Math.round(h*.04)+'px monospace';SXR.forEach((r,i)=>{const y=h*.22+i*h*.075,q=rc[r[0]];g.textAlign='left';g.fillStyle=i<3?['#ffd23f','#c3cad6','#e0975a'][i]:'#8fb4c8';g.fillText((i+1)+'. '+r[1].replace('Most difficult level completed','Hardest level').replace('Most money from one level','Best level payout').replace('Most targets hit in one shot','Targets in 1 shot').replace('Most successful shots in a row','Shots in a row').replace('Best level completion time','Best level time').replace('Most accurate shot','Best accuracy'),w*.03,y);g.textAlign='right';g.fillStyle='#7dffb0';g.fillText(q?sxFmt(r[0],q.v*(A<1?Math.max(.01,A):1)):'-',w*.78,y);g.fillStyle='#6a8aa0';g.fillText(q&&q.d?q.d:'',w*.97,y)})}],
 prog:['PROGRESS',1024,576,(g,w,h,A)=>{sxC.bg(g,w,h,'PROGRESS');const P=sxProg();g.textBaseline='middle';g.font=Math.round(h*.04)+'px monospace';P.forEach((r,i)=>{const y=h*.24+i*h*.105;g.textAlign='left';g.fillStyle='#cfefff';g.fillText(r[0],w*.03,y);g.fillStyle='#0a2a3c';g.fillRect(w*.44,y-h*.025,w*.4,h*.05);g.fillStyle='#35d0ff';g.fillRect(w*.44,y-h*.025,w*.4*Math.min(1,r[1]/Math.max(1,r[2]))*A,h*.05);g.textAlign='right';g.fillStyle='#7dffb0';g.fillText(r[3],w*.97,y)})}]};
 for(const k in SXCH)sxScreens[k]=[SXCH[k][0],1024,448,(g,w,h,A)=>sxChart(g,w,h,k,A)];
-function sxProg(){const X=S.x.sx,K=S.x.lab,nA=ACH.length,uA=Object.keys(S.x.ach).filter(k=>ACH.some(a=>a[0]==k)).length,nb=Object.keys(LRC).length,ob_=Object.keys(K.own).filter(k=>LRC[k]).length,mats=Object.values(K.mat).reduce((a,b)=>a+b,0),
+function sxProg(){const X=S.x.sx,K=S.x.lab,nA=ACH.length,uA=Object.keys(S.x.ach).filter(k=>ACH.some(a=>a[0]==k)).length,nb=scLK().length,ob_=Object.keys(K.own).filter(k=>LRC[k]&&!LRC[k].x).length,mats=Object.values(K.mat).reduce((a,b)=>a+b,0),
 wd=Object.keys(S.x.med).filter(k=>k[0]=='w').length,sk=Object.keys(S.x.sec).length;
-return[['Player level '+S.x.pl,S.x.xp,need(S.x.pl),Math.floor(S.x.xp)+'/'+need(S.x.pl)+' XP'],['Achievements',uA,nA,uA+'/'+nA+' ('+(nA-uA)+' left)'],['Ball discoveries',ob_,nb,ob_+'/'+nb],['Secret recipes found',Object.keys(K.disc).filter(k=>LRC[k]&&LRC[k].sec).length,Object.values(LRC).filter(d=>d.sec).length,Object.keys(K.disc).filter(k=>LRC[k]&&LRC[k].sec).length+'/'+Object.values(LRC).filter(d=>d.sec).length],
+return[['Player level '+S.x.pl,S.x.xp,need(S.x.pl),Math.floor(S.x.xp)+'/'+need(S.x.pl)+' XP'],['Achievements',uA,nA,uA+'/'+nA+' ('+(nA-uA)+' left)'],['Ball discoveries',ob_,nb,ob_+'/'+nb],['Secret recipes found',Object.keys(K.disc).filter(k=>LRC[k]&&LRC[k].sec).length,scLV().filter(d=>d.sec).length,Object.keys(K.disc).filter(k=>LRC[k]&&LRC[k].sec).length+'/'+scLV().filter(d=>d.sec).length],
 ['Materials collected',K.st.found,Math.max(50,K.st.found),sxN(K.st.found)+' found, '+mats+' held'],['Catapult upgrades',S.cats.length-1,CATS.length-1,(S.cats.length-1)+'/'+(CATS.length-1)],['Worlds completed',wd,6,wd+'/6'],['Hidden stars found',sk,Math.max(1,sk,10),sk+''],['Challenges (daily claimed)',X.t.dly,Math.max(10,X.t.dly),X.t.dly+'']]}
 function sxDraw(A){for(const s of sxScr){const g=s.c.getContext('2d');g.save();s.d(g,s.w,s.h,A);g.restore();s.t.needsUpdate=true}if(sxLv){const g=sxLv.c.getContext('2d'),w=sxLv.w,h=sxLv.h;g.clearRect(0,0,w,h);g.fillStyle='#04101ccc';g.fillRect(0,0,w,h);g.strokeStyle='#35d0ff';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffd23f';g.font='bold '+h*.3+'px monospace';g.fillText('LEVEL '+S.x.pl,w/2,h*.34);g.fillStyle='#0a2a3c';g.fillRect(w*.1,h*.62,w*.8,h*.14);g.fillStyle='#7dffb0';g.fillRect(w*.1,h*.62,w*.8*Math.min(1,S.x.xp/need(S.x.pl))*A,h*.14);g.fillStyle='#cfefff';g.font=h*.13+'px monospace';g.fillText(Math.floor(S.x.xp)+' / '+need(S.x.pl)+' XP',w/2,h*.88);sxLv.t.needsUpdate=true}}
 function sxBuild(){sxBuilt=true;sxG=new R.Group();sxG.position.y=SXY;scene.add(sxG);const g=sxG,E=(c,i=1)=>mat(c,{emissive:c,emissiveIntensity:i,roughness:.4}),mk=(geo,m,x,y,z,p=g)=>{const o=mesh(geo,m,x,y,z,p);o.castShadow=false;return o},steel=()=>mm(0x8892a0,.3,.9,{metalness:.8,roughness:.3,envMapIntensity:.8});
@@ -2481,7 +2542,7 @@ const BWN=[null,['Spring Loaded','Score using the Internal Spring'],['Heavy Hitt
 for(let i=1;i<BWN.length;i++)A('ba_w'+i,'bal',BWN[i][0],BWN[i][1],i>=8?3:i>=5?2:1,'b'+i,'',PG(()=>acs().bw[i],1));
 const LO_=()=>nobj(labK_().own),LD_=()=>nobj(labK_().disc);
 F('bal',()=>labK_().st.crafted,[[1,'la_c1','Experimental','Craft your first custom ball',1,'h_lab'],[10,'la_c10','Lab Assistant','Craft 10 balls in the Ball Lab',2,'h_lab'],[50,'la_c50','Production Line','Craft 50 balls in the Ball Lab',3,'h_lab'],[150,'la_c150','Mass Production','Craft 150 balls in the Ball Lab',4,'h_lab']]);
-F('bal',LD_,[[10,'la_d10','Mad Scientist','Discover 10 combinations in the Ball Lab',2,'a_lab10',{title:'alc'}],[25,'la_d25','Researcher','Discover 25 combinations in the Ball Lab',3,'a_lab25'],[40,'la_d40','Professor','Discover 40 combinations in the Ball Lab',4,'a_lab25'],[Object.keys(LRC).length,'la_dall','Material Expert','Discover every material combination',5,'a_lab25']]);
+F('bal',LD_,[[10,'la_d10','Mad Scientist','Discover 10 combinations in the Ball Lab',2,'a_lab10',{title:'alc'}],[25,'la_d25','Researcher','Discover 25 combinations in the Ball Lab',3,'a_lab25'],[40,'la_d40','Professor','Discover 40 combinations in the Ball Lab',4,'a_lab25'],[scLK().length,'la_dall','Material Expert','Discover every material combination',5,'a_lab25']]);
 F('bal',()=>Object.values(labK_().mat||{}).filter(v=>v>0).length,[[5,'la_m5','Material Girl','Hold 5 different materials at once',1,'m_iron'],[9,'la_m9','Stockpile','Hold 9 different materials at once',2,'m_steel'],[14,'la_m14','Periodic Table','Hold all 14 materials at once',4,'m_titanium']]);
 A('la_ep','bal','Epic Brew','Craft an Epic lab ball',3,'m_titanium','',PG(()=>Object.keys(labK_().own).filter(k=>LRC[k]&&LRC[k].rar>=3).length,1));
 A('la_lg','bal','Legendary Brew','Craft a Legendary lab ball',4,'m_electric','',PG(()=>Object.keys(labK_().own).filter(k=>LRC[k]&&LRC[k].rar>=4).length,1));
@@ -2601,7 +2662,7 @@ function acPop(o){let box=$('acn');if(!box){box=document.createElement('div');bo
  let h,r=0;
  if(o.ms){r=4;h=`<div class="dot ico rr4">${ic('tr_gold')}</div><div class="act"><small style="color:${RARC[4]}">MILESTONE REWARD</small><b>${o.k} achievements!</b><span>You earned ${o.txt}</span></div>`}
  else if(o.sum){r=2;h=`<div class="dot ico rr2">${ic('h_ach')}</div><div class="act"><small style="color:${RARC[2]}">ACHIEVEMENTS</small><b>${o.sum} achievements unlocked!</b><span>+${o.pts} achievement points. See the Achievements menu.</span></div>`}
- else{const a=o.a,m=acMeta(a);r=m.r;h=`<div class="dot ico rr${r}">${achIc(a)}</div><div class="act"><small style="color:${RARC[r]}">${RARN[r].toUpperCase()} ACHIEVEMENT</small><b>${a[1]}</b><span>${a[2]}</span><em>${rwText(a)}</em></div>`}
+ else{const a=o.a,m=acMeta(a);r=m.r;h=`<div class="dot ico rr${r}">${achIc(a)}</div><div class="act"><small style="color:${RARC[r]}">${(m.rn||RARN[r]).toUpperCase()} ACHIEVEMENT</small><b>${a[1]}</b><span>${a[2]}</span><em>${rwText(a)}</em></div>`}
  const d=document.createElement('div');d.className='acp r'+r+(r>=4?' acfx':'')+(r==5?' acmy':'');d.innerHTML=h;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();acSound(r);if(r>=4)burst(d,r==5?['👑','🌟','✨','💎']:['⭐','✨','🏆'],r==5?22:14);
  setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},r>=4?6500:4500)}
 // ---- tracking hooks (only real, live play; replays never count) ----
@@ -2649,7 +2710,7 @@ function acFiltered(){const q=AF.q.trim().toLowerCase(),ci=Object.fromEntries(AC
  return ACH.map((a,i)=>[a,i]).filter(([a])=>{const m=acMeta(a),got=!!S.x.ach[a[0]];if(AF.c!='all'&&m.c!=AF.c)return false;if(AF.r>=0&&m.r!=AF.r)return false;if(AF.s=='done'&&!got)return false;if(AF.s=='todo'&&got)return false;if(q&&!(m.s&&!got?'secret achievement':a[1]+' '+a[2]).toLowerCase().includes(q))return false;return true})
  .sort((x,y)=>ci[acMeta(x[0]).c]-ci[acMeta(y[0]).c]||acMeta(x[0]).r-acMeta(y[0]).r||x[1]-y[1]).map(x=>x[0])}
 function acCard(a){const m=acMeta(a),got=!!S.x.ach[a[0]],hid=m.s&&!got;let p=[0,1];if(!hid){try{p=m.p()}catch(e){}}
- const rl=`<span class="arl" style="background:${RARC[m.r]}">${RARN[m.r]}</span> <span class="apt">${ACPT[m.r]} pts</span>`,cat=ACAT.find(c=>c[0]==m.c);
+ const rl=`<span class="arl" style="background:${RARC[m.r]}">${m.rn||RARN[m.r]}</span> <span class="apt">${ACPT[m.r]} pts</span>`,cat=ACAT.find(c=>c[0]==m.c);
  let d=`${rl}<br>${acDesc(a)}<br>`;
  if(hid)d+='<small>Reward: ???</small>';
  else{if(got)d+=`<small>Unlocked ${S.x.ach[a[0]]}</small>`;else{const tot=p[1]>1;d+=(tot?`${bar(p[0],p[1])}<small class="aprg">${acFmt(p[0])} / ${acFmt(p[1])}</small>`:'<small class="aprg">Not yet achieved</small>')}d+=`<br><small>Reward: ${rwText(a)}</small>`}
@@ -2789,4 +2850,790 @@ q(pdL.vel,PD.vel,pp,ar(.3,[v.x,v.y,v.z]));q(pdL.acc,PD.acc&&fly,pp,ar(.15,ac));q
 if(PD.traj&&state!='done')pdSet(pdL.traj,pdPredict(p0,v,ws,80),80);else pdL.traj.visible=false;
 pdC.forEach((c2,i)=>{const e=PD.cp[i];if(e&&PD.col){pdSet(c2[0],[[e[0]-.12,e[1],e[2]],[e[0]+.12,e[1],e[2]]],2)}else c2[0].visible=false;if(e&&PD.nrm)pdSet(c2[1],[[e[0],e[1],e[2]],[e[0]+e[3],e[1]+e[4],e[2]+e[5]]],2);else c2[1].visible=false});
 const sp=Math.hypot(v.x,v.y,v.z),t=$('pdt');if(t)t.innerHTML=`v ${sp.toFixed(1)} m/s<br>a ${Math.hypot(...ac).toFixed(1)} m/s2<br>g ${grav.toFixed(1)}<br>power ${Math.round(aim.p*100)}% E ${BPc.E.toFixed(0)} J<br>spin ${(Math.hypot(ws.x,ws.y,ws.z)*9.55).toFixed(0)} rpm<br>mass ${BPc.m.toFixed(2)} mu ${BPc.mu.toFixed(2)}`}catch(e){PD.on=0;if(pdEl)pdEl.style.display='none'}}
+
+// ================= SECRETS: core data, save, discovery, rewards, icons =================
+// every discovery goes through scFind(id). ids are prefixed: sp_ spot, k_ collectible, v_ vault, r_ room, cd_ code, ch_ character, q_ challenge, cl_ clue, b_ ball, fr_ fragment
+const SCKD={nut:['Golden Nut','#ffc928','Trade these with the Collector.'],tok:['Mystery Token','#c07bff','Pays for odd little favours.'],coin:['Ancient Coin','#e8c36a','Opens the Golden Vault. Also used in trades.'],gear:['Strange Gear','#9fb3c8','The Engineer wants these.'],crys:['Glowing Crystal','#7ee8ff','Raw material for exotic balls.'],key:['Secret Key','#ffd23f','Some doors only open for keys.'],part:['Ball Part','#ff8a5c','Used to build strange balls.']};
+// id:[kind, name, where (shown after it is found)]
+const SCO={
+ tok1:['tok','Token under the Customize screen','Hidden in a glint in the Customize menu.'],nut1:['nut','Trophy room nut','Hidden in the Trophy room.'],tok2:['tok','Profile token','Hidden in the Profile menu.'],
+ gear1:['gear','Achievement gear','Hidden in the Achievements menu.'],coin1:['coin','Daily coin','Hidden in the Daily menu.'],coin2:['coin','Shop coin','Hidden in the Shop.'],
+ gear2:['gear','Statistics gear','Hidden in the Statistics Room.'],crys1:['crys','Lab crystal','Hidden in the Ball Lab collection book.'],crys2:['crys','Modes crystal','Hidden in the Game modes menu.'],
+ part1:['part','World map part','Hidden on the World map.'],nut2:['nut','Collections nut','Hidden in Collections.'],tok3:['tok','Settings token','Hidden in Settings.'],gear3:['gear','Level list gear','Hidden in a world level list.'],
+ nut3:['nut','Meadow nut','Floating behind the cup on Green Hills.'],tok4:['tok','Desert token','Inside the hidden cup in the Desert Canyon.'],nut4:['nut','The well-hidden nut','Only visible from one aiming angle in the Frozen Peaks.'],
+ coin3:['coin','Island coin','Floating over the Tropical Islands.'],gear4:['gear','Volcano gear','Beside the lava on Volcano Valley.'],crys3:['crys','Space crystal','Drifting in low gravity.'],crys4:['crys','Deep space crystal','Very high in Space World.'],key1:['key','Peg key','Awarded for the peg sequence in the Tropical Islands.'],
+ nut5:['nut','Vault safe nut','Inside the safe in The Vault.'],part2:['part','Vault vent part','Behind a vent in The Vault.'],key2:['key','Basement key','In a crate in the Basement.'],coin4:['coin','Basement coin','In the Basement.'],
+ part3:['part','Engineer part','A gift from the Engineer.'],gear5:['gear','Engineer gear','A gift from the Engineer.'],part4:['part','Factory part','In the Abandoned Factory.'],
+ crys5:['crys','Underground crystal','On a shelf in the Underground Laboratory.'],crys6:['crys','Hatch crystal','Behind the Underground Laboratory hatch.'],key3:['key','Route key','Reward for the Hidden Route challenge.']};
+const SCCLUE={
+ door:['A flicker at the end of the sentence','VAULT-O: ...signal found. Authorised users only. State the code.'],
+ c1:['The first door','The first door answers to the name of the first ball, and to the number of stars that hide in the worlds.'],
+ old:['Archive note','ARCHIVE: first name of this place was BALLISTIC BONKERS.'],
+ wood:['Old wood','Old wood remembers. Three knocks, and it will speak.'],
+ ice:['Cold','Ice breaks for what falls, never for what flies.'],
+ g1:['Golden lock, first','The golden door counts in four. The first is where the day begins.'],
+ g2:['Golden lock, second','The second is the lantern of the night.'],
+ g3:['Golden lock, third','The third is the one that fell and still glitters.'],
+ g4:['Golden lock, fourth','The fourth turns, and turns, and turns.'],
+ base:['Floors','Curiosity opens floors. Three secrets, and the floor will listen.'],
+ fact:['Machines asleep','The Forgotten lies where the machines went to sleep.'],
+ rhyme:['The door rhyme','The first throw needed something that grew. The second kept it from bending when the world turned white. The third was never needed, only wanted, and it shone. The fourth was left in a place nobody builds any more. The last was what remained when all else was said.'],
+ pulse:['A pulse','Under the lab, something keeps time. Four lights, four notes.'],
+ serial:['Serial order','The final console reads serials in the order of the door rhyme.'],
+ anc1:['Wall inscription I','As many as the worlds a ball may roam.'],
+ anc2:['Wall inscription II','As many as the letters that rate a throw, from S down to F.'],
+ anc3:['Wall inscription III','As many as the fragments that were gathered.'],
+ dev:['Backstage','If it works on one machine, say so.'],
+ forge:['The forge','The forge remembers one word: FORGE.'],
+ hist:['History','The machine was never lost. It was taken apart, so that no single hand could hold it.'],
+ legend:['A name for the story','The old word was LEGEND. Someone, long ago, tried to make it one.'],
+ post:['Beyond the last world','The Launcher was not the first. It was the key. Look past the last world.']};
+// collectibles found / clues found are "secrets" too
+const SPT={ // hidden symbols in menus
+ home:{n:'The Terminal',r:1},cust:{n:'The first door',r:0},troph:{n:'Trophy room glint',r:0},prof:{n:'Profile glint',r:0},ach:{n:'Old wood',r:0},daily:{n:'Daily glint',r:0},shop:{n:'Shop glint',r:0},
+ stats:{n:'Statistics archive',r:2},lab:{n:'Under the lab',r:2},modes:{n:'Modes glint',r:0},worlds:{n:'Cold clue',r:1},coll:{n:'Collections glint',r:0},set:{n:'The strange tone',r:2},levels:{n:'Level list glint',r:0}};
+// what each hidden symbol gives: [collectible, clue, message]
+const SPA={
+ home:[0,'door','A faint flicker where the sentence ends... a screen wakes up.'],
+ cust:['tok1','c1','Something glints behind the menu. A mystery token, and a message.'],
+ troph:['nut1','g2','A golden nut was wedged behind the trophies.'],
+ prof:['tok2',0,'A token was tucked behind your profile card.'],
+ ach:['gear1','wood','A strange gear, and a message scratched into the corner.'],
+ daily:['coin1',0,'An ancient coin hidden in the daily list.'],
+ shop:['coin2',0,'An ancient coin fell behind the shop counter.'],
+ stats:['gear2','old','A hidden archive opens. A gear, an old name, and a door marked TESTING.'],
+ lab:['crys1','g3','A crystal hums behind the collection book. Under the lab, a hatch.'],
+ modes:['crys2',0,'A crystal glows between the game modes.'],
+ worlds:['part1','ice','A ball part, and a note about ice.'],
+ coll:['nut2','g4','A golden nut hides in Collections.'],
+ set:['tok3',0,'A strange tone plays. It sounds like four notes. A token drops out.'],
+ levels:['gear3',0,'A gear was hidden in the level list.']};
+// vaults and rooms
+const SCRM={ // id:[name, kind('vault'|'room'), theme bg, theme accent, keeper]
+ vault:['The Vault','vault','#141a2e','#7dffb0','vaulto'],basement:['The Basement','vault','#1b1410','#ffb36b','launcher'],workshop:['The Workshop Vault','vault','#171d26','#6ec6ff','engineer'],
+ golden:['The Golden Vault','vault','#2a2108','#ffd23f','collector'],forbidden:['The Forbidden Vault','vault','#1f0f1f','#ff4fa8','champion'],master:['The Master Vault','vault','#0b0b22','#c07bff',''],
+ ulab:['Underground Laboratory','room','#07211b','#5cffc9',''],factory:['Abandoned Catapult Factory','room','#231a14','#ff9a4a',''],testing:['Secret Testing Facility','room','#10192a','#7bb7ff',''],
+ dev:['The Developer Room','room','#0f1018','#9dff7a',''],ancient:['The Ancient Vault','room','#0a0a14','#ffcf5a','']};
+const SCCH={ // characters [name, title, colour]
+ vaulto:['VAULT-O','The Keeper Machine','#7dffb0'],launcher:['The Mysterious Launcher','Stands where nobody should','#ffb36b'],engineer:['The Engineer','Knows every bolt','#6ec6ff'],collector:['The Collector','Trades in rare things','#ffd23f'],champion:['The Forgotten Champion','Never missed. Almost.','#ff4fa8']};
+const SCCOLN=Object.keys(SCO);
+const SCCD={ // codes: code:[name, where, reward, at]
+ WOODEN12:['Vault door','The first ball and the stars',{m:250},'any'],
+ BONKERS:['The old name','An archive note',{m:500,title:'old'},'any'],
+ KNOCK3:['Three knocks','Old wood remembers',{m:300,clue:'fact'},'basement'],
+ GOLD7:['Island stamp','Stamped on the island coin',{m:400,item:['dfx',4]},'any'],
+ ICE9:['Ice engraving','Engraved on the hanging ice',{m:400,item:['trail',9]},'any'],
+ DEEPER:['Deeper','VAULT-O talks',{m:150},'any'],
+ SPARKS:['Good sparks','The Engineer talks',{m:200,item:['lfx',4]},'any'],
+ TRUSTME:['Trust me','The Mysterious Launcher talks',{m:200,title:'trs'},'any'],
+ NUTCASE:['Nutcase','The Collector talks',{m:300,mat:['gold',2]},'any'],
+ FORGE:['The forge','A detective gets told',{m:600,mat:['titanium',2]},'any'],
+ LEGEND:['Legend','A true secret master is told',{m:1200,item:['trail',10]},'any'],
+ CHALLENGER:['Challenger','Odd Angle challenge',{m:300,item:['trail',8]},'any'],
+ ONEBOUNCE:['One bounce','Single Bounce challenge',{m:300,item:['lfx',5]},'any'],
+ VOIDCALL:['Void call','Floor Is Lava challenge',{m:500,item:['trail',9]},'any'],
+ DEVMODE:['Developer mode','A note in the Developer Room',{m:500,title:'dvl'},'dev'],
+ REMEMBER:['Remember','Message in the Ancient Vault',{m:2000,title:'rem'},'ancient']};
+// Konami alias
+const SCKONAMI=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright'];
+// challenges
+const SCQN=['odd','one','seq3','pogo','lava','route','imp','fd1','fd2','fd3','fd4','fd5','seq4'];
+// secret balls (registered into the Ball Lab as quest balls)
+const SCBALL={
+ glitch:['Glitch Ball',4,['electric','carbon'],'glitch','It flickers. Press F to short-circuit forward.','#35ffd0'],
+ void:['Void Ball',4,['magnetic','titanium'],'void','Drags itself toward the cup like a tiny black hole.','#8a4cff'],
+ ancient:['Ancient Ball',4,['stone','gold'],'anc','Older than the game. Never cracks, and the first hard bounce is stronger.','#d8b56a'],
+ dev:['Developer Ball',5,['electric','gold'],'dev','Press F for DEBUG MODE: no gravity pull, no wind and no collisions for 3 seconds.','#9dff7a'],
+ invis:['Invisible Ball',4,['glass','ice'],'ghost','Barely there. No air drag and only 40% wind.','#bfe9ff'],
+ cosmic:['Cosmic Ball',5,['carbon','titanium'],'cosmic','Press F to drop gravity to 30% for 3.6 seconds, leaving stars behind.','#6a5cff'],
+ gmb:['Golden Mystery Ball',5,['gold','steel'],'gmb','Pays 50% more money on every win.','#ffc928'],
+ fgt:['The Forgotten Ball',5,['titanium','electric'],'fgt','Remembers its flight: boosts at the top of the arc and bends toward the cup after the first bounce.','#6fe0d0']};
+// shelf: things you can claim. req = needs (not spent). pay = spent collectibles.
+const SCSH=[
+ {id:'vl_lfx',room:'vault',n:'Vault sparks',d:'A launch effect.',rw:{item:['lfx',4]},need:{p:'safe'}},
+ {id:'vl_money',room:'vault',n:'Vault stash',d:'$1000 from the safe.',rw:{m:1000},need:{p:'safe'}},
+ {id:'bs_skin',room:'basement',n:'Basement dust',d:'Launch effect with a ghostly puff.',rw:{item:['lfx',5]},need:{ch:'launcher',n:3}},
+ {id:'wk_gyro',room:'workshop',n:'Gyro Stabiliser',d:'Catapult upgrade: wind pushes your ball 30% less.',rw:{up:'gyro'},pay:{gear:1}},
+ {id:'wk_echo',room:'workshop',n:'Echo Coil',d:'Catapult upgrade: +5% launch speed.',rw:{up:'echo'},pay:{gear:1}},
+ {id:'wk_brass',room:'workshop',n:'Workshop brass',d:'A brass catapult skin.',rw:{item:['ck',6]},pay:{gear:1}},
+ {id:'wk_blue',room:'workshop',n:'Blueprint skin',d:'A blueprint catapult skin.',rw:{item:['ck',7]},pay:{gear:1},need:{cl:'old'}},
+ {id:'wk_glitch',room:'workshop',n:'Glitch Ball',d:'Assembled from parts.',rw:{ball:'glitch'},pay:{part:2,tok:1},need:{f:'sp_set'}},
+ {id:'wk_invis',room:'workshop',n:'Invisible Ball',d:'Needs the Floor Is Lava challenge.',rw:{ball:'invis'},pay:{crys:1,part:1},need:{q:'lava'}},
+ {id:'gd_ancient',room:'golden',n:'Ancient Ball',d:'Heavy and very old.',rw:{ball:'ancient'},pay:{coin:2},need:{p:'goldlock'}},
+ {id:'gd_gmb',room:'golden',n:'Golden Mystery Ball',d:'Needs the Golden Fragment.',rw:{ball:'gmb'},pay:{nut:3,coin:2},need:{fr:'fr3'}},
+ {id:'gd_skin',room:'golden',n:'Golden Vault skin',d:'A solid gold catapult skin.',rw:{item:['ck',8]},pay:{tok:1},need:{p:'goldlock'}},
+ {id:'gd_lfx',room:'golden',n:'Collector sparkle',d:'A handful of lab gold.',rw:{mat:['gold',3]},pay:{nut:0,tok:0},need:{p:'goldlock'}},
+ {id:'fb_void',room:'forbidden',n:'Void Ball',d:'Do not look at it for long.',rw:{ball:'void'},pay:{crys:3},need:{q:'lava'}},
+ {id:'fb_skin',room:'forbidden',n:'Void Iron skin',d:'A catapult skin that eats light.',rw:{item:['ck',9]},need:{q:'imp'}},
+ {id:'ms_cosmic',room:'master',n:'Cosmic Ball',d:'Made of leftover sky.',rw:{ball:'cosmic'},pay:{crys:2,nut:2}},
+ {id:'ms_rune',room:'master',n:'Rune burst',d:'A landing effect.',rw:{item:['dfx',5]},need:{v:5}},
+ {id:'ms_deco',room:'master',n:'Glowing runes',d:'An environment decoration.',rw:{item:['dec',5]},need:{v:5}},
+ {id:'dv_ball',room:'dev',n:'Developer Ball',d:'Needs 25 secrets and the DEVMODE code.',rw:{ball:'dev'},need:{code:'DEVMODE',s:25,v:'workshop'}}];
+// ===== extra cosmetics (reward only) =====
+TRAILS.push(['Glitch trail',-1],['Void trail',-1],['Ancient embers',-1],['Forgotten flame',-1]);
+LFX.push(['Vault sparks',-1],['Glitch burst',-1],['Forgotten launch',-1]);
+DFX.push(['Gold coin rain',-1],['Rune burst',-1]);
+CSK.push(['Workshop brass',-1,'#c9a24a'],['Blueprint',-1,'#3a6fd8'],['Golden vault',-1,'#f2c230'],['Void iron',-1,'#3b2a66'],['Forgotten Catapult',-1,'#6fe0d0']);
+DECO.push(['Glowing runes',-1]);
+Object.assign(TITLES,{old:'Old Timer',trs:'Trusting Soul',dvl:'Backstage Pass',rem:'THE ONE WHO REMEMBERED',cbr:'Code Breaker',thn:'Treasure Hunter',cur:'The Curious One',det:'Master Detective',vmx:'Vault Master',chs:'The Chosen Launcher',sek:'Secret Keeper'});
+// ===== save =====
+let scOkF=0;
+function scs(){const x=S.x;let s=x.sc;if(!s||typeof s!='object'||Array.isArray(s))s=x.sc={};
+ for(const k of['f','c','k','v','ch','q','qd','cl','n','p','b','fr','up','sp','sh'])if(!s[k]||typeof s[k]!='object'||Array.isArray(s[k]))s[k]={};
+ if(!Array.isArray(s.on))s.on=[];return s}
+function scFix(){const s=scs();const keep=(o,ok)=>{for(const k in o)if(!ok(k,o[k]))delete o[k]};
+ keep(s.f,(k,v)=>SCD[k]&&typeof v=='string');keep(s.c,(k,v)=>SCCD[k]&&v===1);keep(s.k,(k,v)=>SCO[k]&&v===1);keep(s.v,(k,v)=>SCRM[k]&&v===1);keep(s.ch,(k,v)=>SCCH[k]&&Number.isInteger(v)&&v>=0);
+ keep(s.q,(k,v)=>SCQN.includes(k)&&v===1);keep(s.qd,(k,v)=>SCQN.includes(k)&&v===1);keep(s.cl,(k,v)=>SCCLUE[k]&&v===1);keep(s.b,(k,v)=>SCBALL[k]&&v===1);keep(s.fr,(k,v)=>/^fr[1-5]$/.test(k)&&v===1);
+ keep(s.up,(k,v)=>(k=='gyro'||k=='echo')&&v===1);keep(s.sp,(k,v)=>SCO[k]===undefined&&['nut','tok','coin','gear','crys','key','part'].includes(k)&&Number.isInteger(v)&&v>=0);
+ keep(s.n,(k,v)=>/^[a-z0-9_]{1,12}$/.test(k)&&typeof v=='number'&&isFinite(v)&&v>=0&&v<1e7);keep(s.p,(k,v)=>/^[a-z0-9_]{1,12}$/.test(k)&&(v===1||(typeof v=='string'&&v.length<14)));keep(s.sh,(k,v)=>v===1&&/^[a-z0-9_]{3,20}$/.test(k));if(s.cm)keep(s.cm,(k,v)=>SCSH.some(i=>i.id==k)&&v===1);
+ s.on=s.on.filter(u=>u=='gyro'||u=='echo').filter((u,i,a)=>a.indexOf(u)==i&&s.up[u]);
+ // owned secret balls must exist in the lab
+ const K=S.x.lab;for(const b in s.b)if(LRC['x'+b]){K.own['x'+b]=1;K.disc['x'+b]=1}
+ return s}
+// ===== registry of everything discoverable =====
+const SCD={};
+(function(){const add=(id,n,g,r)=>SCD[id]={n,g,r};
+ for(const k in SPT)if(!SPA[k][0])add('sp_'+k,SPT[k].n,'spot',SPT[k].r);
+ for(const k in SCO)add('k_'+k,SCO[k][1],'item',SCO[k][0]=='key'?3:SCO[k][0]=='crys'?2:1);
+ for(const k in SCRM)add((SCRM[k][1]=='vault'?'v_':'r_')+k,SCRM[k][0],SCRM[k][1],SCRM[k][1]=='vault'?3:2);
+ for(const k in SCCD)add('cd_'+k,SCCD[k][0],'code',2);
+ for(const k in SCCH)add('ch_'+k,SCCH[k][0],'char',2);
+ for(const k of SCQN)add('q_'+k,k,'chal',3);
+ for(const k in SCCLUE)add('cl_'+k,SCCLUE[k][0],'clue',1);
+ for(const k in SCBALL)add('b_'+k,SCBALL[k][0],'ball',SCBALL[k][1]);
+ for(let i=1;i<=5;i++)add('fr_fr'+i,'Ancient Fragment '+i,'frag',5);
+ for(const[k,n,r]of[['gold','The Golden Lock',3],['konami','The Old Code',1],['btn','The Hidden Button',2],['sw1','First switch',2],['sw2','Second switch',2],['sw3','Third switch',2],['mach','The Central Machine',4],['final','The Final Console',4],['door','The Ancient Door',4],['done','THE FORGOTTEN LAUNCHER',5]])add('sp_'+k,n,'puzzle',r)})();
+const scN=()=>Object.keys(SCD).length,scFound=()=>Object.keys(scs().f).length;
+const scPct=()=>Math.min(100,Math.floor(100*scFound()/scN()));
+const scOK=()=>!ghost&&G.mode!='sandbox'&&state!='replay';
+const scGroup=g=>Object.keys(scs().f).filter(k=>SCD[k]&&SCD[k].g==g).length;
+const scHave=k=>{const s=scs();return Object.keys(s.k).filter(i=>SCO[i][0]==k).length-(s.sp[k]||0)};
+const scFoundK=k=>Object.keys(scs().k).filter(i=>SCO[i][0]==k).length;
+const scVaults=()=>Object.keys(scs().v).filter(k=>SCRM[k][1]=='vault').length;
+const scAllVaults=()=>Object.keys(SCRM).filter(k=>SCRM[k][1]=='vault');
+// ===== discovery notification =====
+const SCRC=['#c3cad6','#6be58a','#4aa8ff','#c07bff','#ffb020','#ff4fa8'];
+let scQ=[],scQb=0;
+function scPop(o){scQ.push(o);if(!scQb)scNext()}
+function scNext(){const o=scQ.shift();if(!o){scQb=0;return}scQb=1;let b=document.getElementById('scn');if(!b){b=document.createElement('div');b.id='scn';document.body.appendChild(b)}
+ const big=o.r>=4,c=SCRC[o.r||0];b.className='on r'+(o.r||0)+(big?' big':'');b.style.setProperty('--c',c);
+ b.innerHTML=(big?'<i class="ring"></i><i class="ring r2"></i>':'')+'<div class="sci">'+(o.ic||ic('u_q'))+'</div><div class="sct"><small>'+(o.top||'SECRET DISCOVERED')+'</small><b>'+o.t+'</b>'+(o.d?'<span>'+o.d+'</span>':'')+'</div>';
+ if(o.sound!==false)scSnd(o.r||0);if(big){const f=$('fl');if(f){f.style.background=c;f.style.opacity=.55;setTimeout(()=>{f.style.opacity=0},180)}}
+ setTimeout(()=>{b.classList.remove('on');setTimeout(scNext,350)},big?4200:2900)}
+function scSnd(r){const n=[[523,659],[523,659,784],[587,740,880],[523,659,784,1047],[392,523,659,784,1047],[330,440,523,659,880,1175]][Math.min(5,r)];n.forEach((f,i)=>beep(f,.16,r>=3?'triangle':'square',i*.09));if(r>=4)beep(70,.8,'sine',.1,35)}
+// ===== rewards =====
+function scGiveBall(id){const k='x'+id,K=S.x.lab;if(K.own[k])return 0;K.own[k]=1;K.disc[k]=1;scs().b[id]=1;return 1}
+function scRew(rw,quiet){rw=rw||{};const out=[];
+ if(rw.m){S.money+=rw.m;out.push('$'+rw.m)}if(rw.x)addXP(rw.x);
+ if(rw.item){const[kd,i]=rw.item;giveItem(kd,i);const L={trail:TRAILS,lfx:LFX,dfx:DFX,ck:CSK,dec:DECO}[kd];out.push(L?L[i][0]:'item')}
+ if(rw.mat){labAdd(rw.mat[0],rw.mat[1],'Secret reward');out.push(rw.mat[1]+' '+LMI[rw.mat[0]].name)}
+ if(rw.title){const x=S.x;acs();if(TITLES[rw.title]&&!x.ti.includes(rw.title)){x.ti.push(rw.title);out.push('title: '+TITLES[rw.title])}}
+ if(rw.up){const s=scs();if(!s.up[rw.up]){s.up[rw.up]=1;if(s.on.length<2)s.on.push(rw.up);out.push(rw.up=='gyro'?'Gyro Stabiliser':'Echo Coil')}}
+ if(rw.ball){if(scGiveBall(rw.ball)){out.push(SCBALL[rw.ball][0]);scFind('b_'+rw.ball)}}
+ if(rw.clue)scClue(rw.clue,1);
+ if(rw.col){scCol(rw.col,1)}
+ if(!quiet&&out.length)toast('Reward: '+out.join(', '),'#ffe27a');return out}
+function scClue(id,quiet){if(!SCCLUE[id])return;const s=scs();if(s.cl[id])return;s.cl[id]=1;scFind('cl_'+id,quiet)}
+function scCol(id,quiet){const o=SCO[id];if(!o)return;const s=scs();if(s.k[id])return;s.k[id]=1;scFind('k_'+id,quiet)}
+// the single discovery entry
+function scFind(id,quiet,extra){if(!SCD[id]||!scOK())return false;const s=scs();if(s.f[id])return false;s.f[id]=nowDay();const d=SCD[id];
+ const[g,nm]=[d.g,d.n];let ico='u_q',r=d.r||0;
+ if(id.startsWith('k_')){const o=SCO[id.slice(2)];ico='sk_'+o[0];r=o[0]=='key'?3:o[0]=='crys'?2:1}
+ else if(id.startsWith('v_'))ico='v_'+id.slice(2);else if(id.startsWith('r_'))ico='v_'+id.slice(2);else if(id.startsWith('b_'))ico='xb_'+id.slice(2);else if(id.startsWith('fr_'))ico=id.slice(3);
+ else if(id.startsWith('ch_'))ico='ch_'+id.slice(3);else if(id.startsWith('cl_'))ico='u_clue';else if(id.startsWith('q_'))ico='u_sq';else if(id.startsWith('cd_'))ico='u_code';
+ const top={spot:'HIDDEN SYMBOL FOUND',item:'COLLECTIBLE FOUND',vault:'VAULT UNLOCKED',room:'SECRET ROOM FOUND',code:'CODE ACCEPTED',char:'SOMEONE IS HERE',chal:'SECRET CHALLENGE',clue:'CLUE DISCOVERED',ball:'SECRET BALL',frag:'ANCIENT FRAGMENT'}[g]||'SECRET DISCOVERED';
+ const isFr=id.startsWith('fr_');S.money+=quiet?0:[40,80,150,300,600,1500][Math.min(5,r)];if(!quiet)addXP([10,20,40,80,160,400][Math.min(5,r)]);
+ if(!quiet)scPop({t:id.startsWith('cl_')?SCCLUE[id.slice(3)][0]:id.startsWith('q_')?scqName(id.slice(2)):nm,top,r,ic:ic(ico),d:extra});
+ if(typeof scAfterFind=='function')scAfterFind(id);save();return true}
+// ===== little UI pieces =====
+const scqName=k=>(typeof SCQ=='object'&&SCQ[k])?SCQ[k].n:k;
+const scSp=(id,g)=>`<span class="sp" data-sp="${id}">${g||'◈'}</span>`;
+// ===== icons =====
+const iSq=(c)=>iC(32,32,26,c)+iC(32,32,17,ish(c,.3),2.5);
+IC.sk_nut=()=>iC(32,36,19,'#ffc928')+iL('M32 17V55',IK,2.5)+iL('M17 30Q32 40 47 30',IK,2.5)+iR(28,8,8,10,3,'#8a5a2b',2.5)+iH(25,29);
+IC.sk_tok=()=>iC(32,32,23,'#c07bff')+iC(32,32,15,'#e6cdff',2.5)+iL('M26 27Q26 21 32 21Q38 21 38 27Q38 31 32 33V37',IK,3.5)+iC(32,43,2,IK,0);
+IC.sk_coin=()=>iC(32,32,23,'#e8c36a')+iC(32,32,16,'#f7e09f',2.5)+iL('M25 40L32 23L39 40M28 35H36',IK,3);
+IC.sk_gear=()=>iGear(32,32,25,9,'#9fb3c8',10);
+IC.sk_crys=()=>iP('M32 5L49 24L41 59H23L15 24Z','#7ee8ff')+iL('M15 24H49M32 5L27 24L32 59M32 5L37 24L32 59',IK,2)+iSpark(46,12,5,'#fff');
+IC.sk_key=()=>iC(19,32,12,'#ffd23f')+iC(19,32,4.5,'#fff',2.5)+iR(29,29,27,7,2,'#ffd23f',3)+iR(47,36,6,9,1,'#ffd23f',2.5)+iR(38,36,6,7,1,'#ffd23f',2.5);
+IC.sk_part=()=>iC(32,39,17,'#ff8a5c')+iR(25,7,14,15,3,'#cfd8e6')+iL('M23 39H41',IK,3)+iL('M32 22V28',IK,3)+iH(26,33);
+IC.fr1=()=>iP('M12 50L20 12L46 8L53 40L34 57Z','#a9713a')+iL('M21 20L41 17M23 32L47 28M26 44L45 42','#5a3418',2.5);
+IC.fr2=()=>iP('M10 40L24 10L50 13L55 44L28 57Z','#bfe9ff')+iL('M24 10L31 36L55 44M31 36L10 40',IK,2)+iSpark(44,22,5,'#fff');
+IC.fr3=()=>iP('M15 53L10 23L36 7L55 25L47 55Z','#ffc928')+iL('M10 23L30 31L55 25M30 31L47 55',IK,2.5)+iSpark(40,18,5,'#fff');
+IC.fr4=()=>iP('M9 34L26 9L53 15L51 47L24 56Z','#5c4b82')+iC(32,32,8,'#c07bff')+iL('M24 9L32 24M51 47L38 38M9 34L24 32',IK,2);
+IC.fr5=()=>iP('M32 5L55 26L45 58H19L9 26Z','#fff')+iStar(32,32,13,5.5,'#ffd23f')+iL('M9 26H55',IK,2);
+for(const k in SCRM){const[,kind,bg,ac]=SCRM[k];IC['v_'+k]=()=>iC(32,32,26,bg)+iC(32,32,19,ish(ac,-.45),2.5)+iC(32,32,6,ac,2.5)+iL('M32 13V22M32 42V51M13 32H22M42 32H51',ac,3)}
+IC.v_vault=()=>iC(32,32,27,'#8d99a6')+iC(32,32,18,'#c3cad6')+iC(32,32,6,'#7dffb0')+iL('M32 14V24M32 40V50M14 32H24M40 32H50',IK,3.5);
+IC.v_basement=()=>iR(8,10,48,46,3,'#6b4a35')+iP('M14 56V30Q32 8 50 30V56Z','#2a1c14')+iR(24,34,16,10,2,'#8a6a45');
+IC.v_workshop=()=>iGear(24,30,18,6,'#6ec6ff',8)+iGear(46,42,12,4,'#9fb3c8',8);
+IC.v_golden=()=>iR(10,26,44,28,4,'#ffc928')+iP('M10 26Q32 4 54 26Z','#ffe27a')+iC(32,38,5,'#6b4a00',2.5);
+IC.v_forbidden=()=>iP('M32 5L58 56H6Z','#ff4fa8')+iL('M32 22V40',IK,4.5)+iC(32,48,2.8,IK,0);
+IC.v_master=()=>iC(32,32,26,'#1c1c4a')+iStar(32,32,22,10,'#c07bff',6)+iC(32,32,6,'#fff',2.5);
+IC.v_ulab=()=>iR(18,10,28,8,3,'#cfd8e6')+iP('M22 18V30L10 52Q8 58 14 58H50Q56 58 54 52L42 30V18Z','#5cffc9')+iC(28,46,3,'#fff',0)+iC(38,50,2,'#fff',0);
+IC.v_factory=()=>iR(8,30,48,26,2,'#8a5a3a')+iP('M8 30L8 14L22 24V14L36 24V14L50 24V30Z','#a06a44')+iR(44,8,8,18,2,'#6a4a3a');
+IC.v_testing=()=>iR(8,12,48,32,4,'#10192a')+iC(32,28,12,'#7bb7ff')+iC(32,28,6,'#ff5d73')+iR(22,46,20,6,2,'#7bb7ff');
+IC.v_dev=()=>iR(8,12,48,32,4,'#222')+iL('M16 22L24 28L16 34M28 36H40',"#9dff7a",3.5)+iR(22,46,20,6,2,'#9dff7a');
+IC.v_ancient=()=>iP('M10 58V28Q10 6 32 6Q54 6 54 28V58Z','#3a3a52')+iP('M20 58V30Q20 16 32 16Q44 16 44 30V58Z','#0a0a14')+iC(32,38,5,'#ffcf5a',2.5)+iL('M32 16V30',IK,2.5);
+IC.ch_vaulto=()=>iR(12,14,40,36,6,'#8d99a6')+iC(24,30,6,'#7dffb0')+iC(40,30,6,'#7dffb0')+iL('M22 42H42',IK,3.5)+iL('M32 8V14',IK,3);
+IC.ch_launcher=()=>iP('M32 6Q50 6 50 28V58H14V28Q14 6 32 6Z','#3a2a22')+iC(26,30,3.5,'#ffb36b',0)+iC(38,30,3.5,'#ffb36b',0)+iL('M24 44Q32 40 40 44',IK,3);
+IC.ch_engineer=()=>iC(32,36,20,'#f2c9a0')+iR(12,18,40,12,5,'#6ec6ff')+iC(24,24,6,'#fff',2.5)+iC(40,24,6,'#fff',2.5)+iL('M25 46Q32 52 39 46',IK,3);
+IC.ch_collector=()=>iC(32,34,20,'#e8d2a8')+iP('M14 22Q32 0 50 22Z','#6a2a8a')+iC(32,16,4,'#ffd23f',2)+iC(25,34,3,IK,0)+iC(39,34,3,IK,0)+iL('M26 46Q32 50 38 46',IK,3);
+IC.ch_champion=()=>iP('M32 6L50 18V40Q50 54 32 58Q14 54 14 40V18Z','#6a2a5a')+iStar(32,30,10,4.5,'#ff4fa8')+iL('M24 44H40',IK,3);
+IC.u_clue=()=>iR(10,12,44,40,4,'#f2e7c8')+iL('M18 24H46M18 32H46M18 40H34',IK,3)+iC(46,44,8,'#ff5d73',2.5);
+IC.u_sq=()=>iC(32,32,24,'#ff8a1f')+iC(32,32,15,'#fff2d6',2.5)+iC(32,32,6,'#ff4fa8',2.5);
+IC.u_code=()=>iR(10,14,44,36,5,'#1c2230')+iL('M18 26L26 32L18 38M30 40H44',IK==''?'#fff':'#7dffb0',3.5);
+IC.u_secret=()=>iP('M32 6L54 18V34Q54 50 32 58Q10 50 10 34V18Z','#2a2150')+iC(32,30,6,'#ffd23f',2.5)+iR(29,34,6,12,2,'#ffd23f',2.5);
+IC.u_nopeek=()=>iC(32,32,24,'#2a2150')+iL('M24 24Q24 18 32 18Q40 18 40 24Q40 29 32 31V36',IK==''?'#fff':'#c07bff',3.5);
+for(const k in SCBALL){const b=SCBALL[k],c=b[5];IC['xb_'+k]=()=>iBall(c)+(k=='glitch'?iL('M12 26H30M34 40H52M20 46H28',IK,3):k=='void'?iC(32,32,9,'#07000f',2.5)+iL('M10 32Q32 8 54 32',c,2.5):k=='ancient'?iL('M20 24L26 36L20 46M44 22L38 34L44 44',IK,3):k=='dev'?iL('M20 28L26 34L20 40M32 42H44',IK,3):k=='invis'?iC(32,32,22,'none',2.5,'stroke-dasharray="4 4"'):k=='cosmic'?iStar(32,32,12,5,'#fff',5,-90,2)+iSpark(46,16,5,'#fff'):k=='gmb'?iL('M26 26Q26 20 32 20Q38 20 38 26Q38 30 32 32V36',IK,3.5)+iC(32,42,2,IK,0):iStar(32,32,11,4.5,'#fff',5,-90,2.5)+iL('M32 8V14M32 50V56',IK,3))}
+IC.t8=()=>iR(8,14,14,10,2,'#35ffd0')+iR(26,26,20,10,2,'#ff4fa8')+iR(14,40,24,10,2,'#35ffd0')+iR(42,44,12,8,2,'#ffd23f');
+IC.t9=()=>iC(32,32,24,'#07000f')+iC(32,32,16,'#2a0a45',2.5)+iC(32,32,6,'#8a4cff',2.5);
+IC.t10=()=>iFlame(32,34,.95,'#8a4cff','#ffcf5a');
+IC.t11=()=>iFlame(32,34,1.05,'#6fe0d0','#fff');
+IC.l4=()=>iStar(32,32,22,9,'#7dffb0',8,-90,2.5)+iC(32,32,5,'#fff',2);
+IC.l5=()=>iR(10,14,22,14,2,'#35ffd0')+iR(30,26,24,14,2,'#ff4fa8')+iR(14,38,22,14,2,'#ffd23f');
+IC.l6=()=>iFlame(32,34,1.05,'#6fe0d0','#fff')+iStar(32,22,14,6,'#fff',8,-90,2);
+IC.d4=()=>iC(20,24,9,'#ffd23f')+iC(42,18,8,'#ffd23f')+iC(32,40,10,'#ffd23f')+iC(46,46,7,'#ffd23f');
+IC.d5=()=>iC(32,32,22,'none',3)+iL('M32 12V22M32 42V52M12 32H22M42 32H52',IK=='x'?'':'#ffcf5a',3.5)+iStar(32,32,10,4,'#ffcf5a',4,-90,2.5);
+IC.e5=()=>iR(14,22,36,32,6,'#3a3a52')+iL('M24 30V46M32 28V48M40 32V44',IK==''?'':'#ffcf5a',3.5);
+IC.k6=()=>iCat('#c9a24a');IC.k7=()=>iCat('#3a6fd8');IC.k8=()=>iCat('#f2c230');IC.k9=()=>iCat('#3b2a66');IC.k10=()=>iCat('#6fe0d0')+iSpark(50,14,6,'#fff');
+IC.u_gyro=()=>iC(32,32,22,'#6ec6ff')+iC(32,32,14,'#bfe9ff',2.5)+iL('M10 32H54M32 10V54',IK,2.5);
+IC.u_echo=()=>iCoil(18,10,28,44,6,'#ffcf5a')+iSpark(52,14,5,'#fff');
+IC.fl_ach=()=>iStar(32,30,24,10,'#6fe0d0',6)+iC(32,30,8,'#fff',2.5)+iL('M24 54H40',IK,3.5);
+IC.fl_tr=()=>iP('M18 8H46V26Q46 40 32 44Q18 40 18 26Z','#6fe0d0')+iR(26,44,12,8,2,'#6fe0d0')+iR(20,52,24,6,2,'#3a6a66')+iStar(32,24,8,3.5,'#fff',5,-90,2);
+IC.u_sec=()=>iP('M32 6L54 18V34Q54 50 32 58Q10 50 10 34V18Z','#2a2150')+iStar(32,32,11,5,'#ffd23f',5,-90,2.5);
+
+// ===== secret balls live in the Ball Lab registry (flag x) =====
+for(const id in SCBALL){const b=SCBALL[id],k='x'+id;LRC[k]={key:k,mats:b[2].slice().sort(),name:b[0],rar:b[1],ab:b[3],sec:0,desc:b[4],x:id};const st={w:5,sp:5,bn:5,du:5,ae:5,fr:5,val:5};for(const m of LRC[k].mats)for(const q in LMI[m].d)st[q]+=LMI[m].d[q];for(const q in st)st[q]=Math.max(0,Math.min(10,st[q]));LRC[k].base=st}
+Object.assign(LABA,{glitch:['Glitch jump','','a','Active (F): short-circuits 5 m forward and snaps toward the cup line.',0],void:['Void pull','','p','Passive: a strong pull toward the cup from 11 m away.',0],anc:['Ancient hide','','p','Passive: never cracks, and the first hard bounce is stronger.',0],
+ dev:['Debug mode','','a','Active (F): 3 seconds with no gravity pull, no wind and no collisions.',0],ghost:['Ghost','','p','Passive: no air drag and only 40% wind.',0],cosmic:['Cosmic drift','','a','Active (F): gravity drops to 30% for 3.6 seconds.',0],gmb:['Golden touch','','p','Passive: +50% money from every win.',0],fgt:['Remembered flight','','p','Passive: speeds up once at the top of the arc, then bends toward the cup after the first bounce.',0]});
+for(const k of['glitch','void','anc','dev','ghost','cosmic','gmb','fgt']){IC[k]=()=>iBall(SCBALL[k=='anc'?'ancient':k=='ghost'?'invis':k=='fgt'?'fgt':k].slice(5)[0]||'#fff',32,32,18);LABA[k][1]=ic(k,'sm')}
+{const old=S.x.lab;fixSave();scFix()}
+
+// ================= SECRETS: rooms, vaults, characters, terminal, hidden symbols =================
+const scUI={room:'vault',panel:'',msg:'',dial:[0,0,0,0],si:[],slots:[0,0,0,0,0],say:{}};
+const SCSYM=['☀','☾','★','⚙','✦','❄'],SIMON=[2,0,3,1],SIMF=[330,392,440,523];
+scs().cm=scs().cm||{};
+const scCm=()=>{const s=scs();if(!s.cm||typeof s.cm!='object'||Array.isArray(s.cm))s.cm={};return s.cm};
+const scSecAch=()=>ACH.filter(a=>a[7]&&a[7].s&&S.x.ach[a[0]]).length;
+const scNorm=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14);
+// ---- room art (320 x 180) ----
+const _r=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`,_c=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,_l=(d,c,w=2,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${o}/>`,_p=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+function scArt(id){const R=SCRM[id],bg=R[2],ac=R[3];let b=`<defs><radialGradient id="g_${id}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="${ish(bg,.12)}"/><stop offset="1" stop-color="${ish(bg,-.5)}"/></radialGradient></defs>`+_r(0,0,320,180,`url(#g_${id})`);
+ const floor=c=>_r(0,150,320,30,c)+_l('M0 150H320',ish(c,.2),1.5);
+ if(id=='vault'){b+=floor('#0d1220')+_c(160,92,66,'#2c3442')+_c(160,92,56,'#8d99a6')+_c(160,92,46,'#68758a')+_l('M160 46V138M114 92H206M127 59L193 125M193 59L127 125','#aab6c6',5)+_c(160,92,14,'#202833')+_c(160,92,5,ac,'class="fl"')
+  +_r(36,34,52,70,'#e9dfc0',2)+_l('M44 48H80M44 58H78M44 68H72','#6b5a38',2)+_r(46,80,5,14,'#6b5a38')+_r(54,80,5,14,'#6b5a38')+_r(62,80,5,14,'#6b5a38')+_r(74,80,5,14,'#6b5a38')
+  +_r(246,66,44,66,'#2d3a4a',7)+_c(260,88,6,ac,'class="fl"')+_c(278,88,6,ac,'class="fl"')+_l('M258 108H280',ac,3)+_l('M268 58V66',ac,3)+_c(268,56,3,ac)
+  +_r(96,122,44,36,'#44505e',3)+_c(118,140,7,'#202833')+_r(190,142,40,10,'#202833',2)+_l('M196 147H224','#44505e',2)+_r(284,126,12,30,'#44505e',2)+_c(290,126,6,'#ff5d73')}
+ else if(id=='basement'){b+=floor('#120c08')+_r(0,0,320,150,'#2a1b12')+[0,1,2,3,4,5].map(i=>_l(`M0 ${24+i*24}H320`,'#1b110b',2)).join('')+_p('M110 150V84Q160 28 210 84V150Z','#0c0705')+_l('M110 150V84Q160 28 210 84V150','#6b4a35',4)+_c(160,98,24,'#21140d')+_c(160,98,24,'none','stroke="#ffb36b" stroke-width="2" stroke-dasharray="3 5" class="fl"')
+  +_r(30,124,40,30,'#8a6a45',2)+_l('M30 138H70','#5b4228',2)+_r(64,136,30,22,'#7a5a38',2)+_r(250,100,40,30,'#1a1f2a',3)+_r(256,106,28,16,'#0a2a14',2)+_l('M260 112H278M260 116H272','#7dffb0',1.5)+_l('M160 4V30','#6b4a35',2)+_c(160,34,7,'#ffb36b','class="fl"')+_r(12,76,28,26,'#1d140e',2)+_l('M12 84H40M12 92H40','#3a2a1c',2)+_r(212,138,48,12,'#6b4a35',2)}
+ else if(id=='workshop'){b+=floor('#10161d')+_r(0,0,320,150,'#1c2733')+_c(46,44,24,'#3a5a78')+_c(46,44,10,'#1c2733')+_c(96,34,16,'#4a6a88')+_c(96,34,6,'#1c2733')+_r(180,26,52,50,'#2a5a9a',2)+_l('M188 40H224M188 52H216M188 64H208','#bfe0ff',1.5)+_c(212,44,8,'none','stroke="#bfe0ff" stroke-width="1.5"')
+  +_r(60,118,100,10,'#6a4a2a',2)+_r(66,128,8,26,'#4a3220')+_r(146,128,8,26,'#4a3220')+_c(100,110,8,'#9fb3c8')+_r(224,128,40,22,'#38424e',3)+_p('M220 128H268L260 118H228Z','#4a5666')+_r(286,60,20,90,'#5a4a10',2)+_l('M296 70V140','#ffd23f',2)+_r(240,60,0,0,'#000')+_c(30,110,6,'#6ec6ff','class="fl"')}
+ else if(id=='golden'){b+=floor('#2a1f08')+[40,110,210,280].map(x=>_r(x-8,20,16,130,'#8a6a1a',2)+_r(x-12,16,24,8,'#c9a02a',2)).join('')+_c(160,100,34,'#6a4a0a')+_c(160,100,28,'#c9a02a')+_c(160,100,10,'#6a4a0a')+[0,1,2,3].map(i=>_c(160+Math.cos(i*1.57)*19,100+Math.sin(i*1.57)*19,4,'#ffe27a')).join('')
+  +_l('M130 18Q160 44 190 18','#ffd23f',2)+_c(160,34,5,'#ffd23f','class="fl"')+_r(40,128,56,28,'#7a5a14',3)+_r(40,128,56,10,'#c9a02a',3)+_r(52,150,8,6,'#ffd23f')+[0,1,2,3,4].map(i=>_r(224+i*6,138-i*5,26,10,'#e8c36a',1)).join('')+_r(284,64,24,86,'#3a0a2a',3)+_c(300,106,3,'#ff4fa8')}
+ else if(id=='forbidden'){b+=floor('#12081a')+[0,1,2,3,4].map(i=>_r(i*70-10,0,22,180,i%2?'#2a0a2a':'#3a0a38',0,'opacity=".5"')).join('')+_p('M60 150L80 70L100 150Z','#2a0f33')+_c(80,60,11,'#3a1a44')+_p('M70 74H90V92H70Z','#ff4fa8','opacity=".5"')+_l('M0 20H320M0 36H320','#ff4fa8',1,'opacity=".25"')+_r(14,150,292,6,'#ff4fa8',0,'opacity=".25"')
+  +[0,1,2,3].map(i=>_p(`M${130+i*18} 20l8 16l-16 0z`,'#ff4fa8','class="fl"')).join('')+_r(272,64,32,88,'#1a0a30',3)+_c(288,108,4,'#c07bff','class="fl"')+_l('M180 120H240','#ff4fa8',3)+_l('M190 128H230','#ff4fa8',2)}
+ else if(id=='master'){b+=_c(160,0,150,'#12123a')+[...Array(40)].map((_,i)=>_c((i*83)%320,(i*47)%120,i%5?.8:1.4,'#fff','opacity=".7"')).join('')+_p('M0 150Q160 100 320 150V180H0Z','#0a0a22')+_c(160,70,24,'#c07bff','class="fl" opacity=".85"')+_c(160,70,14,'#fff')+[0,1,2,3,4,5].map(i=>_r(40+i*46,120,18,26,'#1c1c4a',3)+_c(49+i*46,116,5,'#c07bff')).join('')+_r(130,136,60,22,'#1c1c4a',3)+_l('M140 147H180','#c07bff',2.5)}
+ else if(id=='ulab'){b+=floor('#06150f')+[0,1,2].map(i=>_r(34+i*70,34,50,86,'#0a3a2c',8)+_r(34+i*70,34,50,86,'none',8,'stroke="#5cffc9" stroke-width="2"')+_c(59+i*70,86,13+i*2,['#35ffd0','#8a4cff','#ffd23f'][i],'class="fl"')+_c(53+i*70,60,3,'#bfffee')+_c(66+i*70,52,2,'#bfffee')).join('')
+  +_r(250,134,56,12,'#12382c',2)+_c(266,140,5,'#35ffd0','class="fl"')+_c(280,140,5,'#ff4fa8','class="fl"')+_c(294,140,5,'#ffd23f','class="fl"')+_r(14,132,40,22,'#0f2a22',3)+_r(150,128,40,26,'#0f2a22',3)+_p('M158 128l10-12h12l10 12z','#5cffc9','opacity=".7"')}
+ else if(id=='factory'){b+=floor('#140e0a')+_r(0,0,320,150,'#2a1d14')+_p('M0 30L60 6L120 30L180 6L240 30L300 6L320 20V40H0Z','#3a281b')+_r(20,118,280,14,'#3b3b3b')+[0,1,2,3,4,5,6,7].map(i=>_c(34+i*36,125,4,'#8a8a8a')).join('')
+  +_l('M60 112L80 60L100 112M80 60V112M70 86H92','#8a6a45',4)+_l('M180 112L200 62L224 112M200 62V112','#8a6a45',4)+_r(40,134,34,18,'#7a5a38',2)+_r(250,70,44,56,'#1a1f2a',3)+_r(256,78,32,20,'#0a2a14',2)+_l('M262 86H282','#7dffb0',2)+_c(140,56,18,'#4a3a2a')+_c(140,56,7,'#1a120c')+_l('M122 56H158M140 38V74','#6a5a48',3)}
+ else if(id=='testing'){b+=_r(0,0,320,180,'#0c1424')+[...Array(10)].map((_,i)=>_l(`M${i*36} 150V180`,'#1d3050',1.5)).join('')+[0,1,2].map(i=>_l(`M0 ${156+i*10}H320`,'#1d3050',1.5)).join('')+_r(14,24,100,60,'#0a1a30',3)+_r(14,24,100,60,'none',3,'stroke="#7bb7ff" stroke-width="2"')+_l('M24 70L44 52L64 62L84 38L104 48','#7bb7ff',2)
+  +_r(130,70,60,46,'#0a1a30',4)+_c(160,93,14,'#7bb7ff','class="fl"')+_c(160,93,6,'#ff5d73')+[0,1].map(i=>_c(230+i*40,128,12,'#ddd')+_r(222+i*40,138,16,14,'#aaa')).join('')+_r(200,30,100,36,'#0a1a30',3)+_l('M208 54H292M208 44H260','#7bb7ff',1.5)}
+ else if(id=='dev'){b+=floor('#0c0e14')+_r(0,0,320,150,'#12141c')+[0,1,2].map(i=>_r(30+i*84,34,70,50,'#05080c',3)+_r(30+i*84,34,70,50,'none',3,'stroke="#9dff7a" stroke-width="1.5"')+_l(`M${38+i*84} 48H${70+i*84}M${38+i*84} 58H${90+i*84}M${38+i*84} 68H${60+i*84}`,'#9dff7a',1.5)).join('')
+  +_r(20,116,200,10,'#3a2a1c',2)+_r(26,126,8,24,'#2a1a0e')+_r(204,126,8,24,'#2a1a0e')+_r(236,126,26,22,'#fff',3)+_p('M262 132Q276 134 262 144','none','stroke="#fff" stroke-width="3"')+_r(196,60,40,60,'#2a2a2a',2)+_c(216,90,12,'#9dff7a','opacity=".7"')+_r(70,98,24,16,'#fff2a0',1)}
+ else if(id=='ancient'){b+=_r(0,0,320,180,'#08080f')+[0,1,2,3].map(i=>_p(`M${i*80} 150V60Q${i*80+40} 0 ${i*80+80} 60V150Z`,i%2?'#14142a':'#101022')).join('')+floor('#0c0c18')+_p('M110 150V70Q160 10 210 70V150Z','#05050c')+_l('M110 150V70Q160 10 210 70V150','#ffcf5a',3)+_c(160,100,28,'#ffcf5a','class="fl" opacity=".18"')+_c(160,100,16,'none','stroke="#ffcf5a" stroke-width="2"')
+  +[0,1,2,3,4].map(i=>_c(40+i*60,36,5,'#ffcf5a','class="fl" opacity=".8"')).join('')+_r(24,110,52,40,'#1a1a30',3)+_l('M32 120H68M32 130H60M32 140H66','#ffcf5a',1.5)+_r(244,110,52,40,'#1a1a30',3)+_c(270,130,12,'none','stroke="#ffcf5a" stroke-width="2"')+_c(270,130,4,'#ffcf5a')}
+ return `<svg class="scart" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`}
+// ---- hotspots: x,y in art units, g glyph, d 1 = nearly invisible ----
+const scMsg=t=>{scUI.msg=t;redraw()};
+const scHsSeen=id=>{const s=scs();if(!s.sh[id]){s.sh[id]=1;save();achCheck()}};
+const SCDOOR={ // [target, room, requirement text, test]
+ basement:()=>scFound()>=3?'':'The lever is jammed. The floor wants you to have uncovered more first.',
+ workshop:()=>scFoundK('gear')>=3?'':'The workbench has three gear-shaped slots.',
+ golden:()=>(scFoundK('coin')>=3&&scs().c.GOLD7)?'':'The golden door has three coin slots and a stamp reader. Something is stamped GOLD and a number.',
+ forbidden:()=>(scFoundK('key')>=2&&scSecAch()>=6)?'':'Two keyholes, and a plate that reads: SIX SECRETS EARNED.',
+ master:()=>(scVaults()>=5&&scFoundK('key')>=3)?'':'Three keyholes. Five seals. All must be open.',
+ factory:()=>scs().c.KNOCK3?'':'A grate. Sealed, for now.'};
+function scUnlock(id,go){const s=scs();if(!SCRM[id])return;if(!s.v[id]){s.v[id]=1;scFind((SCRM[id][1]=='vault'?'v_':'r_')+id)}save();achCheck();if(go)ovShow('room',id)}
+function scTryDoor(id){const m=SCDOOR[id]?SCDOOR[id]():'';if(m){scMsg(m);return}scUnlock(id,1);}
+const SCHS={
+ vault:[['vl_poster',40,60,'▤',0,()=>{scClue('base');scUI.msg='The poster says: "Curiosity opens floors. Three secrets, and the floor will listen." Under it, tally marks: ▮▮▮  ▮▮▮▮▮▮▮  ▮';redraw()}],
+  ['vl_safe',118,142,'▣',0,()=>{scUI.panel='safe';redraw()}],
+  ['vl_vent',218,152,'≡',1,()=>{if(scs().k.part2)return scMsg('Empty now.');scCol('part2');scMsg('Behind the vent grille: a ball part.')}],
+  ['vl_lever',292,140,'⇩',0,()=>{const m=SCDOOR.basement();if(m)return scMsg(m);const f=!scs().v.basement;scUnlock('basement',1);if(f)toast('The floor slides open.','#ffb36b')}]],
+ basement:[['bs_door',160,100,'◐',0,()=>{scUI.panel='door';redraw()}],
+  ['bs_crate',46,142,'▦',1,()=>{if(scs().k.key2)return scMsg('Just straw.');scCol('key2');scMsg('A secret key was buried in the straw.')}],
+  ['bs_crate2',78,150,'▦',1,()=>{if(scs().k.coin4)return scMsg('Empty.');scCol('coin4');scMsg('An ancient coin rolls out of a cracked crate.')}],
+  ['bs_term',272,118,'▭',0,()=>{scUI.panel='code';redraw()}],
+  ['bs_grate',20,88,'▥',0,()=>{if(scs().v.factory)return scUnlock('factory',1);scTryDoor('factory')},()=>scs().c.KNOCK3],
+  ['bs_bench',232,150,'⚙',0,()=>{const m=SCDOOR.workshop();if(m)return scMsg(m);scUnlock('workshop',1)}]],
+ workshop:[['wk_blue',208,50,'▤',1,()=>{scClue('hist');scMsg('A blueprint of a launcher in five pieces. Written under it: "The machine was never lost. It was taken apart, so that no single hand could hold it."')}],
+  ['wk_anvil',244,140,'▲',1,()=>{beep(220,.08,'square');beep(180,.1,'square',.1);scMsg('CLANG. Sparks fly. Somewhere a code is pleased.')}],
+  ['wk_gdoor',296,92,'▮',0,()=>{const m=SCDOOR.golden();if(m)return scMsg(m);scUnlock('golden',1)}],
+  ['wk_back',20,150,'◀',0,()=>ovShow('room','basement')]],
+ golden:[['gd_lock',160,100,'◎',0,()=>{scUI.panel='gold';redraw()}],
+  ['gd_chest',64,140,'▣',0,()=>{if(scs().fr.fr3)return scMsg('The chest is empty.');scFrag('fr3');scMsg('Inside the chest: the Golden Fragment.')},()=>scs().p.goldlock],
+  ['gd_chand',160,24,'✦',1,()=>scMsg('The chandelier hums a single note.')],
+  ['gd_fdoor',296,100,'▮',0,()=>{const m=SCDOOR.forbidden();if(m)return scMsg(m);scUnlock('forbidden',1)}],
+  ['gd_back',20,150,'◀',0,()=>ovShow('room','workshop')]],
+ forbidden:[['fb_statue',80,96,'♜',1,()=>scMsg('A statue of someone mid-throw. The plate reads: HE NEVER MISSED. ALMOST.')],
+  ['fb_glyph',200,40,'⌬',1,()=>scMsg('A symbol scratched into the wall, over and over: a ball, and a line that bends back on itself.')],
+  ['fb_mdoor',292,96,'▮',0,()=>{const m=SCDOOR.master();if(m)return scMsg(m);scUnlock('master',1)}],
+  ['fb_back',20,150,'◀',0,()=>ovShow('room','golden')]],
+ master:[['ms_console',160,126,'▭',0,()=>scMsg(scs().p.door?'CONSOLE: The door below the Vault has been opened. What it protects is not here.':'CONSOLE: Five pieces. One door, beneath the first vault. The door has a rhyme.')],
+  ['ms_orb',160,64,'◉',1,()=>{scClue('serial');scMsg('The orb whispers: "The final console reads serials in the order of the door rhyme."')}],
+  ['ms_back',20,150,'◀',0,()=>ovShow('room','forbidden')]],
+ ulab:[['ul_t1',60,78,'◍',1,()=>scMsg('A flickering ball floats in the tank. It keeps skipping a frame.')],['ul_t2',130,78,'◍',1,()=>scMsg('A ball in the middle tank pulls the liquid toward it. The tank is slightly tilted.')],['ul_t3',200,78,'◍',1,()=>scMsg('A golden ball floats in the third tank. It looks like it was never meant to be seen.')],
+  ['ul_hatch',272,142,'⌸',0,()=>{scUI.panel='simon';scUI.si=[];redraw()}],
+  ['ul_note',28,142,'▤',1,()=>{scClue('pulse');scMsg('A note: "Under the lab, something keeps time. Four lights, four notes."')}],
+  ['ul_shelf',170,142,'▣',1,()=>{if(scs().k.crys5)return scMsg('Nothing else on the shelf.');scCol('crys5');scMsg('A crystal rests on the shelf.')}]],
+ factory:[['fc_crate',58,142,'▦',1,()=>{if(scs().k.part4)return scMsg('Nothing else in the crate.');scCol('part4');scMsg('A ball part, buried under rusty bolts.')}],
+  ['fc_wheel',140,56,'◍',1,()=>scMsg('A giant flywheel, stopped for years. Someone drew the Launcher on its hub.')],
+  ['fc_term',264,98,'▭',0,()=>{scUI.panel='fac';redraw()}]],
+ testing:[['ts_console',160,100,'▣',0,()=>{scUI.panel='final';redraw()}],
+  ['ts_screen',64,56,'▭',1,()=>{const t=sxT_();scMsg('TEST LOG: '+t.sh+' shots fired, '+t.win+' scored. "Every shot is data. Some data is a door."')}],
+  ['ts_dummy',250,124,'☉',1,()=>scMsg('A test dummy with a tiny target painted on its chest. It looks relieved you did not hit it.')]],
+ dev:[['dv_note',82,106,'▤',0,()=>{scClue('dev');scMsg('A sticky note: "password: DEVMODE. If it works on one machine, say so." Enter DEVMODE in the terminal below.');}],
+  ['dv_mug',248,134,'☕',1,()=>scMsg('World\'s okayest developer. The mug is warm.')],['dv_jar',216,90,'◍',1,()=>scMsg('A jar full of tiny bugs. They are all labelled "works as intended".')],
+  ['dv_code',150,60,'▭',0,()=>{scUI.panel='code';redraw()}]]};
+// ---- panels ----
+function scPanel(id,R){const s=scs(),p=scUI.panel;if(!p)return'';const close=bt('scpanel:','Close panel');let h='<div class="scpn">';
+ if(p=='safe'){h+=`<b>The safe</b><p>Three digits.</p><input id="scin" class="scin" maxlength="3" inputmode="numeric" placeholder="000">${bt('scsafe:','Open')} ${close}`;if(s.p.safe)h+='<p>It is already open.</p>'}
+ else if(p=='code'){h+=`<b>Terminal</b><p>State the code.</p><input id="scin" class="scin" maxlength="14" placeholder="CODE">${bt('sccode:'+id,'Enter')} ${close}`}
+ else if(p=='gold'){h+=`<b>The Golden lock</b><p>Four dials. Click a dial to turn it.</p><div class="dials">${scUI.dial.map((v,i)=>`<button class="dial" data-a="scdial:${i}">${SCSYM[v]}</button>`).join('')}</div>${bt('scgold:','Turn the key')} ${close}`;if(s.p.goldlock)h+='<p>The lock stands open.</p>'}
+ else if(p=='simon'){h+=`<b>The hatch</b><p>Four lights, four notes. Repeat the pulse.</p><div class="simon">${[0,1,2,3].map(i=>`<button class="pad p${i}" data-a="scsimon:${i}"></button>`).join('')}</div><p><small>${scUI.si.length}/4</small></p>${bt('scpulse:','Listen to the pulse')} ${close}`;if(s.p.hatch)h+='<p>The hatch is open.</p>'}
+ else if(p=='fac'){h+=`<b>Factory floor test</b><p>Three wires run to three targets: red, green, blue. The wires cross in the order they were laid.</p><p>${s.q.seq3?'Complete.':'Hit the targets in order, then sink the ball.'}</p>${s.q.seq3?'':bt('scplay:seq3','Start the test')} ${close}`}
+ else if(typeof scPanelQ=='function')h+=scPanelQ(p,id,R);
+ return h+'</div>'}
+// ---- characters ----
+const SCCHAL={launcher:['odd','one'],engineer:['pogo'],collector:['route'],champion:['lava','imp']};
+const SCTALK={
+ vaulto:[['BEEP. Visitor detected. You found the door behind the sentence. Most people read the full stop and move on.'],['I keep things. I do not say what. Things are kept for people who look at the edges of menus.'],['There is a hatch in the floor. It listens for curious people. Count your secrets.'],['If you want to go DEEPER, you know what to say. DEEPER.','DEEPER'],['The safe in the corner is not locked, it is only shy. Tally marks are numbers.'],['Some of what I keep was not made for the game you are playing. I stopped asking whose.']],
+ launcher:[['You are standing where the floor should be. Hm. Welcome.'],['I was a catapult once. Or I built one. My memory flickers like my lantern.'],['Ask yourself why anyone would take apart the finest machine ever made.','cl:hist'],['Say "trust me". People always do. TRUSTME.','TRUSTME'],['Odd Angle. Score from above sixty-six degrees. Nobody ever does.','qd:odd'],['Single Bounce. One touch of the ground. Not two. Not none.','qd:one'],['After you do the Odd Angle, I will tell you a word. It is yours.'],['Five pieces. Five places. A rhyme on the door. The door is behind me.','cl:rhyme']],
+ engineer:[['Mind the sparks. I mean it. A good SPARKS needs a good gear.','SPARKS'],['Everything in here is a copy of something older. The old thing was better.'],['I can bolt secret parts onto your catapult. Bring gears.'],['Here. A part and a gear. I found them in a drawer, and drawers should be emptied.','gift'],['Pogo Party. Springs only. Show me.','qd:pogo'],['The fourth piece sleeps where the machines sleep.','cl:fact'],['The old blueprints show a launcher in five pieces. Nobody could build it twice.']],
+ collector:[['A visitor with pockets! Splendid.'],['I trade in nuts, coins and tokens. Do not ask where I got them.'],['The golden door counts in four. The first is where the day begins.','cl:g1'],['They called me NUTCASE. I framed it.','NUTCASE'],['Hidden Route. I once lost a key in a tunnel. Find it.','qd:route'],['Some things are only beautiful if nobody can find them.']],
+ champion:[['Another one. You are early.'],['I never missed. Almost.'],['The Floor Is Lava. Touch nothing but the cup.','qd:lava'],['When you have done that, I will give you something worse. The Impossible Gauntlet.','imp'],['There was a launcher. I stood beside it when it was dismantled. I will not say who ordered it.'],['The last fragment is not hidden. It is earned.']]};
+function scTalk(c){const s=scs(),L=SCTALK[c];scFind('ch_'+c);let i=s.ch[c]||0;if(i>=L.length)i=L.length-1;else s.ch[c]=i+1;const e=L[i];if(i==s.ch[c]-1||true){const fx=e[1];
+ if(fx&&fx.startsWith('cl:'))scClue(fx.slice(3));else if(fx&&fx.startsWith('qd:')){const q=fx.slice(3);if(!s.qd[q]){s.qd[q]=1;scFind('q_'+q)}}
+ else if(fx=='gift'&&!s.k.part3){scCol('part3',1);scCol('gear5',1);toast('Gift: a Ball Part and a Strange Gear','#6ec6ff')}
+ else if(fx=='imp'&&s.q.lava&&!s.qd.imp){s.qd.imp=1;scFind('q_imp')}
+ else if(fx&&SCCD[fx]&&!s.n['t'+fx.slice(0,9)])s.n['t'+fx.slice(0,9)]=1}
+ scUI.say[c]=e[0].replace(/\b(DEEPER|TRUSTME|SPARKS|NUTCASE)\b/,'<b>$1</b>');scHsSeen('ta_'+c);save();redraw()}
+function scCharBox(R){const c=R[4];if(!c)return'';const s=scs(),ch=SCCH[c],n=s.ch[c]||0,say=scUI.say[c]||'<i>...</i>';
+ const q=(SCCHAL[c]||[]).filter(k=>s.qd[k]);let h=`<div class="sccb" style="--c:${ch[2]}"><div class="scpo" data-a="scpoke:${c}">${ic('ch_'+c)}</div><div class="scsay"><b>${ch[0]}</b> <small>${ch[1]}</small><p>${say}</p>${bt('sctalk:'+c,n?'Talk':'Approach')}`;
+ for(const k of q)h+=bt('scplay:'+k,(s.q[k]?'✓ ':'')+scqName(k));return h+'</div></div>'}
+// ---- shelf ----
+function scNeedOk(nd){if(!nd)return'';const s=scs();
+ if(nd.p&&!s.p[nd.p])return'Something here still has to be solved.';if(nd.ch&&(s.ch[nd.ch]||0)<nd.n)return'Talk to them a little more.';if(nd.cl&&!s.cl[nd.cl])return'A certain clue is missing.';if(nd.f&&!s.f[nd.f])return'Something strange has to be found first.';
+ if(nd.q&&!s.q[nd.q])return'A challenge has to be completed first.';if(nd.fr&&!s.fr[nd.fr])return'A fragment is missing.';if(typeof nd.v=='number'&&scVaults()<nd.v)return'More vaults have to be open.';if(typeof nd.v=='string'&&!s.v[nd.v])return'A vault has to be open.';
+ if(nd.code&&!s.c[nd.code])return'A code is missing.';if(nd.s&&scFound()<nd.s)return'Needs '+nd.s+' secrets found ('+scFound()+').';return''}
+function scPayTxt(p){return Object.keys(p||{}).filter(k=>p[k]>0).map(k=>p[k]+' '+SCKD[k][0]+(p[k]>1?'s':'')).join(', ')}
+function scPayOk(p){for(const k in p||{})if(scHave(k)<p[k])return false;return true}
+function scClaim(id){const it=SCSH.find(i=>i.id==id);if(!it)return;const s=scs(),cm=scCm();if(cm[id])return;
+ const nd=scNeedOk(it.need);if(nd)return scMsg(nd);if(!scPayOk(it.pay))return scMsg('You do not have enough: '+scPayTxt(it.pay)+'.');
+ for(const k in it.pay||{})s.sp[k]=(s.sp[k]||0)+it.pay[k];cm[id]=1;scRew(it.rw);if(it.rw.ball)scs().n.crafted=(scs().n.crafted||0)+1;if(it.pay)scs().n.trades=(scs().n.trades||0)+1;scHsSeen('cl_'+id);save();ui();achCheck();redraw()}
+function scShelf(id){const items=SCSH.filter(i=>i.room==id);if(!items.length)return'';const cm=scCm();
+ return'<h3>Shelf</h3><div class="grid">'+items.map(it=>{const got=cm[it.id],nd=scNeedOk(it.need),ok=!nd&&scPayOk(it.pay),b=it.rw.ball,icn=b?'i:xb_'+b:it.rw.up?'i:u_'+(it.rw.up):it.rw.item?'i:'+({trail:'t',lfx:'l',dfx:'d',ck:'k',dec:'e'}[it.rw.item[0]])+it.rw.item[1]:it.rw.mat?'i:m_'+it.rw.mat[0]:'i:sk_coin';
+  return card(got?icn:'i:u_lock',it.n,it.d+(it.pay?'<br><small>Cost: '+scPayTxt(it.pay)+'</small>':'')+(!got&&nd?'<br><small>'+nd+'</small>':''),got?'<b>Claimed ✓</b>':bt('scclaim:'+it.id,it.pay?'Trade':'Claim',!ok),got?'on':'locked',b?(SCBALL[b][1]):3)}).join('')+'</div>'}
+// ---- room screen ----
+const SCBACK={basement:'vault',workshop:'basement',golden:'workshop',forbidden:'golden',master:'forbidden'};
+SCR.room=function(id){id=id||scUI.room;if(!SCRM[id])id='vault';const R=SCRM[id],s=scs();if(scUI.room!=id){scUI.room=id;scUI.panel='';scUI.msg=''}
+ if(!s.v[id])return nav('Locked')+'<p>This place is closed to you.</p>';
+ const hs=(SCHS[id]||[]).filter(h=>!h[6]||h[6]()),b=`<div class="scscene" style="--bg:${R[2]};--ac:${R[3]}">${scArt(id)}`+hs.map(h=>`<button class="hs${h[4]?' dim':''}" style="left:${h[1]/3.2}%;top:${h[2]/1.8}%" data-a="schs:${id}:${h[0]}" aria-label="">${h[3]}</button>`).join('')+'</div>';
+ const code=(R[4]&&SCCD.WOODEN12)?'':'';
+ let h=`<div class="nav"><button data-a="close">✕ Close</button><button data-a="go:scbook">${ic('u_sec','sm')} Secrets</button><h2>${R[0]}</h2></div>`+b+`<p class="scmsg">${scUI.msg||({vault:'A round door, a humming machine and a poster with tally marks.',basement:'Cold air. A lantern sways though nothing moves it.',workshop:'Warm. Smells of oil.',golden:'Everything glitters. Nothing feels cheap.',forbidden:'A place that was shut for a reason.',master:'The stars are painted on the inside of a dome. Six pedestals wait.',ulab:'Green light, and something bubbling.',factory:'Dust, rust and the shape of a catapult in the shadows.',testing:'A clean room that smells like thunder.',dev:'Glowing monitors, a warm mug and a lot of lint.',ancient:''}[id]||'')}</p>`;
+ h+=scPanel(id,R)+scCharBox(R)+scShelf(id);
+ if(!scUI.panel&&(id=='vault'||id=='basement'||id=='dev'))h+='<p><small>'+bt('scpanel:code','Open the terminal')+'</small></p>';
+ if(id=='ancient'&&typeof scAncientExtra=='function')h+=scAncientExtra();
+ return h};
+// ---- the terminal ----
+SCR.sct=function(){const s=scs();return nav('VAULT-O Terminal')+`<div class="scterm"><pre>> SIGNAL FOUND.\n> AUTHORISED USERS ONLY.\n> STATE THE CODE.</pre><input id="scin" class="scin" maxlength="14" placeholder="CODE" autocomplete="off">${bt('sccode:any','Enter')}<p class="scmsg">${scUI.msg||''}</p><p><small>Codes redeemed: ${Object.keys(s.c).length}. ${s.v.vault?bt('scgo:vault','Enter The Vault'):''}</small></p></div>`};
+function scCode(raw,at){const s=scs(),c0=scNorm(raw);if(!c0)return scMsg('The terminal waits.');const c=c0=='UUDDLR'||c0=='KONAMI'?'KONAMI':c0;
+ if(c=='KONAMI'){scKonami();return}
+ if(!scOK())return;const d=SCCD[c];if(!d||(d[3]!='any'&&d[3]!=at&&!(at=='any'&&d[3]=='basement'&&s.v.basement))){scUI.msg='...';scMsg('The terminal stays silent.');return}
+ if(c=='WOODEN12'&&!s.c.WOODEN12){s.c.WOODEN12=1;scFind('cd_WOODEN12');scUnlock('vault',0);scRew(d[2]);scUI.msg='ACCESS GRANTED.';ovShow('room','vault');toast('The Vault opens.','#7dffb0');return}
+ if(c=='WOODEN12'){scUI.msg='ACCESS ALREADY GRANTED.';return ovShow('room','vault')}
+ if(s.c[c]){scUI.msg='Already redeemed.';return redraw()}
+ s.c[c]=1;scFind('cd_'+c);scRew(d[2]);if(d[2].clue)scClue(d[2].clue);scUI.msg='ACCEPTED: '+d[0];save();achCheck();redraw()}
+function scKonami(){const s=scs();if(!s.v.dev){scUnlock('dev',0);scFind('sp_konami',1)}ovShow('room','dev')}
+// ---- hidden symbols ----
+function scSpot(id){if(!scOK()||!SPA[id])return;const s=scs(),a=SPA[id],fresh=a[0]?!s.k[a[0]]:!s.f['sp_'+id];scHsSeen('sp_'+id);
+ if(a[0])scCol(a[0]);else scFind('sp_'+id);if(a[1])scClue(a[1]);
+ if(fresh)toast(a[2],'#ffe27a');else toast(id=='set'?'The same four notes.':'Nothing new here.','#8fe3ff');
+ if(id=='set')scPulse();
+ if(id=='stats'){scUnlock('testing',0)}if(id=='lab')scUnlock('ulab',0);
+ if(id=='home'){if(!s.v.vault)scMsgReset();ovShow('sct')}
+ if(id=='stats'&&sxOn){scUI.room='testing'}
+ save();achCheck()}
+function scMsgReset(){scUI.msg=''}
+function scPulse(){SIMON.forEach((p,i)=>beep(SIMF[p],.28,'sine',i*.38))}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.sp[data-sp]');if(t){e.stopPropagation();scSpot(t.dataset.sp)}},true);
+// find the places where hidden symbols sit: screens as wrappers
+function scSpotWrap(screen,id,pos){const f=SCR[screen];if(!f)return;SCR[screen]=function(a,b){return f.call(this,a,b)+'<div class="spr" style="'+(pos||'')+'">'+scSp(id,{home:'.'}[id]||'◈')+'</div>'}}
+// ---- ACT ----
+Object.assign(ACT,{
+ scgo(id){if(!SCRM[id])return;if(!scs().v[id]){const m=SCDOOR[id]?SCDOOR[id]():'';if(m)return toast(m,'#ff9f1c');return}ovShow('room',id)},
+ schs(room,id){if(!scOK())return;const h=(SCHS[room]||[]).find(x=>x[0]==id);if(!h)return;scHsSeen(id);scUI.msg='';h[5]()},
+ sctalk(c){if(!scOK())return;scTalk(c)},
+ scpoke(c){const s=scs();s.n['pk'+c.slice(0,5)]=(s.n['pk'+c.slice(0,5)]||0)+1;if(s.n['pk'+c.slice(0,5)]==5){S.money+=200;toast('That tickled. +$200','#ffd23f');scUI.say[c]='Stop poking me.'}else scUI.say[c]=['...','Yes?','Hm.','Do you mind?'][s.n['pk'+c.slice(0,5)]%4];redraw()},
+ scclaim(id){if(scOK())scClaim(id)},
+ sccode(at){const v=document.getElementById('scin');scCode(v?v.value:'',at)},
+ scsafe(){const v=((document.getElementById('scin')||{}).value||'').trim(),s=scs();if(!scOK())return;if(s.p.safe)return scMsg('Already open.');if(v=='371'){s.p.safe=1;scCol('nut5');scMsg('CLICK. The safe opens. A golden nut, and a stash of cash.');S.money+=0;save();achCheck()}else scMsg('The safe does not even blink.')},
+ scpanel(p){scUI.panel=p||'';scUI.msg='';redraw()},
+ scdial(i){i=+i;scUI.dial[i]=(scUI.dial[i]+1)%6;beep(500+i*90,.05,'square');redraw()},
+ scgold(){const s=scs();if(!scOK())return;if([0,1,2,3].every(i=>scUI.dial[i]==[0,1,2,3][i])){if(!s.p.goldlock){s.p.goldlock=1;scMsg('The dials sink into the door. Something inside the chest wakes up.');scFind('sp_gold',1)}else scMsg('Already open.');save()}else scMsg('The lock refuses. Four symbols, in the right order.')},
+ scsimon(i){i=+i;const s=scs();beep(SIMF[i],.22,'sine');if(s.p.hatch)return;scUI.si.push(i);if(SIMON[scUI.si.length-1]!=i){scUI.si=[];scMsg('A wrong note. The hatch resets.');return}
+  if(scUI.si.length==4){s.p.hatch=1;scCol('crys6');scMsg('The hatch opens. A crystal glows underneath.');save();achCheck()}else redraw()},
+ scpulse(){scPulse()},
+ scplay(q){if(typeof startSq=='function')startSq(q)}});
+// konami on the main menu
+{let kb=[];document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(!['arrowup','arrowdown','arrowleft','arrowright'].includes(k)){kb=[];return}if(typeof home=='undefined'||!home||!ov.hidden)return;kb.push(k);kb=kb.slice(-SCKONAMI.length);if(kb.length==SCKONAMI.length&&kb.every((v,i)=>v==SCKONAMI[i])){kb=[];if(scOK())scKonami()}})}
+
+// ================= SECRETS: hidden things inside levels + secret challenge mode =================
+var SCF=[],SQS={gb:0,air:1,seq:0,bad:0,hit:0},SQL=0,scPrevMap=null;
+const scUp=k=>!SQL&&!!scs().on.includes(k);
+const SCCOL3={nut:0xffc928,tok:0xc07bff,coin:0xe8c36a,gear:0x9fb3c8,crys:0x7ee8ff,key:0xffd23f,part:0xff8a5c};
+function scMkObj(col,x,y,z){const kind=SCO[col][0],c=SCCOL3[kind];let g;
+ if(kind=='nut'){g=new R.Mesh(new R.SphereGeometry(.32,16,12),mat(c,{emissive:0xffa000,emissiveIntensity:.9,metalness:.5,roughness:.3}))}
+ else if(kind=='coin'){g=new R.Mesh(new R.CylinderGeometry(.4,.4,.09,20),mat(c,{emissive:0xb88a20,emissiveIntensity:.8,metalness:.6,roughness:.3}));g.rotation.x=1.2}
+ else if(kind=='gear'){g=new R.Mesh(new R.TorusGeometry(.34,.11,6,9),mat(c,{emissive:0x5a7a9a,emissiveIntensity:.8,metalness:.6,roughness:.35}))}
+ else if(kind=='crys'){g=new R.Mesh(new R.IcosahedronGeometry(.36,0),mat(c,{emissive:0x35c8ff,emissiveIntensity:1.1,metalness:.2,roughness:.2}));g.scale.y=1.5}
+ else if(kind=='key'){g=new R.Mesh(new R.TorusGeometry(.26,.08,6,12),mat(c,{emissive:0xffb400,emissiveIntensity:.9,metalness:.7,roughness:.3}))}
+ else if(kind=='tok'){g=new R.Mesh(new R.CylinderGeometry(.34,.34,.1,12),mat(c,{emissive:0x8a4cff,emissiveIntensity:.9}));g.rotation.x=1.2}
+ else{g=new R.Mesh(new R.OctahedronGeometry?new R.OctahedronGeometry(.32,0):new R.IcosahedronGeometry(.3,0),mat(c,{emissive:0xff5a1a,emissiveIntensity:.8}))}
+ g.position.set(x,y,z);g.castShadow=false;lvl.add(g);FT.anim.push(tt=>{g.rotation.y=tt*2.2;g.position.y=y+Math.sin(tt*2.4+x)*.14});return g}
+// level secret table. w = world number (0-5), L = level test, kind of trigger
+const SCL3=[
+ {id:'post',w:0,L:L=>L>=2&&L<=10,t:'post'},
+ {id:'nut3',w:0,L:L=>L>=4&&L<=10,t:'touch',col:'nut3',pos:d=>[d+2.6,1.5,-1.8],r:.75},
+ {id:'tok4',w:1,L:L=>L>=11&&L<=20,t:'btn'},
+ {id:'nut4',w:2,L:L=>L>=21&&L<=30&&L%2==1,t:'ang',col:'nut4',th:.4,pos:()=>[17*Math.cos(.4),5.2,17*Math.sin(.4)],r:1.0},
+ {id:'ice',w:2,L:L=>L>=21&&L<=30&&L%3==0,t:'ice'},
+ {id:'coin3',w:3,L:L=>L>=31&&L<=40,t:'touch',col:'coin3',pos:d=>[Math.max(9,d*.5),3.4,2.6],r:.9,msg:'Stamped on the coin: GOLD7'},
+ {id:'key1',w:3,L:L=>L>=32&&L<=40&&L%2==0,t:'seq'},
+ {id:'gear4',w:4,L:L=>L>=41&&L<=50,t:'touch',col:'gear4',pos:d=>[Math.max(10,d*.55),.7,-6.5],r:.9},
+ {id:'crys3',w:5,L:L=>L>=51&&L<=60,t:'touch',col:'crys3',pos:d=>[Math.max(10,d*.5),6.5,-2.5],r:1.0},
+ {id:'crys4',w:5,L:L=>L>=52&&L<=60&&L%2==0,t:'touch',col:'crys4',pos:d=>[Math.max(12,d*.7),15,2.4],r:1.2}];
+function scBuild(L,d,r){if(G.mode=='sq')return;SCF=[];if(!scOK()||G.mode!='classic'||G.fl)return;const w=Math.max(0,WORLDS.indexOf(S.map||0)),s=scs(),key=G.lv+'|'+(S.map||0);
+ for(const it of SCL3){if(it.w!=w||!it.L(L))continue;
+  if(it.t=='touch'||it.t=='ang'){if(s.k[it.col])continue;const[x,y,z]=it.pos(d),m=scMkObj(it.col,x,y,z);if(it.t=='ang')m.visible=false;SCF.push({t:it.t,col:it.col,m,x,y,z,r:it.r,th:it.th,msg:it.msg,dead:0})}
+  else if(it.t=='post'){if(s.fr.fr1)continue;const x=Math.max(8,d*.5),z=(L%2?-1:1)*x*.42,o=mkOb(x,1.2,z,.2,1.2,.2,0x6b4a2b,{sc:'post'});mesh(box(1,.4,.07),0xb9854f,0,.95,.14,o.m);mesh(box(.12,.5,.1),0x4a3220,0,-.2,0,o.m);SCF.push({t:'post',o})}
+  else if(it.t=='ice'){if(s.fr.fr2)continue;const x=Math.max(12,Math.min(15.5,d*.6)),o=mkOb(x,9.5,0,1.4,.8,1.6,0xbfe9ff,{sc:'ice'});o.m.material=mat(0xbfe9ff,{transparent:true,opacity:.7,roughness:.1,metalness:.1,emissive:0x6fb8ff,emissiveIntensity:.35});SCF.push({t:'ice',o})}
+  else if(it.t=='btn'){if(s.k.tok4&&false)continue;const bx=Math.max(8,d*.45),bz=-bx*.42;const m=mesh(cyl(.7,.7,.12),0xff3b4d,bx,.06,bz,lvl);mesh(new R.TorusGeometry(.72,.07,6,20),0xffffff,bx,.1,bz,lvl).rotation.x=1.57;
+   const c=addCup({x:Math.max(10,d*.78),z:Math.max(10,d*.78)*.3,y:0,r:.95,mult:1,col:0x7dffb0,hidden:G.scBtn&&G.scBtn[key]?0:1,sec:'tok4'});SCF.push({t:'btn',x:bx,z:bz,c,m,key,done:!!(G.scBtn&&G.scBtn[key])})}
+  else if(it.t=='seq'){if(s.k.key1)continue;if(!G.scSq||G.scSq.key!=key)G.scSq={key,n:0};const cols=[0xff3b4d,0x2fd67a,0x4aa8ff],pegs=[];
+   for(let i=0;i<3;i++){const x=Math.max(7,d*(.3+.2*i)),z=(i%2?4:-4),o=mkOb(x,1.1,z,.16,1.1,.16,cols[i],{sc:'peg',i});o.m.material=mat(cols[i],{emissive:cols[i],emissiveIntensity:.35});pegs.push(o)}SCF.push({t:'seq',pegs})}}}
+function scShotStart(){SQS={gb:0,air:1,seq:0,bad:0,hit:0,fx:0,seqN:SQS.seqN||0};for(const f of SCF){if(f.o)f.o.hs=0}}
+function scGone(m){lvl.remove(m);if(rec)rec.gone.push([T,m])}
+function scTouch(f){f.dead=1;scGone(f.m);evt('star',f.m.position.clone());if(!scOK())return;scCol(f.col);if(f.msg)toast(f.msg,'#ffe27a');save();ui();achCheck()}
+function scStep(h){if(G.mode=='sq')sqStep(h);if(!SCF.length)return;
+ for(const f of SCF){
+  if(f.t=='touch'&&!f.dead&&P.distanceTo(f.m.position)<f.r)scTouch(f);
+  else if(f.t=='ang'&&!f.dead&&f.m.visible&&P.distanceTo(f.m.position)<f.r)scTouch(f);
+  else if(f.t=='btn'&&!f.done&&P.y<.9&&Math.hypot(P.x-f.x,P.z-f.z)<.95){f.done=1;G.scBtn=G.scBtn||{};G.scBtn[f.key]=1;f.c.hidden=0;cupMesh(f.c,0x7dffb0);evt('boost',new R.Vector3(f.x,.3,f.z));flash('Something opened!','#7dffb0');scFind('sp_btn',1)}}}
+function scTick(){for(const f of SCF)if(f.t=='ang'&&!f.dead){const on=(state=='aim'||state=='fly')&&Math.abs(aim.yaw-f.th)<.1;if(f.m.visible!==on)f.m.visible=on}}
+// obstacle hits: post, ice, pegs
+function scHitOb(o,vn0,dx,dy,dz){if(!scOK()||!o.sc)return;const s=scs();
+ if(o.sc=='post'){if(vn0<2.2||o.hs)return;o.hs=1;const n=s.n.knock=(s.n.knock||0)+1;beep(150,.08,'square');
+  if(n==1)flash('tok','#ffb36b');else if(n==2)flash('tok tok','#ffb36b');else if(!s.fr.fr1){o.dead=1;G.dead=1;scGone(o.m);evt('break',o.m.position);scFrag('fr1')}save();achCheck()}
+ else if(o.sc=='ice'){if(o.hs)return;o.hs=1;if(dy>.6&&vn0>=3.5){o.dead=1;G.dead=1;scGone(o.m);evt('break',o.m.position);puff(o.m.position,0xbfe9ff,60,9,'spark');scFrag('fr2')}
+  else{beep(900,.2,'sine',0,700);scClue('ice');toast('The ice rings like a bell. Engraved on it: ICE9','#bfe9ff')}save();achCheck()}
+ else if(o.sc=='peg'){const q=G.scSq;if(!q||o.hs)return;o.hs=1;if(o.i==q.n){q.n++;beep(520+o.i*180,.15,'triangle');o.m.material=mat([0xff3b4d,0x2fd67a,0x4aa8ff][o.i],{emissive:[0xff3b4d,0x2fd67a,0x4aa8ff][o.i],emissiveIntensity:1.6});
+   if(q.n>=3){scCol('key1');flash('Sequence complete!','#ffd23f')}else flash('Good','#7dffb0')}else if(q.n>0&&q.n<3){q.n=0;flash('Wrong order. The pegs reset.','#ff5d73');beep(130,.2,'sawtooth')}save()}}
+function scWinHook(wc){if(wc&&wc.sec&&scOK()){scCol(wc.sec);flash('Hidden cup!','#7dffb0');save()}}
+// ===== fragments =====
+const SCFR={fr1:['Wooden Fragment','#a9713a','A splinter of the oldest frame. Warm, though nothing has touched it for years.','Etched: 4 and the shape of a house.'],
+ fr2:['Frozen Fragment','#bfe9ff','Ice that never melts, holding the shape of a lever. Cold only on the side that faced the sky.','Etched: 1 and the shape of a snowflake.'],
+ fr3:['Golden Fragment','#ffc928','Heavy, bright and humming. Whatever it belonged to was meant to be seen.','Etched: 8 and the shape of a diamond.'],
+ fr4:['Forgotten Fragment','#8a6fc8','Dull and dark. It remembers being left behind.','Etched: 2 and the shape of a crescent.'],
+ fr5:['Final Fragment','#ffffff','It does not look like it belongs to the others. It looks like what they were for.','Etched: nothing. Only a small circle, and a gap in it.']};
+const SCFSYM={fr1:'⌂',fr2:'❄',fr3:'◆',fr4:'☽'},SCFNUM={fr1:4,fr2:1,fr3:8,fr4:2};
+function scFrag(id){const s=scs();if(s.fr[id])return;s.fr[id]=1;scFind('fr_'+id);if(typeof scAfterFrag=='function')scAfterFrag(id);save();achCheck()}
+// ===== secret challenges =====
+const SCQ={};
+function sqCup(d,o){return Object.assign({x:d},o||{})}
+Object.assign(SCQ,{
+ odd:{n:'Odd Angle',d:'Score with a launch angle of 66 degrees or higher. Raise the angle with W.',map:0,x:12,cup:{r:.9},rule:()=>el>=66?'':'Too flat. You need a launch angle of at least 66 degrees.',by:'Mysterious Launcher',rw:{m:400,say:'The Mysterious Launcher whispers: CHALLENGER.'}},
+ one:{n:'Single Bounce',d:'Score after exactly one bounce on the ground. Not none, not two.',map:0,x:21,cup:{r:.85},rule:()=>SQS.gb==1?'':'You bounced '+SQS.gb+' time'+(SQS.gb==1?'':'s')+'. Exactly one.',by:'Mysterious Launcher',rw:{m:400,say:'The Mysterious Launcher whispers: ONEBOUNCE.'}},
+ seq3:{n:'Factory Floor Test',d:'Pass through the red, green and blue markers in that order, then sink the ball.',map:4,x:25,cup:{r:.9},build:d=>sqSeq(d,[0xff3b4d,0x2fd67a,0x4aa8ff]),rule:()=>SQS.seq>=3?'':'Pass through the markers in order: red, green, blue.',by:'the Abandoned Factory',rw:{m:600,fr:'fr4'}},
+ pogo:{n:'Pogo Party',d:'Equip Pogo Springs from the shop, then score. The cup is behind a wall.',map:1,x:16,cup:{r:.9},build:d=>{mkOb(8,1.6,0,.3,1.6,3,0xc96b3c)},need:()=>B(3),needTxt:'Equip the Pogo Springs ball add-on first.',rule:()=>B(3)?'':'You need the Pogo Springs equipped.',by:'the Engineer',rw:{m:500,mat:['rubber',2]}},
+ lava:{n:'The Floor Is Lava',d:'Score without touching the ground. Only the cup is safe.',map:4,x:16,cup:{r:.9,y:2.2},lava:1,rule:()=>'',by:'the Forgotten Champion',rw:{m:800,say:'The Forgotten Champion mutters: VOIDCALL.'}},
+ route:{n:'Hidden Route',d:'Fly through the tunnel and sink the ball. The ceiling is lower than it looks.',map:1,x:19,cup:{r:.9},build:d=>sqTunnel(),rule:()=>'',by:'the Collector',rw:{m:800,col:'key3'}},
+ imp:{n:'The Impossible Gauntlet',d:'Wind, a wall and a tiny cup. Sink it.',map:2,x:27,cup:{r:.5},wx:{t:'windy',wx:.5,wz:.35},build:d=>{mkOb(13,3.2,0,.3,3.2,3,0x9aa6b4)},rule:()=>'',by:'the Forgotten Champion',rw:{m:5000}},
+ seq4:{n:'The Final Stage',d:'Pass through the four markers in the order of the door rhyme: wood, ice, gold, forgotten. Then sink the ball.',map:1,x:26,cup:{r:.9},build:d=>sqSeq(d,[0xa9713a,0xbfe9ff,0xffc928,0x8a6fc8]),rule:()=>SQS.seq>=4?'':'Pass through the markers in the order of the door rhyme.',by:'the Final Console',rw:{m:1000,fr:'fr5'}},
+ fd1:{n:'The Impossible Distance',d:'The cup is very far away. Only a heavily upgraded catapult can reach it, and only along a perfect arc.',map:0,x:84,cup:{r:1},rule:()=>'',by:'the Forgotten Launcher',rw:{m:3000}},
+ fd2:{n:'The Perfect Bounce',d:'Score after exactly three bounces on the ground.',map:0,x:26,cup:{r:.8},rule:()=>SQS.gb==3?'':'You bounced '+SQS.gb+' time'+(SQS.gb==1?'':'s')+'. Exactly three.',by:'the Forgotten Launcher',rw:{m:3000}},
+ fd3:{n:'The Unstable Flight',d:'Score in a violent storm with strong crosswinds.',map:2,x:23,cup:{r:.95},wx:{t:'stormy',wx:0,wz:1.0},rule:()=>'',by:'the Forgotten Launcher',rw:{m:3000}},
+ fd4:{n:'The Tiny Target',d:'The cup is tiny. Sink the ball.',map:5,x:16,cup:{r:.42},rule:()=>'',by:'the Forgotten Launcher',rw:{m:3000}},
+ fd5:{n:'The Final Launch',d:'A fixed setup: wooden ball, plain catapult, a tall platform and a locked 38 degree angle. Clear the wall and sink it on the pedestal.',map:0,x:27,cup:{r:.95,y:2.4},lock:{el:38,ph:6},build:d=>{mkOb(15,3,0,.3,3,3.2,0xc96b3c)},rule:()=>'',by:'the Forgotten Launcher',rw:{m:5000}}});
+function sqSeq(d,cols){const e=.78,p=arcPlan(d,e,.9+.9)||{y:x=>4};SQS.seqN=cols.length;cols.forEach((c,i)=>{const x=d*(.25+.5*i/(cols.length-1)),y=p.y(x),z=0,m=mesh(new R.TorusGeometry(1.1,.12,8,24),mat(c,{emissive:c,emissiveIntensity:.5}),x,y,z,lvl);m.rotation.y=1.5708;m.castShadow=false;SCF.push({t:'qs',m,x,y,z,i,c,dead:0})})}
+function sqTunnel(){const g=0x8a6a4a;mkOb(10,1.7,-3.4,4.2,1.7,.2,g);mkOb(10,1.7,3.4,4.2,1.7,.2,g);mkOb(10,3.5,0,4.2,.18,3.6,g);mkOb(15.5,1.2,2,.3,1.2,.3,g);mkOb(15.5,1.2,-2,.3,1.2,.3,g)}
+// per-frame challenge rules
+function sqStep(h){const q=SCQ[G.sq];if(!q)return;
+ if(P.y<.27&&V.y<-1.5&&SQS.air){SQS.gb++;SQS.air=0}else if(P.y>.7)SQS.air=1;
+ if(q.lava&&P.y<.27&&T>.15){miss('The floor is lava!');return}
+ for(const f of SCF){if(f.t!='qs'||f.dead&&false)continue;if(P.distanceTo(f.m.position)<1.4){if(f.hit)continue;if(f.i==SQS.seq){f.hit=1;SQS.seq++;f.m.material=mat(f.c,{emissive:f.c,emissiveIntensity:1.7});beep(520+f.i*140,.14,'triangle');puff(f.m.position,f.c,20,5,'spark')}
+  else if(f.i>SQS.seq&&!SQS.bad){SQS.bad=1;flash('Wrong order!','#ff5d73');beep(130,.2,'sawtooth')}}}}
+function sqVerify(){if(G.mode!='sq')return'';const q=SCQ[G.sq];if(!q)return'';return(SQS.bad&&SQS.seqN&&SQS.seq<SQS.seqN?'Wrong order. ':'')+(q.rule?q.rule():'')}
+function sqBuild(d){SCF=[];const q=SCQ[G.sq];if(q&&q.build)q.build(d)}
+// quest bookkeeping when a challenge is completed
+function sqWin(wc){const id=G.sq,q=SCQ[id];if(!q)return'Challenge scored!';const s=scs();let h='<b>'+q.n+'</b><br>CHALLENGE COMPLETE';
+ if(!scOK())return h;if(!s.q[id]){s.q[id]=1;s.qd[id]=1;scFind('q_'+id);const rw=q.rw||{};S.money+=rw.m||0;if(rw.m)h+='<br>+$'+rw.m;if(rw.mat)labAdd(rw.mat[0],rw.mat[1],'Challenge reward');if(rw.col)scCol(rw.col);if(rw.fr)scFrag(rw.fr);if(rw.say)h+='<br><small>'+rw.say+'</small>';
+  if(typeof scAfterQ=='function')scAfterQ(id);save();achCheck()}else h+='<br><small>Already completed. No second reward.</small>';return h}
+function startSq(id){const q=SCQ[id];if(!q)return;if(q.need&&!q.need()){toast(q.needTxt,'#ff9f1c');return}if(G.mode!='sq')scPrevMap=S.map;G.sq=id;ovHide();setMap(q.map);startMode('sq',{})}
+function sqAfter(){const id=G.sq,s=scs();if(s.q[id]&&scOK())ovShow('sqres',id);else reset()}
+SCR.sqres=function(id){const q=SCQ[id]||{n:'Challenge',d:''};return nav('Challenge complete')+`<div style="text-align:center;padding:14px"><h2>${q.n}</h2><p>${q.d}</p><p>${bt('scplay:'+id,'Try again')} ${bt('go:scbook',ic('u_sec','sm')+' Secrets')} ${bt('menu','Home')}</p></div>`};
+function scAfterReset(){if(G.mode!='sq'){SQL=0;return}const q=SCQ[G.sq];if(!q)return;SQS={gb:0,air:1,seq:0,bad:0,hit:0,seqN:SQS.seqN||0};
+ const w=q.wx||{t:'sunny',wx:0,wz:0};wxSetType(w.t,1);tgt.wx=w.wx;tgt.wz=w.wz;cur.wx=w.wx;cur.wz=w.wz;if(!q.wx){tgt.rain=tgt.snow=tgt.fog=tgt.storm=0}}
+// wrap reset so we can restore the player's world and add challenge weather
+{const r0=reset;reset=function(){if(G.mode!='sq'&&scPrevMap!==null&&!ghost){const m=scPrevMap;scPrevMap=null;setMap(m)}r0();scAfterReset()}}
+
+// ================= THE FORGOTTEN LAUNCHER: the quest =================
+const SCDOORRHYME=['The first throw needed something that grew.','The second kept it from bending when the world turned white.','The third was never needed, only wanted, and it shone.','The fourth was left in a place nobody builds any more.','The last was what remained when all else was said.'];
+const SCFSYMS=['⌂','❄','◆','☽','○','✦'],SCFORD=['fr1','fr2','fr3','fr4','fr5'];
+const scFrOwn=()=>SCFORD.filter(f=>scs().fr[f]);
+scUI.mach=[0,0,0];scUI.fd=[0,0,0,0];scUI.ser=[0,0,0,0,0];
+function scPanelQ(p,id,R){const s=scs();let h='';const close=bt('scpanel:','Close panel');
+ if(p=='door'){const own=scFrOwn();h+=`<b>The Ancient Door</b><p>A huge door with five sockets in a ring. Carved into it:</p><p class="rhyme">${SCDOORRHYME.map(t=>'“'+t+'”').join('<br>')}</p>`;if(!s.cl.rhyme)scClue('rhyme',1);
+  h+=`<div class="slots">${scUI.slots.map((v,i)=>`<button class="slot${v?' on':''}" data-a="scslot:${i}">${v?ic('fr'+v,'sm'):'○'}</button>`).join('')}</div><p><small>Click a socket to cycle through the fragments you own (${own.length}/5).</small></p>${bt('scdoor:','Turn the wheel')} ${close}`;if(s.p.door)h+='<p>The door stands open.</p>'}
+ else if(p=='final'){const st=s.p.fin2?3:s.p.fin1?2:1;scClue('serial',1);
+  h+=`<b>Final console</b><p><small>"The final console reads serials in the order of the door rhyme."</small></p>`;
+  if(st==1){h+=`<p>Stage 1 of 3. Enter the serial: four digits.</p><input id="scin" class="scin" maxlength="4" inputmode="numeric" placeholder="0000">${bt('scfin1:','Submit')}`}
+  else if(st==2){h+=`<p>Stage 2 of 3. Set the four symbols.</p><div class="dials">${scUI.fd.map((v,i)=>`<button class="dial" data-a="scfd:${i}">${SCFSYMS[v]}</button>`).join('')}</div>${bt('scfin2:','Submit')}`}
+  else{h+=`<p>Stage 3 of 3. Pass through the four markers in the order of the door rhyme, then sink the ball.</p>${s.q.seq4?'<p>Complete.</p>':bt('scplay:seq4','Begin the final stage')}`}
+  h+=' '+close}
+ else if(p=='mach'){h+=`<b>The central machine</b><p>Three dials. ${s.p.sw1&&s.p.sw2&&s.p.sw3?'Power flows.':'The machine is dead. Something nearby can be pulled.'}</p><div class="dials">${scUI.mach.map((v,i)=>`<button class="dial" data-a="scmach:${i}">${v}</button>`).join('')}</div>${bt('scmachgo:','Power the machine')} ${close}${s.p.mach?'<p>The machine is awake.</p>':''}`}
+ return h}
+function scAncientExtra(){const s=scs();let h='';
+ if(s.p.mach){const q=['fd1','fd2','fd3','fd4','fd5'],all=q.every(k=>s.q[k]);
+  h+=`<h3>The Forgotten Launcher</h3><p>Its remains lie in pieces on the floor. Five trials, each older than the last.</p><div class="grid">`+q.map((k,i)=>card(s.q[k]?'i:fl_ach':'i:u_sq',SCQ[k].n,SCQ[k].d,bt('scplay:'+k,s.q[k]?'Again':'Attempt'),s.q[k]?'on':'',5)).join('')+'</div>';
+  if(all&&!s.p.done)h+=`<p style="text-align:center">${bt('scactivate:','ACTIVATE THE FORGOTTEN LAUNCHER')}</p>`;
+  else if(s.p.done)h+=`<p><b>THE FORGOTTEN LAUNCHER</b> was discovered on ${s.p.qdate||'a quiet day'}.</p>`}
+ return h}
+// ---- hotspots for the Ancient Vault ----
+SCHS.ancient=[
+ ['av_back',20,166,'◀',0,()=>ovShow('room','basement')],
+ ['av_machine',160,100,'◎',0,()=>{scUI.panel='mach';redraw()}],
+ ['av_i1',48,130,'▤',1,()=>{scClue('anc1');scMsg('Inscription I: "As many as the worlds a ball may roam."')}],
+ ['av_i2',270,130,'▤',1,()=>{scClue('anc2');scMsg('Inscription II: "As many as the letters that rate a throw, from S down to F."')}],
+ ['av_i3',160,16,'▤',1,()=>{scClue('anc3');scMsg('Inscription III: "As many as the fragments that were gathered."')}],
+ ['av_sw1',34,152,'⌸',1,()=>avSw('sw1')],['av_sw2',104,70,'⌸',1,()=>avSw('sw2')],['av_sw3',298,80,'⌸',1,()=>avSw('sw3')],
+ ['av_bp',44,114,'◬',0,()=>scMsg('A blueprint of an ancient catapult: five parts, one arm, and a circle with a gap in it. The gap is shaped like a ball.')],
+ ['av_msg',160,150,'✧',1,()=>{scClue('post');scMsg('New words glow on the floor: "The Launcher was not the first. It was the key. Look past the last world." The code REMEMBER hums.')},()=>scs().p.done],
+ ['av_sky',160,8,'◌',1,()=>scMsg('Through a crack in the roof: something very large is turning, very far away.'),()=>scs().p.done]];
+function avSw(k){const s=scs();if(s.p[k])return scMsg('Already pulled.');s.p[k]=1;beep(180,.2,'sawtooth');const n=['sw1','sw2','sw3'].filter(x=>s.p[x]).length;scMsg(n==3?'CLUNK. The last switch locks. Somewhere below, a machine draws breath.':'CLUNK. A switch locks into place ('+n+'/3).');scFind('sp_sw'+n,1);save()}
+Object.assign(ACT,{
+ scslot(i){i=+i;const opts=[0].concat([1,2,3,4,5].filter(k=>s_has('fr'+k))),cur=scUI.slots[i];scUI.slots[i]=opts[(opts.indexOf(cur)+1)%opts.length];beep(400+i*60,.05,'square');redraw()},
+ scdoor(){if(!scOK())return;const s=scs();if(s.p.door)return ovShow('room','ancient');const sl=scUI.slots;if(sl.some(v=>!v))return scMsg('A socket is still empty.');if(new Set(sl).size<5)return scMsg('Each fragment can only be in one socket.');
+  const ok=sl.filter((v,i)=>v==i+1).length;if(ok==5){s.p.door=1;scFind('sp_door',1);scUnlock('ancient',0);scFind('r_ancient');beep(80,.9,'sine',0,30);scMsg('');ovShow('room','ancient');toast('The Ancient Door opens.','#ffcf5a');save();achCheck()}else scMsg(ok+' of 5 sockets glow. The rest dim.')},
+ scmach(i){i=+i;scUI.mach[i]=(scUI.mach[i]+1)%10;beep(300+i*80,.05,'square');redraw()},
+ scmachgo(){if(!scOK())return;const s=scs();if(s.p.mach)return scMsg('The machine is already awake.');if(!(s.p.sw1&&s.p.sw2&&s.p.sw3))return scMsg('Nothing happens. The machine has no power.');
+  if(scUI.mach[0]==6&&scUI.mach[1]==7&&scUI.mach[2]==5){s.p.mach=1;for(const k of['fd1','fd2','fd3','fd4','fd5']){s.qd[k]=1;scFind('q_'+k,1)}scFind('sp_mach',1);beep(60,1,'sine',0,200);scUI.panel='';scMsg('The floor opens. The remains of the Forgotten Launcher rise into the light. Five trials appear.');save();achCheck()}else scMsg('The dials grind and stop. Wrong numbers.')},
+ scfin1(){if(!scOK())return;const v=((document.getElementById('scin')||{}).value||'').trim(),s=scs();if(!SCFORD.slice(0,4).every(f=>s.fr[f]))return scMsg('The console reads: SERIALS MISSING. Four fragments are needed.');if(v=='4182'){s.p.fin1=1;scMsg('SERIAL ACCEPTED.');save()}else scMsg('SERIAL REJECTED.')},
+ scfd(i){i=+i;scUI.fd[i]=(scUI.fd[i]+1)%6;beep(420+i*70,.05,'square');redraw()},
+ scfin2(){if(!scOK())return;const s=scs();if([0,1,2,3].every(i=>scUI.fd[i]==i)){s.p.fin2=1;scFind('sp_final',1);scMsg('SYMBOLS ACCEPTED. The final stage is open.');save()}else scMsg('SYMBOLS REJECTED.')},
+ scactivate(){if(!scOK())return;const s=scs();if(s.p.done||!['fd1','fd2','fd3','fd4','fd5'].every(k=>s.q[k]))return;ovHide();scCine(scFinal)},
+ scup(id){const s=scs(),u=id=='wk_gyro'?'gyro':'echo';if(!s.up[u])return;const i=s.on.indexOf(u);if(i>=0)s.on.splice(i,1);else s.on.push(u);save();redraw()}});
+const s_has=f=>!!scs().fr[f];
+// after-find hook: unlock bookkeeping
+function scAfterFind(id){if(id=='sp_door'||id=='r_ancient'){}}
+function scAfterFrag(id){const s=scs();toast('You hold the '+SCFR[id][0]+'. '+SCFR[id][3],SCFR[id][1]);if(id=='fr3')scClue('serial',1)}
+function scAfterQ(id){}
+// ---- the cinematic ----
+function scCineDraw(g,w,h,t){g.save();g.fillStyle='#04040a';g.fillRect(0,0,w,h);const E=x=>x<0?0:x>1?1:x*x*(3-2*x),ph=(a,b)=>E((t-a)/(b-a));
+ // camera
+ const asm=ph(2.5,6.8),pw=ph(6.8,9.3),ln=ph(9.3,10.6),zoom=1+.18*ph(0,2.5)+.1*Math.sin(t*.5)+.12*pw-.15*ln,cx=Math.sin(t*.55)*(1+pw*3)*18,cy=-ln*h*.6,rot=Math.sin(t*.35)*.025*(t>6?1:0);
+ const shake=t<2.5?Math.sin(t*50)*1.2:pw>0&&ln<1?Math.sin(t*70)*3*pw:0;g.translate(w/2+shake,h/2+cy*.15);g.scale(zoom,zoom);g.rotate(rot);g.translate(-w/2+cx,-h/2);
+ // vault floor and walls
+ const gr=g.createRadialGradient(w/2,h*.55,10,w/2,h*.55,w*.7);gr.addColorStop(0,'#1a1830');gr.addColorStop(1,'#04040a');g.fillStyle=gr;g.fillRect(-200,-200,w+400,h+400);
+ g.strokeStyle='#ffcf5a22';g.lineWidth=2;for(let i=0;i<6;i++){g.beginPath();g.arc(w/2,h*.92,120+i*90,Math.PI,2*Math.PI);g.stroke()}
+ g.fillStyle='#0c0b18';g.fillRect(-200,h*.78,w+400,h);g.strokeStyle='#ffcf5a55';g.beginPath();g.moveTo(-200,h*.78);g.lineTo(w+200,h*.78);g.stroke();
+ // glowing runes in the wall, lighting up as parts arrive
+ for(let i=0;i<10;i++){const a=E((t-1.5-i*.35)/.8),x=60+i*(w-120)/9;g.fillStyle=`rgba(255,207,90,${.12+.7*a})`;g.shadowColor='#ffcf5a';g.shadowBlur=14*a;g.beginPath();g.arc(x,h*.2+Math.sin(i*1.7)*30,5+a*3,0,7);g.fill()}g.shadowBlur=0;
+ // machine parts: slide in from off-screen to final positions
+ const mx=w/2,my=h*.74,part=(i,fx,fy,dx,dy,draw)=>{const a=E((t-2.5-i*.5)/1.6),x=fx+dx*(1-a),y=fy+dy*(1-a);g.save();g.globalAlpha=Math.min(1,a*2);g.translate(x,y);draw(a);g.restore()};
+ const wood='#6a4a2a',met='#8d99a6',gold='#ffcf5a';
+ part(0,mx,my,0,300,a=>{g.fillStyle='#2a2a3a';g.fillRect(-170,-14,340,30);g.fillStyle=gold;g.fillRect(-170,-14,340,4)});
+ part(1,mx-90,my-14,-300,0,a=>{g.fillStyle=wood;g.fillRect(-14,-170,28,170);g.fillStyle='#4a3220';g.fillRect(-14,-170,6,170)});
+ part(2,mx+90,my-14,300,0,a=>{g.fillStyle=wood;g.fillRect(-14,-170,28,170);g.fillStyle='#4a3220';g.fillRect(-14,-170,6,170)});
+ part(3,mx,my-165,0,-300,a=>{g.fillStyle=met;g.fillRect(-100,-10,200,20);g.strokeStyle=gold;g.lineWidth=3;g.strokeRect(-100,-10,200,20)});
+ part(4,mx-130,my-20,-260,60,a=>{g.strokeStyle=met;g.lineWidth=6;g.beginPath();g.arc(0,-34,34,0,7);g.stroke();for(let k=0;k<8;k++){const q=k*.785+t*(a<1?3:.4*pw);g.beginPath();g.moveTo(0,-34);g.lineTo(Math.cos(q)*34,-34+Math.sin(q)*34);g.stroke()}});
+ part(5,mx+130,my-20,260,60,a=>{g.strokeStyle=gold;g.lineWidth=5;g.beginPath();for(let k=0;k<10;k++)g.lineTo(k%2?10:-10,-k*7);g.stroke()});
+ // the arm swings at launch
+ const armA=-.95+ln*1.7*(1-ph(10.6,11.4)*0)+(ln>=1?0:0);
+ part(6,mx,my-120,0,-200,a=>{g.save();g.rotate(-.95+Math.min(1,ln*1.6)*1.9);g.fillStyle=wood;g.fillRect(-12,-8,170,16);g.fillStyle=met;g.beginPath();g.arc(158,-4,22,0,Math.PI);g.fill();if(ln<.35){g.fillStyle='#6fe0d0';g.shadowColor='#6fe0d0';g.shadowBlur=18;g.beginPath();g.arc(158,-16,12,0,7);g.fill()}g.restore()});
+ // energy
+ if(pw>0){g.globalCompositeOperation='lighter';for(let k=0;k<3;k++){g.strokeStyle=`rgba(111,224,208,${.5*pw})`;g.lineWidth=2+k;g.beginPath();g.arc(mx,my-100,60+pw*220*(1+k*.2)+Math.sin(t*9+k)*6,0,7);g.stroke()}
+  for(let k=0;k<9;k++){const a0=k*.7+t*2,r1=40,r2=150+Math.sin(t*20+k)*30*pw;g.strokeStyle=`rgba(255,207,90,${.7*pw})`;g.lineWidth=2;g.beginPath();g.moveTo(mx+Math.cos(a0)*r1,my-100+Math.sin(a0)*r1);const mid=a0+Math.sin(t*30+k)*.25;g.lineTo(mx+Math.cos(mid)*(r1+r2)/2,my-100+Math.sin(mid)*(r1+r2)/2);g.lineTo(mx+Math.cos(a0+.1)*r2,my-100+Math.sin(a0+.1)*r2);g.stroke()}g.globalCompositeOperation='source-over'}
+ // the ball flies up and away
+ if(ln>0){const bt=ln,bx=mx+120+bt*220,by=my-250-bt*h*1.4;g.fillStyle='#6fe0d0';g.shadowColor='#fff';g.shadowBlur=30;g.beginPath();g.arc(bx,by,14,0,7);g.fill();g.shadowBlur=0;g.globalCompositeOperation='lighter';for(let k=1;k<26;k++){const u=Math.max(0,bt-k*.02);g.fillStyle=`rgba(111,224,208,${.5-k*.018})`;g.beginPath();g.arc(mx+120+u*220+Math.sin(k)*3,my-250-u*h*1.4,12-k*.4,0,7);g.fill()}g.globalCompositeOperation='source-over'}
+ g.restore();
+ // dust
+ for(let i=0;i<50;i++){const x=(i*97+t*(8+i%5))%w,y=(i*53+t*(3+i%4)*-1+h*4)%h;g.fillStyle=`rgba(255,207,90,${.1+.15*((i%3)/3)})`;g.fillRect(x,y,2,2)}
+ // flash at launch
+ const fl=Math.max(0,1-Math.abs(t-10.1)*2.2);if(fl>0){g.fillStyle=`rgba(255,255,255,${fl})`;g.fillRect(0,0,w,h)}
+ // title and message
+ const tx=ph(11.6,13.2),T1='THE FORGOTTEN LAUNCHER',T2=['It was built to throw one ball farther than any hand ever could.','Then someone understood what it might reach.','So it was taken apart, and the pieces were hidden in every world.','Not lost. Kept. Waiting for someone who would look at the edges.','You did.'];
+ if(tx>0){g.textAlign='center';g.fillStyle=`rgba(255,207,90,${tx})`;g.font='bold 40px system-ui,sans-serif';g.shadowColor='#ffcf5a';g.shadowBlur=24;g.fillText(T1,w/2,h*.28);g.shadowBlur=0;g.font='19px system-ui,sans-serif';
+  T2.forEach((l,i)=>{const a=ph(13.2+i*1.5,14.4+i*1.5);g.fillStyle=`rgba(230,235,255,${a})`;g.fillText(l,w/2,h*.28+50+i*30)})}
+ const fin=ph(21.2,23);if(fin>0){g.fillStyle=`rgba(111,224,208,${fin})`;g.font='20px system-ui,sans-serif';g.fillText('Click to continue',w/2,h-30)}
+ g.restore()}
+const SCCINE_LEN=23;
+function scCine(done){const w=960,h=540,wrap=document.createElement('div');wrap.id='scine';wrap.innerHTML='<canvas width="'+w+'" height="'+h+'"></canvas><button class="skip">Skip</button>';document.body.appendChild(wrap);
+ const cv=wrap.firstChild,g=cv.getContext('2d');let t0=performance.now(),fin=0,raf=0,snd=[];
+ const at=(ms,f)=>snd.push(setTimeout(f,ms));
+ for(let i=0;i<14;i++)at(i*180,()=>beep(60+i*3,.2,'sine'));
+ for(let i=0;i<8;i++)at(2500+i*500,()=>{beep(180+i*70,.5,'sawtooth',0,300+i*110);beep(90,.2,'square',.05)});
+ at(6800,()=>{beep(120,2.4,'sawtooth',0,1100)});at(9300,()=>{beep(60,.6,'square',0,30);beep(900,.7,'sine',.05,1800)});at(10100,()=>{beep(40,1,'sine',0,25);[523,659,784,1047,1319].forEach((f,i)=>beep(f,.7,'triangle',i*.12))});
+ at(11800,()=>[392,523,659,784].forEach((f,i)=>beep(f,1.3,'sine',i*.2)));
+ const end=()=>{if(fin)return;fin=1;snd.forEach(clearTimeout);cancelAnimationFrame(raf);wrap.remove();if(done)done()};
+ const loop=()=>{const t=(performance.now()-t0)/1000;scCineDraw(g,w,h,t);if(t>=SCCINE_LEN-.01){cv.onclick=end}if(!fin)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+ wrap.querySelector('.skip').onclick=()=>{if((performance.now()-t0)/1000>3)end()};
+ window.scCineEnd=end;return wrap}
+function scFinal(){if(!scOK())return;const s=scs();if(s.p.done)return;s.p.done=1;s.p.qdate=nowDay();
+ scGiveBall('fgt');scFind('b_fgt');giveItem('ck',10);giveItem('trail',11);giveItem('lfx',6);const x=S.x;acs();if(!x.ti.includes('rem'))x.ti.push('rem');
+ S.money+=25000;addXP(2500);scFind('sp_done',1);scPop({t:'THE FORGOTTEN LAUNCHER',top:'THE ULTIMATE SECRET',r:5,ic:ic('fl_ach'),d:'The Forgotten Ball, the Forgotten Catapult and THE ONE WHO REMEMBERED are yours.'});
+ save();achCheck();ovShow('room','ancient')}
+
+// ================= SECRETS: the book, achievements, cosmetics, hooks =================
+var scTab='over';
+const SCTABS=[['over','Overview'],['vaults','Vaults'],['codes','Codes'],['items','Collection'],['people','People'],['chal','Challenges'],['clues','Clues'],['balls','Balls'],['quest','The Mystery']];
+const SCGEN=['odd','one','seq3','pogo','lava','route','imp'];
+const SCSTD=['glitch','void','ancient','dev','invis','cosmic','gmb'];
+const scSilh=(i,t)=>`<div class="item locked"><div class="dot ico rr0 sil">${i?ic(i):ic('u_q')}</div><b>???</b><br>${t||'<small>Undiscovered</small>'}</div>`;
+const scCnt=(a,b)=>`<b>${a}</b> / ${b}`;
+function scSecAchTotal(){return ACH.filter(a=>a[7]&&a[7].s&&/^(sc_|fl_)/.test(a[0])).length}
+function scSecAchGot(){return ACH.filter(a=>a[7]&&a[7].s&&/^(sc_|fl_)/.test(a[0])&&S.x.ach[a[0]]).length}
+function scStage(){const s=scs();if(s.p.done)return[6,'Complete'];if(s.q.fd1||s.q.fd2||s.q.fd3||s.q.fd4||s.q.fd5||s.p.mach)return[5,'The trials ('+['fd1','fd2','fd3','fd4','fd5'].filter(k=>s.q[k]).length+'/5)'];if(s.p.door)return[4,'The Ancient Vault'];if(scFrOwn().length==5)return[3,'All fragments gathered'];if(scFrOwn().length)return[2,'Gathering fragments ('+scFrOwn().length+'/5)'];if(s.cl.wood||s.cl.ice||s.cl.hist||s.cl.rhyme)return[1,'Following a rumour'];return[0,'Not begun']}
+SCR.scbook=function(tab){if(tab&&SCTABS.some(t=>t[0]==tab))scTab=tab;const s=scs(),n=scN(),f=scFound(),p=scPct();
+ let h=nav('Secrets','prof')+`<div class="pills scpills">`+SCTABS.map(t=>bt('scbt:'+t[0],t[1]).replace('<button','<button'+(t[0]==scTab?' style="outline:2px solid #ffd23f"':''))).join('')+'</div>';
+ if(scTab=='over'){h+=`<div class="scring" style="--p:${p}"><div><b>${p}%</b><small>discovered</small></div></div><div class="g2">`
+  +[['Secrets discovered',scCnt(f,n)],['Vaults unlocked',scCnt(scVaults(),6)],['Secret rooms found',scCnt(Object.keys(s.v).filter(k=>SCRM[k][1]=='room').length,Object.keys(SCRM).filter(k=>SCRM[k][1]=='room').length)],['Codes discovered',scCnt(Object.keys(s.c).length,Object.keys(SCCD).length)],['Collectibles found',scCnt(Object.keys(s.k).length,SCCOLN.length)],['Secret characters met',scCnt(Object.keys(s.ch).length,Object.keys(SCCH).length)],['Secret challenges completed',scCnt(Object.keys(s.q).length,SCQN.length)],['Secret achievements unlocked',scCnt(scSecAchGot(),scSecAchTotal())],['Secret balls collected',scCnt(Object.keys(s.b).length,Object.keys(SCBALL).length)],['Clues found',scCnt(Object.keys(s.cl).length,Object.keys(SCCLUE).length)]].map(r=>`<div class="st"><span>${r[0]}</span>${r[1]}</div>`).join('')+'</div>'
+  +(s.f.sp_home?'<p>'+bt('go:sct','Open the terminal')+'</p>':'')+'<p><small>Everything here is real. Some of it is easy, some of it takes weeks. Nothing is random.</small></p>'}
+ else if(scTab=='vaults'){h+='<h3>Vaults and rooms</h3><div class="grid">'+Object.keys(SCRM).map(k=>s.v[k]?card('i:v_'+k,SCRM[k][0],SCRM[k][1]=='vault'?'A vault.':'A secret room.',bt('scgo:'+k,'Enter'),'on',SCRM[k][1]=='vault'?3:2):scSilh('v_'+k,'')).join('')+'</div>'}
+ else if(scTab=='codes'){const L=Object.keys(SCCD);h+=`<h3>Codes (${Object.keys(s.c).length}/${L.length})</h3><div class="grid">`+L.map(c=>s.c[c]?card('i:u_code',c,SCCD[c][0]+'<br><small>'+SCCD[c][1]+'</small>','','on',2):scSilh('u_code','<small>'+'▮'.repeat(c.length)+'</small>')).join('')+'</div><p><small>Codes are entered at a terminal. Some terminals only listen in certain places.</small></p>'}
+ else if(scTab=='items'){h+=`<h3>Collection book (${Object.keys(s.k).length}/${SCCOLN.length})</h3>`+Object.keys(SCKD).map(k=>{const ids=SCCOLN.filter(i=>SCO[i][0]==k),got=ids.filter(i=>s.k[i]).length,have=scHave(k);return`<h4 style="color:${SCKD[k][1]}">${ic('sk_'+k,'sm')} ${SCKD[k][0]}s: ${got}/${ids.length} <small>(${have} in hand)</small></h4><p><small>${SCKD[k][2]}</small></p><div class="grid">`+ids.map(i=>s.k[i]?card('i:sk_'+k,SCO[i][1],'<small>'+SCO[i][2]+'</small>','','on',2):scSilh('sk_'+k)).join('')+'</div>'}).join('')}
+ else if(scTab=='people'){h+='<h3>People</h3><div class="grid">'+Object.keys(SCCH).map(c=>{const m=s.ch[c]!==undefined;const rm=Object.keys(SCRM).find(k=>SCRM[k][4]==c);return m?card('i:ch_'+c,SCCH[c][0],SCCH[c][1]+'<br><small>Talked '+s.ch[c]+' times</small>',rm&&s.v[rm]?bt('scgo:'+rm,'Visit'):'','on',3):scSilh('ch_'+c)}).join('')+'</div>'}
+ else if(scTab=='chal'){const L=SCQN.filter(k=>!/^fd/.test(k));h+=`<h3>Hidden challenges</h3><p><small>They only appear here once somebody tells you about them.</small></p><div class="grid">`+L.map(k=>s.qd[k]||s.q[k]?card(s.q[k]?'i:fl_ach':'i:u_sq',SCQ[k].n,SCQ[k].d+'<br><small>Given by '+SCQ[k].by+'</small>',bt('scplay:'+k,s.q[k]?'Again':'Attempt'),s.q[k]?'on':'',3):scSilh('u_sq')).join('')+'</div>'}
+ else if(scTab=='clues'){const L=Object.keys(SCCLUE);h+=`<h3>Clues (${Object.keys(s.cl).length}/${L.length})</h3><div class="grid">`+L.map(c=>s.cl[c]?card('i:u_clue',SCCLUE[c][0],'<small>'+SCCLUE[c][1]+'</small>','','on',1):scSilh('u_clue','<small>A clue you have not found.</small>')).join('')+'</div>'}
+ else if(scTab=='balls'){h+=`<h3>Secret balls (${Object.keys(s.b).length}/${Object.keys(SCBALL).length})</h3><div class="grid">`+Object.keys(SCBALL).map(k=>{const b=SCBALL[k];if(!s.b[k])return scSilh('xb_'+k,k=='fgt'?'<small>Only one way to find this.</small>':'');const K=labK(),eq=K.eq=='x'+k;return card('i:xb_'+k,b[0],b[4],bt('leq:x'+k,eq?'Equipped ✓':'Equip',eq),'on',b[1])}).join('')+'</div>'}
+ else if(scTab=='quest')h+=scQuestTab();
+ return h.replace('<div class="pills scpills">','<div class="pills scpills">').replace(/(<div class="pills scpills">[\s\S]*?<\/div>)/,'$1<div class="scbk">')+'</div>'};
+function scQuestTab(){const s=scs(),[st,tx]=scStage();let h='<h3>'+(st?'The Mystery':'???')+'</h3>';
+ if(st==0)return h+'<p>Something is out there. You have not seen it yet.</p>'+`<div class="grid">${[1,2,3,4,5].map(i=>scSilh('fr'+i)).join('')}</div>`;
+ h+=`<p>Status: <b>${tx}</b></p><div class="pbar"><i style="width:${st/6*100}%"></i></div><h4>Ancient Fragments (${scFrOwn().length}/5)</h4><div class="grid">`+SCFORD.map((k,i)=>s.fr[k]?card('i:'+k,SCFR[k][0],'<small>'+SCFR[k][2]+'<br>'+SCFR[k][3]+'</small>','','on',5):scSilh('fr'+(i+1),'<small>It is somewhere.</small>')).join('')+'</div>';
+ const pz=[['goldlock','The Golden lock'],['hatch','The pulse hatch'],['fin1','Final serial'],['fin2','Final symbols'],['door','The Ancient Door'],['mach','The central machine']];
+ h+=`<h4>Puzzles solved (${pz.filter(x=>s.p[x[0]]).length}/${pz.length})</h4><div class="pills">`+pz.map(x=>`<span class="${s.p[x[0]]?'pill':'pill off'}">${s.p[x[0]]?x[1]:'???'}</span>`).join('')+'</div>';
+ h+=`<h4>Clues and vaults</h4><p>Clues found: ${Object.keys(s.cl).length}. Vaults unlocked: ${scVaults()}/6.</p>`;
+ if(s.p.mach)h+=`<h4>The five trials</h4><div class="pills">`+['fd1','fd2','fd3','fd4','fd5'].map(k=>`<span class="${s.q[k]?'pill':'pill off'}">${s.q[k]?SCQ[k].n:'???'}</span>`).join('')+'</div>';
+ if(s.v.ancient)h+='<p>'+bt('scgo:ancient','Go to the Ancient Vault')+'</p>';
+ if(s.p.done)h+=`<div class="item on" style="margin-top:10px"><div class="dot ico rr5">${ic('fl_ach')}</div><b>THE FORGOTTEN LAUNCHER</b><br>Discovered ${s.p.qdate}.</div><h4 style="opacity:.8">???</h4><div class="item locked"><div class="dot ico rr0 sil">${ic('u_q')}</div><b>Entry ${'∞'}</b><br><small>${s.cl.post?'"Look past the last world."':'Something was added to the Ancient Vault.'}</small></div>`;
+ return h}
+Object.assign(ACT,{scbt(t){scTab=t;if(OV&&OV[0]=='scbook')redraw()}});
+// ---- profile, stats room, trophies, hub, levels ----
+{const p0=SCR.prof;SCR.prof=function(){let h=p0.apply(this,arguments);const b=bt('go:scbook',ic('u_sec','sm')+' Secrets ('+scPct()+'%)');const i=h.indexOf('</div><h3>Player level');return i>0?h.slice(0,i)+b+h.slice(i):h}}
+{const t0=SCR.troph;SCR.troph=function(){const s=scs(),T=(i,t,d,ok,ra)=>card(ok?i:'i:u_lock',t,d,'',ok?'on':'locked',ra);
+ return t0.apply(this,arguments)+'<h3>Secret trophies</h3><div class="grid">'+T('i:v_vault','The Vault','Open the first vault',s.v.vault,2)+T('i:v_master','Vault Master','Unlock every vault',scVaults()>=6,5)+T('i:sk_crys','Treasure Hunter','Find all 31 collectibles',Object.keys(s.k).length>=SCCOLN.length,4)
+ +`<div class="item ${s.p.done?'on fltr':'locked'}"><div class="dot ico rr5">${s.p.done?ic('fl_tr'):ic('u_lock')}</div><b>${s.p.done?'The Forgotten Launcher':'???'}</b><br>${s.p.done?'Discovered on '+s.p.qdate:'<small>Hidden</small>'}</div></div>`}}
+{const o0=sxView.over;sxView.over=function(){return o0()+scSummary()}}
+function scSummary(){const s=scs();return`<h4>Secrets</h4><div class="g2"><div class="st"><span>Secrets discovered</span><b>${scPct()}% (${scFound()}/${scN()})</b></div><div class="st"><span>Vaults unlocked</span><b>${scVaults()}/6</b></div><div class="st"><span>Codes</span><b>${Object.keys(s.c).length}/${Object.keys(SCCD).length}</b></div><div class="st"><span>Collectibles</span><b>${Object.keys(s.k).length}/${SCCOLN.length}</b></div></div>`}
+{const g0=sxProg;sxProg=function(){const r=g0(),s=scs();return r.concat([['Secrets discovered',scFound(),scN(),scFound()+'/'+scN()+' ('+scPct()+'%)'],['The Forgotten Launcher',scStage()[0],6,scStage()[1]]])}}
+HM.prog[4].push(['i:u_sec','Secrets',()=>{prC=false;ovShow('scbook')},()=>scPct()+'% discovered']);
+{const l0=SCR.levels;SCR.levels=function(i){let h=l0.call(this,i);const s=scs(),L=SCGEN.filter(k=>s.qd[k]||s.q[k]);if(L.length)h+='<h3>Hidden challenges</h3><div class="grid">'+L.map(k=>card(s.q[k]?'i:fl_ach':'i:u_sq',SCQ[k].n,SCQ[k].d,bt('scplay:'+k,s.q[k]?'Again':'Attempt'),s.q[k]?'on':'',3)).join('')+'</div>';return h}}
+// hidden symbols placed in menu screens
+{const spots=[['cust','cust','◈'],['troph','troph','✦'],['prof','prof','·'],['ach','ach','◇'],['daily','daily','◈'],['modes','modes','✧'],['worlds','worlds','◈'],['coll','coll','·'],['set','set','♪'],['levels','levels','◇'],['labbook','lab','◍']];
+ for(const[scr,id,g]of spots){const f=SCR[scr];if(!f)continue;SCR[scr]=function(){return f.apply(this,arguments)+'<div class="spr">'+scSp(id,g)+'</div>'}}}
+// secret trophies: extra room at the end of the shop and stats panel
+{const d0=drawShop;drawShop=function(){d0();shop.insertAdjacentHTML('beforeend','<div class="spr">'+scSp('shop','◈')+'</div>')}}
+{const v0=sxView_;sxView_=function(){v0();const p=$('sxP');if(p)p.insertAdjacentHTML('beforeend','<div class="spr">'+scSp('stats','◈')+'</div>')}}
+// the lab's collection book also lists owned secret balls
+function scLabSecret(K){const L=Object.keys(SCBALL).filter(k=>K.own['x'+k]);if(!L.length)return'';return'<h3 style="color:#ff4fa8">Secret balls</h3><div class="grid">'+L.map(k=>{const b=SCBALL[k];return card('i:xb_'+k,b[0],b[4],bt('leq:x'+k,K.eq=='x'+k?'Equipped ✓':'Equip',K.eq=='x'+k),'on',b[1])}).join('')+'</div>'}
+// the Developer Room code terminal wording
+// ---- weights of the little extras ----
+const scUpHtml=()=>'';
+// ---- secret achievements ----
+{const s_=()=>scs(),cnt=o=>Object.keys(o).length,R_=(id,name,desc,r,g,c,rw)=>SA(id,name,desc,r,g,c,rw);
+ R_('sc_first','Behind the Curtain','Find your first hidden secret',1,'u_secret',()=>scFound()>=1);
+ R_('sc_vault','Code Breaker','Unlock your first vault',2,'v_vault',()=>scVaults()>=1,{title:'cbr'});
+ R_('sc_c3','Codebook','Redeem 3 secret codes',1,'u_code',()=>cnt(s_().c)>=3);
+ R_('sc_c8','Cipher Mind','Redeem 8 secret codes',3,'u_code',()=>cnt(s_().c)>=8);
+ R_('sc_det','Master Detective','Discover 10 secret codes. Someone whispers: FORGE.',3,'u_clue',()=>cnt(s_().c)>=10,{title:'det'});
+ R_('sc_th','Sparkly Pockets','Find 10 hidden collectibles',2,'sk_coin',()=>cnt(s_().k)>=10,{title:'thn'});
+ R_('sc_th2','Pack Rat','Find 20 hidden collectibles',4,'sk_gear',()=>cnt(s_().k)>=20);
+ R_('sc_th3','Complete Collection','Find every hidden collectible',5,'sk_crys',()=>cnt(s_().k)>=SCCOLN.length,{title:'thn',item:['trail',10]});
+ R_('sc_cur','The Curious One','Interact with 20 unusual objects',2,'u_secret',()=>cnt(s_().sh)>=20,{title:'cur'});
+ R_('sc_ft','Forgotten Treasure','Find the extremely well-hidden nut in the Frozen Peaks',4,'sk_nut',()=>!!s_().k.nut4);
+ R_('sc_imp','The Impossible Shot','Complete the Impossible Gauntlet',4,'u_sq',()=>!!s_().q.imp);
+ R_('sc_vm','Vault Master','Unlock every secret vault',5,'v_master',()=>scVaults()>=6,{title:'vmx',mat:['titanium',5]});
+ R_('sc_chosen','The Chosen Launcher','Discover the ultimate secret',5,'fl_ach',()=>!!s_().p.done,{title:'chs'});
+ R_('sc_s10','Secret Seeker','Discover 10 secrets',2,'u_sec',()=>scFound()>=10);
+ R_('sc_s25','Secret Veteran','Discover 25 secrets',3,'u_sec',()=>scFound()>=25,{title:'sek'});
+ R_('sc_s50','Secret Master','Discover 50 secrets. You are told one more word: LEGEND.',4,'u_sec',()=>scFound()>=50);
+ R_('sc_bas','Down the Hatch','Open the Basement',2,'v_basement',()=>!!s_().v.basement);
+ R_('sc_wk','Under the Hood','Enter the Workshop Vault',3,'v_workshop',()=>!!s_().v.workshop);
+ R_('sc_gold','Gilded','Enter the Golden Vault',3,'v_golden',()=>!!s_().v.golden);
+ R_('sc_forb','Forbidden Fruit','Enter the Forbidden Vault',4,'v_forbidden',()=>!!s_().v.forbidden);
+ R_('sc_mast','Master Key','Open the Master Vault',5,'v_master',()=>!!s_().v.master);
+ R_('sc_meet','Social Butterfly','Meet the Mysterious Launcher, the Engineer, the Collector and the Forgotten Champion',2,'ch_collector',()=>['launcher','engineer','collector','champion'].every(c=>s_().ch[c]!==undefined));
+ R_('sc_trade','Fair Trade','Trade with a secret character',1,'sk_tok',()=>(s_().n.trades||0)>=1);
+ R_('sc_craft','Odd Assembly','Claim a secret ball',3,'xb_glitch',()=>(s_().n.crafted||0)>=1);
+ R_('sc_ball3','Strange Collection','Own 3 secret balls',4,'xb_void',()=>cnt(s_().b)>=3);
+ R_('sc_ball7','Odd Ones Out','Own all seven standard secret balls',5,'xb_cosmic',()=>SCSTD.every(k=>s_().b[k]),{item:['trail',8]});
+ R_('sc_knock','Knock Knock','Knock three times on the old post',2,'fr1',()=>(s_().n.knock||0)>=3||!!s_().fr.fr1);
+ R_('sc_ice','Cold Case','Shatter the hanging ice',3,'fr2',()=>!!s_().fr.fr2);
+ R_('sc_sq3','Hidden Challenges','Complete 3 secret challenges',3,'u_sq',()=>SCGEN.filter(k=>s_().q[k]).length>=3);
+ R_('sc_sqall','Hidden Hands','Complete every hidden challenge',4,'u_sq',()=>SCGEN.every(k=>s_().q[k]));
+ R_('sc_clue10','Puzzle Piece','Find 10 clues',2,'u_clue',()=>cnt(s_().cl)>=10);
+ R_('sc_clueall','Conspiracy Board','Find every clue',4,'u_clue',()=>cnt(s_().cl)>=cnt(SCCLUE));
+ R_('sc_fr1','Fragment Finder','Find an Ancient Fragment',3,'fr3',()=>scFrOwn().length>=1);
+ R_('sc_fr5','Whole Again','Gather all five Ancient Fragments',5,'fr5',()=>scFrOwn().length>=5,{mat:['titanium',3]});
+ R_('sc_dev','Backstage Pass','Enter the Developer Room',3,'v_dev',()=>!!s_().v.dev);
+ R_('sc_konami','Old School','Enter the old code on the main menu',1,'v_dev',()=>!!s_().f.sp_konami);
+ R_('sc_lab','Underground','Find the Underground Laboratory',3,'v_ulab',()=>!!s_().v.ulab);
+ R_('sc_fac','Rust and Dust','Enter the Abandoned Catapult Factory',3,'v_factory',()=>!!s_().v.factory);
+ R_('sc_test','Subject Zero','Find the Secret Testing Facility',3,'v_testing',()=>!!s_().v.testing);
+ R_('sc_door','Open Sesame','Open the Ancient Door',4,'v_ancient',()=>!!s_().p.door);
+ R_('sc_mach','Powered Up','Wake the central machine in the Ancient Vault',4,'v_ancient',()=>!!s_().p.mach);
+ R_('fl_all','THE FORGOTTEN LAUNCHER','Discover the Forgotten Launcher',5,'fl_ach',()=>!!s_().p.done,{title:'rem',item:['ck',10],m:25000,x:5000});
+ {const m=ACH[ACH.length-1][7];m.rn='Beyond Mythical'}}
+{const g0=acGrant;acGrant=function(a){g0.apply(this,arguments);if(a[0]=='sc_det')scClue('forge');if(a[0]=='sc_s50')scClue('legend')}}
+// ---- cosmetics for the new items ----
+function scTrail(k,p){const r=Math.random,C0=c=>new R.Color(c);
+ if(k==8)sp(1,p,[(r()-.5)*3,(r()-.5)*3,(r()-.5)*3],.4,.2,.02,C0(r()<.5?0x35ffd0:0xff4fa8),1,0,.15);
+ else if(k==9)sp(0,p,[(r()-.5)*.5,.2+r()*.3,(r()-.5)*.5],1,.3,.5,C0(r()<.5?0x1a0a33:0x6a3cff),.7,-.2,1);
+ else if(k==10)sp(1,p,[(r()-.5),r()*.8,(r()-.5)],.7,.3,.05,C0(r()<.5?0xffcf5a:0xff7a1a),.9,-1,.8);
+ else if(k==11){sp(1,p,[(r()-.5)*.8,r()*.9,(r()-.5)*.8],.6,.32,.05,C0(0x6fe0d0),.9,-1,.8);sp(1,p,[(r()-.5)*2,(r()-.5)*2,(r()-.5)*2],.5,.14,.02,C0(0xffffff),1,0,.2)}}
+function scLfx(k){if(k==4)puff(start,0x7dffb0,30,6,'spark');else if(k==5){puff(start,0x35ffd0,24,6,'spark');puff(start,0xff4fa8,24,6,'spark')}else if(k==6){puff(start,0x6fe0d0,50,8,'spark');puff(start,0xffffff,16,3);beep(220,.5,'sine',0,880)}}
+function scDfx(k,p){if(k==4){for(let i=0;i<6;i++){const q=p.clone();q.x+=rnd(-2,2);q.y+=2+rnd(0,3);q.z+=rnd(-2,2);puff(q,0xffd23f,26,7,'spark')}}else if(k==5){puff(new R.Vector3(p.x,p.y+.6,p.z),0xffcf5a,60,9,'spark');puff(p,0x6fe0d0,30,6,'spark')}}
+function scDeco(g,s){for(let i=0;i<8;i++){const x=-2+i*6;mesh(box(.6,1.6,.4),0x2a2a3a,x,.8,s*6,g);mesh(box(.5,.12,.05),mat(0xffcf5a,{emissive:0xffcf5a,emissiveIntensity:1.5}),x,1.2,s*6-.2*s,g).castShadow=false}}
+function scBallLook(d){const b=SCBALL[d.x],m=ballM.material;if(!m)return;const col=new R.Color(b[5]);
+ if(d.x=='invis'){m.transparent=true;m.opacity=.16}else if(d.x=='void'){m.color=new R.Color(0x07000f);m.emissive=new R.Color(0x6a3cff);m.emissiveIntensity=.6}
+ else if(d.x=='gmb'){m.color=new R.Color(0xffc928);m.metalness=.9;m.roughness=.22;m.emissive=new R.Color(0x6a4a00);m.emissiveIntensity=.35}
+ else{m.emissive=col;m.emissiveIntensity=.5}
+ if(d.x=='fgt'){const t=mesh(new R.TorusGeometry(.33,.022,8,40),mat(0x6fe0d0,{emissive:0x6fe0d0,emissiveIntensity:1.6}),0,0,0,ballM);t.rotation.x=1.2;t.castShadow=false;if(scs().p.done){const q=mesh(new R.TorusGeometry(.12,.018,6,24),mat(0xffcf5a,{emissive:0xffcf5a,emissiveIntensity:1.6}),.2,.05,.17,ballM);q.castShadow=false}}
+ if(d.x=='glitch'||d.x=='dev'){const t=mesh(box(.4,.04,.3),mat(b[5],{emissive:b[5],emissiveIntensity:1.5}),0,.05,0,ballM);t.castShadow=false}}
+// the Forgotten Ball icon carries a tiny extra sigil once the mystery is solved
+{const f0=IC.xb_fgt;IC.xb_fgt=()=>f0()+(scs().p.done?iL('M44 14Q52 18 48 26Q44 32 38 28',IK,2.6)+iC(48,26,2,'#ffcf5a',1.5):'')}
+
+
+// ===== footer: glue =====
+function scLK(){return Object.keys(LRC).filter(k=>!LRC[k].x)}
+function scLV(){return scLK().map(k=>LRC[k])}
+function scWm(){return scReady&&scUp('gyro')?.7:1}
+function sqHud(){const q=SCQ[G.sq];return q?q.n+' | '+q.rule:''}
+{const lb=SCR.labbook;SCR.labbook=function(){return lb.apply(this,arguments)+scLabSecret(labK())}}
+{const li=labInit;labInit=function(){const o=li();if(o.on&&o.ab=='ghost'){o.drag=0;o.wf=Math.min(o.wf,.4)}return o}}
+{const bp=bPhys;bPhys=function(m,L){const r=bp(m,L);if(L&&L.on&&L.ab=='ghost')r.kd=0;return r}}
+fixSave();
+// restore secret items the load-time fixSave had to drop (the arrays were shorter then)
+{let raw=scRawS;
+ if(raw&&raw.x&&typeof raw.x=='object'){const X=S.x,Q=raw.x,un=(a,b,lo,hi)=>{if(!Array.isArray(a)||!Array.isArray(b))return;for(const v of b)if(Number.isInteger(v)&&v>=lo&&v<hi&&!a.includes(v))a.push(v)};
+  un(X.trails,Q.trails,8,TRAILS.length);un(X.lfxs,Q.lfxs,4,LFX.length);un(X.dfxs,Q.dfxs,4,DFX.length);un(X.cks,Q.cks,6,CSK.length);un(X.decs,Q.decs,5,DECO.length);
+  if(Array.isArray(X.ti)&&Array.isArray(Q.ti))for(const v of Q.ti)if(typeof v=='string'&&TITLES[v]&&!X.ti.includes(v))X.ti.push(v);
+  for(const[k,ar,lo,own]of[['trail',TRAILS,8,'trails'],['lfx',LFX,4,'lfxs'],['dfx',DFX,4,'dfxs'],['ck',CSK,6,'cks'],['dec',DECO,5,'decs']])if(Number.isInteger(Q[k])&&Q[k]>=lo&&Q[k]<ar.length&&X[own].includes(Q[k]))X[k]=Q[k];
+  if(typeof Q.title=='string'&&TITLES[Q.title]&&X.ti.includes(Q.title))X.title=Q.title;
+  scFix();if(Q.lab&&Q.lab.eq&&typeof Q.lab.eq=='string'&&Q.lab.eq[0]=='x'&&LRC[Q.lab.eq]&&S.x.lab.own[Q.lab.eq])S.x.lab.eq=Q.lab.eq;
+  if(Q.lab&&Q.lab.up&&typeof Q.lab.up=='object')for(const k in Q.lab.up)if(k[0]=='x'&&LRC[k]&&S.x.lab.own[k]&&!S.x.lab.up[k]&&Q.lab.up[k]&&typeof Q.lab.up[k]=='object')S.x.lab.up[k]=Q.lab.up[k]}}
+scFix();scReady=1;
+labRecalc();if(S.x.lab.eq&&LRC[S.x.lab.eq]&&LRC[S.x.lab.eq].x)guard('scload',buildBall);
 </script></body></html>
