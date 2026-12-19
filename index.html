@@ -372,6 +372,7 @@ body.hc #ov,body.hc #home{filter:contrast(1.3) saturate(1.1)}body.hc #ov .item{b
 #hNav .hcat[data-k=play] small,#hNav .hcat[data-k=play] b{color:#fff;text-shadow:0 2px 0 #0005}#hNav .hcat[data-k=play] small{opacity:.95}
 #ov .room .ri{width:60px;height:60px}#ov .room .ri>*{width:60px;height:60px}#ov .room .ri svg{width:100%;height:100%}
 @media(max-width:700px){#hNav.main .hcat b{font-size:clamp(10px,3.3vw,14px);letter-spacing:0}#ov .room .ri,#ov .room .ri>*{width:44px;height:44px}}
+#homeBtn{display:none!important}body.onhome #gear{display:none}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
@@ -383,7 +384,7 @@ body.hc #ov,body.hc #home{filter:contrast(1.3) saturate(1.1)}body.hc #ov .item{b
 <div id="rbar" class="box"><button id="rpBtn">REPLAY</button></div>
 <div id="rp" style="display:none"><div id="rtop" class="box">REPLAYING | <span id="rcam"></span> | <span id="rspd"></span></div><div id="rtitle"></div>
 <div id="rctl" class="box"><input id="rsl" type="range" min="0" max="1000" value="0" style="width:100%"><button id="rplay" data-a="play">Pause</button><button data-a="rst">Restart</button><button data-s="0.25">0.25x</button><button data-s="0.5">0.5x</button><button data-s="1">1x</button><button data-s="2">2x</button><button data-a="slo">Auto slow-mo</button><span style="width:100%;text-align:center"><button data-c="0">Follow</button><button data-c="1">Side</button><button data-c="2">Catapult</button><button data-c="3">Cup</button><button data-c="4">Cinematic</button><button data-a="save" id="rsave">Save to gallery</button><button data-a="exit">Exit replay</button></span></div></div>
-<div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Settings" aria-label="Settings">⚙</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="rk" class="box"></div><div id="vig"></div><div id="fl"></div>
+<div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Home" aria-label="Home">🏠</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="rk" class="box"></div><div id="vig"></div><div id="fl"></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
 <div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="lab" hidden><div id="labT" class="pn"></div><div id="labL" class="pn"></div><div id="labR" class="pn"></div><div id="labB" class="pn"></div></div><div id="sx" hidden><div id="sxT" class="pn"></div><div id="sxP" class="pn"></div><div id="sxB" class="pn"></div></div><div id="ltest" class="box" hidden></div><div id="toast"></div><div id="abar"></div>
@@ -2094,7 +2095,7 @@ else{for(const x of[-W/2+.25,W/2-.25])for(const z of[-D/2+.25,D/2-.25])mesh(box(
 
 let stashG=null;
 
-(()=>{const g=$('gear'),m=$('gmenu');g.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};m.onclick=()=>{m.hidden=true};document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==g)m.hidden=true},true);
+(()=>{const g=$('gear'),m=$('gmenu');g.onclick=e=>{e.stopPropagation();m.hidden=true;$('homeBtn').onclick()};m.onclick=()=>{m.hidden=true};document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==g)m.hidden=true},true);
 setInterval(()=>{const busy=labOn||sxOn||LT.on||state=='replay'||G.edit||!$('ov').hidden||shop.style.display=='block'||!$('set').hidden||!$('gset').hidden||!$('maps').hidden||!$('gal').hidden;g.style.display=busy?'none':'';if(busy)m.hidden=true},250)})();
 
 // ---------- ball laboratory ----------
@@ -3846,4 +3847,5 @@ for(const k in HM)delete HM[k];Object.assign(HM,HM_NEW);
 {const o=shop.onclick;shop.onclick=e=>{o(e);const d=e.target&&e.target.dataset;if(d&&'x' in d&&NSK&&NSK.shop)ovRet('shopx')}}
 uiA11y();if(home)hmDraw(0);
 
+{const o=setHome;setHome=function(v){o(v);document.body.classList.toggle('onhome',!!v)};document.body.classList.toggle('onhome',!!home)}
 </script></body></html>
