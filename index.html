@@ -898,6 +898,7 @@ if(k==8)return mat(c,{metalness:.55,roughness:.35});if(k==9)return mat(c,{emissi
 function gfxMapHook(i){guard('map',()=>{gfxMap(i);ground.material.map=groundTex(i);ground.material.color.set(0xffffff);groundBase.copy(ground.material.color);ground.material.needsUpdate=true})}
 function gfxMap(i){VEGM.forEach(([o,maps])=>o.visible=maps.includes(i));if(gHill)ground.geometry=i==0?gHill:gFlat;if(mtnN)mtnMat.color.set(MTN[i]).convertSRGBToLinear();clouds.forEach(c=>c.s.visible=i!=3)}
 let pfT=0,pfN=0;const pfBoot=performance.now();
+const FPSN=()=>{const c=FPSL[S.gfx.fps|0];return c?c+' FPS':'Unlimited'};
 function perfCls(){try{document.body.classList.toggle('pl',!(S.gfx.preset=='high'||S.gfx.preset=='ultra'))}catch(e){}}
 function gfxDown(){const g=S.gfx;let w='';if(g.res>1){g.res--;applyRes();w='render resolution'}else if(g.shadow>1){g.shadow--;applyShadow();w='shadow quality'}else if(g.env>0){g.env--;applyEnv();w='environment detail'}else if(g.part>1){g.part--;S.set.fx=g.part;w='particles'}else if(g.res>0){g.res--;applyRes();w='render resolution'}else return;g.preset='custom';save();flash('Graphics lowered ('+w+') to keep it smooth','#ffd23f')}
 function gfxFrame(now,dt){if(gfxBad)return;try{const t=now/1000,s=Math.hypot(cur.wx,cur.wz),f=S.gfx.env,pq=S.gfx.part;
@@ -919,7 +920,7 @@ birds.forEach((b,i)=>{const vis=bv&&i<[0,4,8,12][f];b.g.visible=vis;if(!vis)retu
 cam.getWorldDirection(dirv);gC.value.set(cam.position.x+dirv.x*16,14,cam.position.z+dirv.z*16);lfU.uT.value=t%3000;
 if(leaves){leaves.visible=pq>0&&mp==0&&f>0&&cur.rain<.3&&cur.snow<.1;lfU.uA.value=[0,.2,.5,1][pq]*(.3+Math.min(1,s*1.5));lfU.uW.value.set(cur.wx*3,cur.wz*3);leaves.geometry.setDrawRange(0,[0,60,150,300][pq])}
 if(motes){motes.visible=pq>1&&day&&cur.rain<.2&&mp!=3;mtU.uA.value=1;motes.geometry.setDrawRange(0,pq>2?160:70)}
-pfN++;if(document.hidden){pfT=now;pfN=0}else if(now-pfT>2000){const fps=pfN*1000/(now-pfT);pfT=now;pfN=0;perfCls();if(now-pfBoot>5000&&S.gfx.auto){if(fps<40){if(++pfLow>=2){pfLow=0;gfxDown()}}else pfLow=0}}
+pfN++;if(document.hidden){pfT=now;pfN=0}else if(now-pfT>2000){const fps=pfN*1000/(now-pfT);pfT=now;pfN=0;perfCls();if(now-pfBoot>5000&&S.gfx.auto){if(fps<(FPSL[S.gfx.fps|0]?Math.min(40,FPSL[S.gfx.fps|0]*.8):40)){if(++pfLow>=2){pfLow=0;gfxDown()}}else pfLow=0}}
 }catch(e){gfxBad=1;console.warn('graphics frame',e)}}
 function camShake(on){if(on){if(!S.gfx.shake||shakeAmt<.003){gv.set(0,0,0);camS.set(0,0,0);return}camS.set(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(shakeAmt);cam.position.add(camS)}else cam.position.sub(camS)}
 const camS=new R.Vector3();
@@ -1127,7 +1128,7 @@ if(CL&&!GSP&&(L==6||(L>10&&L%5==1))){wall(.4,1.2,-.8,2);wall(.7,2,cup.z+.8,1.8)}
 if(CL&&!GSP&&(L==9||L==10||(L>10&&L%5==3)))wall(.65,2.2,0,2,1);buildExtra(L,d)}
 // ---------- shot ----------
 const P=new R.Vector3(),V=new R.Vector3(),start=new R.Vector3(0,1.6,0);
-var dotsOn=true,pfLow=0,rfc=0,shF=0;let state='aim',T=0,still=0,inCup=0,hit=false,drag=null,aim={p:0,yaw:0},el=45,thrust=false,over=false,fly=0;
+var FPSL=[0,30,45,60,90,120],fNext=0,dotsOn=true,pfLow=0,rfc=0,shF=0;let state='aim',T=0,still=0,inCup=0,hit=false,drag=null,aim={p:0,yaw:0},el=45,thrust=false,over=false,fly=0;
 const marker=mesh(new R.TorusGeometry(.45,.07,8,30),0xff2244);marker.rotation.x=1.57;marker.visible=false;
 const dots=[...Array(36)].map(()=>mesh(ball3(.06),mat(0xffffff,{emissive:0x888888})));
 const bits=[];
@@ -1365,10 +1366,10 @@ Object.assign(S,{level:1,money:0,balls:[0],cats:[0],skins:[0],bOn:[],cOn:[],ball
 // --- graphics settings ---
 const GN={shadow:['Off','Low','Medium','High','Ultra'],tex:['Low','Medium','High','Ultra'],part:['Off','Low','Medium','High'],res:['50%','75%','100%','125%'],env:['Low','Medium','High','Ultra']},TODN=['auto','day','sunset','night'],PRN=['low','medium','high','ultra'];
 function drawGfx(){const g=S.gfx,o=(k,t,d,v)=>`<div class="item"><b>${t}</b><br>${d}<br><button data-k="${k}">${v}</button></div>`,cap=s=>s[0].toUpperCase()+s.slice(1);
-$('gset').innerHTML='<button data-x>Close graphics</button><h2>Graphics settings</h2><div class="grid">'+o('preset','Quality preset','Low, Medium, High or Ultra in one tap.',cap(g.preset))+o('shadow','Shadows','Soft shadows from the sun.',GN.shadow[g.shadow])+o('tex','Texture quality','Ground, wood and metal detail.',GN.tex[g.tex])+o('part','Particles','Dust, splinters, sparks, splashes and exhaust.',GN.part[g.part])+o('aa','Anti-aliasing','Smooth edges. Applies after you reload the page.',g.aa?'ON':'OFF')+o('res','Render resolution','Lower is faster on weak devices.',GN.res[g.res])+o('env','Environment detail','Grass, trees, clouds, birds and leaves.',GN.env[g.env])+o('tod','Time of day','Auto changes it as you level up.',cap(g.tod))+o('shake','Camera shake','Screen shake on big hits.',g.shake?'ON':'OFF')+o('auto','Auto-reduce quality','Lowers settings if the game runs slowly.',g.auto?'ON':'OFF')+'</div>'}
+$('gset').innerHTML='<button data-x>Close graphics</button><h2>Graphics settings</h2><div class="grid">'+o('preset','Quality preset','Low, Medium, High or Ultra in one tap.',cap(g.preset))+o('shadow','Shadows','Soft shadows from the sun.',GN.shadow[g.shadow])+o('tex','Texture quality','Ground, wood and metal detail.',GN.tex[g.tex])+o('part','Particles','Dust, splinters, sparks, splashes and exhaust.',GN.part[g.part])+o('aa','Anti-aliasing','Smooth edges. Applies after you reload the page.',g.aa?'ON':'OFF')+o('res','Render resolution','Lower is faster on weak devices.',GN.res[g.res])+o('env','Environment detail','Grass, trees, clouds, birds and leaves.',GN.env[g.env])+o('tod','Time of day','Auto changes it as you level up.',cap(g.tod))+o('fps','Max FPS','Caps the frame rate. Lower saves battery and heat.',FPSN())+o('shake','Camera shake','Screen shake on big hits.',g.shake?'ON':'OFF')+o('auto','Auto-reduce quality','Lowers settings if the game runs slowly.',g.auto?'ON':'OFF')+'</div>'}
 $('gset').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gset').hidden=true;return}const k=d.k,g=S.gfx;if(!k)return;
 if(k=='preset'){g.preset=PRN[(PRN.indexOf(g.preset)+1)%4];Object.assign(g,GFXP[g.preset])}
-else{if(k=='shadow')g.shadow=(g.shadow+1)%5;else if(k=='tex')g.tex=(g.tex+1)%4;else if(k=='part')g.part=(g.part+1)%4;else if(k=='res')g.res=(g.res+1)%4;else if(k=='env')g.env=(g.env+1)%4;else if(k=='tod'){g.tod=TODN[(TODN.indexOf(g.tod)+1)%4];todFirst=false;envKey=''}else g[k]=g[k]?0:1;if(k!='tod'&&k!='shake'&&k!='auto')g.preset='custom'}
+else{if(k=='shadow')g.shadow=(g.shadow+1)%5;else if(k=='tex')g.tex=(g.tex+1)%4;else if(k=='part')g.part=(g.part+1)%4;else if(k=='res')g.res=(g.res+1)%4;else if(k=='env')g.env=(g.env+1)%4;else if(k=='tod'){g.tod=TODN[(TODN.indexOf(g.tod)+1)%4];todFirst=false;envKey=''}else if(k=='fps'){g.fps=((g.fps|0)+1)%FPSL.length;fNext=0}else g[k]=g[k]?0:1;if(k!='tod'&&k!='shake'&&k!='auto'&&k!='fps')g.preset='custom'}
 S.set.fx=g.part;save();guard('apply',gfxApplyAll);drawGfx()};
 $('gfxBtn').onclick=()=>{drawGfx();$('gset').hidden=false};
 // ---------- expansion: data, save, progression ----------
@@ -2681,7 +2682,7 @@ function rkHide(){const el=$('rk');if(el)el.style.display='none';rkNext=null}
 function rkWorldHtml(i){const w=rkWorld(i),c=rkCounts();return `<p><b>World ranking</b><br>Ranked levels: ${w.n}/10 | Average rank: ${w.avg===undefined?'-':rkSpan(w.avg)} | S ranks: ${w.S} | A ranks: ${w.A} | Completion: ${w.pct}%<br><small>Milestones: ${RKMS.filter(m=>m[0]=='W'+i||m[0]=='S10'||m[0]=='A25'||m[0]=='ALL').map(m=>(S.x.rk.ms[m[0]]?'✅ ':'⬜ ')+m[1]+' ($'+Math.round(m[3]*.4)+')').join(' | ')}<br>All worlds: ${c.S} S ranks, ${c.A} A ranks</small></p>`}
 // ---------- loop ----------
 const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
-function frame(now){if(HPAUSE){requestAnimationFrame(frame);return}const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt*AB.ts;
+function frame(now){if(HPAUSE){requestAnimationFrame(frame);return}{const cp=FPSL[S.gfx.fps|0];if(cp){const iv=1000/cp;if(now<fNext-2){requestAnimationFrame(frame);return}fNext+=iv;if(now>fNext)fNext=now}}const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt*AB.ts;
 anim.forEach(f=>f(now));modeTick(dt,now);
 for(const o of obs)if(o.mv)o.m.position.z=Math.sin(now/900)*3;
 {const hh=1/(PHZ[S.x.pq]||240);while(acc>hh){acc-=hh;if(state=='fly'){stepN(hh);recT+=hh;if(recT>=1/60-1e-9){recT-=1/60;if(state=='fly')recF()}}}}ctTick(dt);pdFrame(dt);
@@ -2703,7 +2704,7 @@ const kc=1-Math.pow(.94,dt*60),kl=1-Math.pow(.9,dt*60),tq=_tq.set(tgt[0],tgt[1],
 wxRender(now,dt);gfxSky(dt);gfxLight();gfxFrame(now,dt);labFrame(now,dt);sxFrame(now,dt);
 if(window.__beatVis)__beatVis();
 const live3=state=='fly'||state=='replay'||swing||drag||G.edit||shop.style.display=='block'||labOn||sxOn||LT.on||(GSP&&GSP.mc)||obs.some(o=>o.mv)||G.mode=='chaos'||G.mode=='dest';shF++;ren.shadowMap.needsUpdate=live3||(shF%3==0);
-const hq=S.gfx.preset=='high'||S.gfx.preset=='ultra';
+const hq=S.gfx.preset=='high'||S.gfx.preset=='ultra'||(FPSL[S.gfx.fps|0]&&FPSL[S.gfx.fps|0]<=30);
 if(!(!hq&&(home||labOn||sxOn)&&(rfc^=1))){camShake(1);ren.render(scene,cam);camShake(0)}
 requestAnimationFrame(frame)}
 setMap(WORLDS.indexOf(S.map||0)>=0&&WORLDS.indexOf(S.map||0)<unlocked()?(S.map||0):0);onresize();buildCat();reset();setHome(true);cam.position.set(-7,4.8,0);look.set(Math.min(cup.x,14),1,0);requestAnimationFrame(frame);
@@ -4002,7 +4003,7 @@ SCR.secm=function(){const s=scs(),n=o=>Object.keys(o||{}).length,fr=n(s.fr),sa=s
 // ---------- Settings ----------
 const ST_T=[['gfx','Graphics'],['aud','Audio'],['game','Gameplay'],['acc','Accessibility'],['data','Game']];
 SCR.setm=function(tab){tab=tab||'gfx';const g=S.gfx,cap=s=>s[0].toUpperCase()+s.slice(1),onf=v=>v?'On':'Off',R=(i,t,d,a,l)=>card(i,t,d,bt(a,l));let h=nav('Settings')+mtabs(ST_T,tab),a=[];
- if(tab=='gfx')a=[R('i:u_gfx','Quality preset','Low, Medium, High or Ultra in one tap.','gfx:preset',cap(g.preset)),R('i:u_gfx','Shadows','Soft shadows from the sun.','gfx:shadow',GN.shadow[g.shadow]),R('i:u_gfx','Texture quality','Ground, wood and metal detail.','gfx:tex',GN.tex[g.tex]),R('i:u_gfx','Effects and particles','Dust, splinters, sparks and exhaust.','gfx:part',GN.part[g.part]),R('i:u_gfx','Render resolution','Lower is faster on weak devices.','gfx:res',GN.res[g.res]),R('i:u_gfx','Environment detail','Grass, trees, clouds and birds.','gfx:env',GN.env[g.env]),R('i:u_gfx','Anti-aliasing','Smooth edges. Applies after a reload.','gfx:aa',onf(g.aa)),R('i:u_gfx','Time of day','Auto changes it as you level up.','gfx:tod',cap(g.tod)),R('i:u_gfx','Auto-reduce quality','Lowers settings if the game runs slowly.','gfx:auto',onf(g.auto)),
+ if(tab=='gfx')a=[R('i:u_gfx','Quality preset','Low, Medium, High or Ultra in one tap.','gfx:preset',cap(g.preset)),R('i:u_gfx','Shadows','Soft shadows from the sun.','gfx:shadow',GN.shadow[g.shadow]),R('i:u_gfx','Texture quality','Ground, wood and metal detail.','gfx:tex',GN.tex[g.tex]),R('i:u_gfx','Effects and particles','Dust, splinters, sparks and exhaust.','gfx:part',GN.part[g.part]),R('i:u_gfx','Render resolution','Lower is faster on weak devices.','gfx:res',GN.res[g.res]),R('i:u_gfx','Environment detail','Grass, trees, clouds and birds.','gfx:env',GN.env[g.env]),R('i:u_gfx','Anti-aliasing','Smooth edges. Applies after a reload.','gfx:aa',onf(g.aa)),R('i:u_gfx','Time of day','Auto changes it as you level up.','gfx:tod',cap(g.tod)),R('i:u_gfx','Max FPS','Caps the frame rate. Lower saves battery and heat. Unlimited follows your screen.','gfx:fps',FPSN()),R('i:u_gfx','Auto-reduce quality','Lowers settings if the game runs slowly.','gfx:auto',onf(g.auto)),
   R('i:u_weather','Dynamic weather','Weather can change during a level.','wx:dyn',onf(S.set.dyn)),R('i:u_weather','Random weather','Off means fixed weather per level.','wx:rnd',onf(S.set.rnd)),R('i:u_weather','Weather effects','Rain, snow, splashes and lightning.','wx:fx',SQ[S.set.fx]),R('i:u_weather','Test weather','Forces one weather type. No bonus money while on.','wx:force',S.set.force=='auto'?'Auto':WXN[S.set.force])];
  else if(tab=='aud')a=[R('i:u_snd','Sound effects','Game sounds.','snd',S.x.mute?'Muted':'On'),R('i:u_msnd','Menu sounds','Clicks and menu chimes.','uisnd',onf(UIS.snd)),R('i:u_msnd','Menu sound volume','How loud menu sounds are.','uivol',['Low','Medium','High'][UIS.vol]||'High'),R('i:u_weather','Weather sounds','Wind, rain and thunder.','wx:snd',onf(S.set.snd))];
  else if(tab=='game')a=[R('i:u_phys','Physics quality','Simulation rate. Results are the same at any rate.','pq',['Low','Normal','High'][S.x.pq]),R('i:u_shake','Camera shake','Screen shake on big hits.','shake',onf(S.gfx.shake)),R('i:h_maps','Overhead camera','Top-down view while aiming. Key C.','camt',onf(over)),R('i:u_perf','Physics visualization','Shows the physics debug overlay. Key F3.','pdv',onf(PD.on)),R('i:u_shots','Control sensitivity','How far the ball swings per pixel of drag.','sens',Math.round((UIS.sens||1)*100)+'%'),card('i:u_clue','Aim assistance','Press H while aiming for a hint about the shot you need.','')];
