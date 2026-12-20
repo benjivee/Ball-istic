@@ -1307,10 +1307,10 @@ function strike(){cam.getWorldDirection(dirv);let x=cam.position.x+dirv.x*(30+Ma
 const a=boltG.attributes.position.array;for(let i=0;i<16;i++){x+=(Math.random()-.5)*3;z+=(Math.random()-.5)*3;a[i*3]=x;a[i*3+1]=60*(1-i/15);a[i*3+2]=z}
 boltG.attributes.position.needsUpdate=true;bolt.visible=true;boltT=.2;lflash=1;thT=.5+Math.random()*2}
 function thunder(){if(!ac||!S.set.snd)return;const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
-const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=220;const g=ac.createGain();g.gain.value=.5;src.connect(f).connect(g).connect(abus());src.start()}
+const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=220;const g=ac.createGain();g.gain.value=.2;src.connect(f).connect(g).connect(abus());src.start()}
 function ambInit(){if(amb||!ac)return;const mkN=(fq,type)=>{const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 const src=ac.createBufferSource();src.buffer=b;src.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=fq;const g=ac.createGain();g.gain.value=0;src.connect(fl).connect(g).connect(abus());src.start();return{g,fl}};
-amb={wind:mkN(400,'lowpass'),rain:mkN(3500,'highpass')}}
+amb={wind:mkN(400,'lowpass'),rain:mkN(2200,'bandpass')}}
 // --- HUD ---
 function wxHud(){const s=Math.hypot(cur.wx,cur.wz),kmh=Math.round(s*45),ux=cur.wx/(s||1),uz=cur.wz/(s||1),an=Math.atan2(uz,ux);
 const tx=s<.08?'Calm wind':(s<.3?'Light':s<.6?'Moderate':s<.9?'Strong':'Very strong')+' wind, '+kmh+' km/h, '+WDIR[((Math.round(an/.7854)%8)+8)%8];
@@ -1336,7 +1336,7 @@ snowP.visible=fx>0&&cur.snow>.02;if(snowP.visible){snowU.uA.value=cur.snow;snowU
 splP.visible=fx>1&&cur.rain>.02;if(splP.visible){splU.uA.value=cur.rain;w_pg.setDrawRange(0,[0,0,100,260][fx])}
 const lean=.09*Math.min(1,s);trees.forEach((o,i)=>{const j=Math.sin(t*1.3+i)*(.01+.03*Math.min(1,s));o.rotation.x=uz*lean+j;o.rotation.z=-ux*lean+j})
 if(cupFlag){const kf=cupFlag.userData.kf||1,gp=cup.grp?cup.grp.position:{x:0,y:0,z:0};cupFlag.position.set(cup.x+cup.r+.3+ux*.45*kf-gp.x,cup.y+2.75*kf-gp.y,cup.z+uz*.45*kf-gp.z);cupFlag.rotation.y=-Math.atan2(uz,ux)+Math.sin(t*7)*.18*Math.min(1,s*1.5)}
-if(ac){if(S.set.snd){ambInit();aT+=dt;if(aT>.2){aT=0;const c=ac.currentTime,q=home?0:1;amb.wind.g.gain.setTargetAtTime(q*Math.min(.1,s*.08+cur.storm*.03),c,.4);amb.wind.fl.frequency.setTargetAtTime(250+s*500,c,.4);amb.rain.g.gain.setTargetAtTime(q*(cur.rain*.045+cur.snow*.008),c,.4)}}else if(amb){amb.wind.g.gain.value=0;amb.rain.g.gain.value=0}}
+if(ac){if(S.set.snd){ambInit();aT+=dt;if(aT>.2){aT=0;const c=ac.currentTime,q=home?0:1;amb.wind.g.gain.setTargetAtTime(q*.4*Math.min(.1,s*.08+cur.storm*.03),c,.4);amb.wind.fl.frequency.setTargetAtTime(250+s*500,c,.4);amb.rain.g.gain.setTargetAtTime(q*.28*(cur.rain*.045+cur.snow*.008),c,.4)}}else if(amb){amb.wind.g.gain.value=0;amb.rain.g.gain.value=0}}
 if(now-lastHud>250){lastHud=now;wxHud()}}
 // --- settings ---
 const SQ=['Off','Low','Medium','High'],FORCE=['auto',...WXT];
