@@ -1206,15 +1206,15 @@ $('rsl').oninput=e=>{rp.t=e.target.value/1000*rec.dur;seek()};
 let GAL=[];try{GAL=JSON.parse(localStorage.getItem('bonkersGallery'))||[]}catch(e){}
 const saveGal=()=>{try{localStorage.setItem('bonkersGallery',JSON.stringify(GAL));return true}catch(e){return false}};
 function saveGallery(){if(ghost||!rec||rec.saved)return;if(rec.mode=='target'||rec.mode=='sq'){flash('Target Practice shots cannot be saved','#ff5d73');return}if(GAL.length>=12){flash('Gallery full! Delete one first','#ff5d73');return}
-GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:rec.dur,ev:rec.ev,gone:rec.gone.map(([t,m])=>[t,rec.om.indexOf(m)]),f:rec.f.map(x=>Math.round(x*100)/100),q:(rec.q||[]).map(x=>Math.round(x*1000)/1000),d:new Date().toLocaleDateString(),w:rec.w,bonus:rec.bonus,mode:rec.mode||'classic',ck:rec.ck||0,sb:rec.sb||null,fl:rec.fl||0,dist:rec.dist||0,sv:rec.sv||0});
+GAL.push({lv:rec.lv,map:rec.map,cfg:rec.cfg,win:rec.win,perfect:rec.perfect,dur:rec.dur,ev:rec.ev,gone:rec.gone.map(([t,m])=>[t,rec.om.indexOf(m)]),f:rec.f.map(x=>Math.round(x*100)/100),q:(rec.q||[]).map(x=>Math.round(x*1000)/1000),d:new Date().toLocaleDateString(),w:rec.w,bonus:rec.bonus,mode:rec.mode||'classic',ck:rec.ck||0,sb:rec.sb||null,fl:rec.fl||0,dist:rec.dist||0,sv:rec.sv||0,v:2});
 if(!saveGal()){GAL.pop();flash('Could not save','#ff5d73');return}rec.saved=true;flash('Saved to gallery!','#7dffb0');lab()}
-function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b><br>${MAPS[g.map][0]}${g.w?', '+WXN[g.w.type]:''}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
+function drawGal(){$('gal').innerHTML='<button data-x>Close gallery</button><h2>Gallery</h2>'+(GAL.length?'<div class="grid">'+GAL.map((g,i)=>`<div class="item"><b>Level ${g.lv} ${g.win?'scored':'missed'}${g.perfect?', PERFECT':''}</b>${g.v>=2?'':'<br><small>Saved before the level update, so the cup may be in a different place</small>'}<br>${MAPS[g.map][0]}${g.w?', '+WXN[g.w.type]:''}, ${g.dur.toFixed(1)}s, ${g.d}<br><button data-w="${i}">Watch</button> <button data-d="${i}">Delete</button></div>`).join('')+'</div>':'<p>Nothing saved yet. Press REPLAY after a shot, then Save to gallery.</p>')}
 let stash=null;
 function playSaved(g){stash={level:S.level,map:S.map||0,bOn:S.bOn,cOn:S.cOn,skin:S.skin};stashLab=S.x.lab.eq;stashG=Object.assign({},G);ghost=true;G.mode=(g.mode=='endless'||g.mode=='time'||!g.mode)?'classic':g.mode;G.follow=false;G.edit=false;G.lv=g.lv;G.rf=g.fl||0;G.rd=g.dist||0;G.rsv=g.sv||0;G.sb=g.sb||G.sb;G.run=null;G.ck=g.ck||0;S.level=g.lv;S.bOn=g.cfg.bOn;S.cOn=g.cfg.cOn;S.skin=g.cfg.skin;S.x.lab.eq=LRC[g.cfg.lab]?g.cfg.lab:null;setMap(g.map);buildCat();reset();
 $('home').style.display='none';$('gal').hidden=true;const om=obs.map(o=>o.m);startReplay({...g,om,gone:g.gone.map(([t,i])=>[t,om[i]])})}
 function endGhost(){exitUI();Object.assign(S,stash);Object.assign(G,stashG);S.x.lab.eq=LRC[stashLab]?stashLab:null;ghost=false;setMap(S.map||0);buildCat();reset();setHome(true);drawGal();$('gal').hidden=false}
 $('galBtn').onclick=()=>{drawGal();$('gal').hidden=false};
-$('gal').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gal').hidden=true;return}if(d.w!==undefined)playSaved(GAL[+d.w]);if(d.d!==undefined){GAL.splice(+d.d,1);saveGal();drawGal()}};
+$('gal').onclick=e=>{const d=e.target.dataset;if('x' in d){$('gal').hidden=true;return}if(d.w!==undefined){const g0=GAL[+d.w];if(g0&&!(g0.v>=2))flash('Old replay: this level was rebuilt, so the cup may be somewhere else now','#ff9f1c');playSaved(g0)}if(d.d!==undefined){GAL.splice(+d.d,1);saveGal();drawGal()}};
 // ---------- weather ----------
 S.set=Object.assign({dyn:true,rnd:true,fx:2,snd:true,force:'auto'},S.set);
 const WXT=['sunny','windy','rainy','snowy','stormy','foggy'],WXN={sunny:'SUNNY',windy:'WINDY',rainy:'RAINY',snowy:'SNOWY',stormy:'STORMY',foggy:'FOGGY'},WXI={sunny:'☀️',windy:'💨',rainy:'🌧️',snowy:'❄️',stormy:'⛈️',foggy:'🌫️'};
@@ -1749,7 +1749,7 @@ ar=(v,d,max)=>Array.isArray(v)?[...new Set(v.filter(x=>Number.isInteger(x)&&x>=0
 S.level=Math.floor(nm(S.level,1,1,99999));S.money=Math.floor(nm(S.money,0));
 S.balls=ar(S.balls,[0],BALLS.length);S.cats=ar(S.cats,[0],CATS.length);S.skins=ar(S.skins,[0],SKINS.length);S.bOn=ar(S.bOn,[],BALLS.length);S.cOn=ar(S.cOn,[],CATS.length);
 if(!S.balls.includes(0))S.balls.unshift(0);if(!S.cats.includes(0))S.cats.unshift(0);if(!S.skins.includes(0))S.skins.unshift(0);
-S.bOn=S.bOn.filter(i=>S.balls.includes(i));S.cOn=S.cOn.filter(i=>S.cats.includes(i));
+S.bOn=S.bOn.filter(i=>S.balls.includes(i));S.cOn=S.cOn.filter(i=>S.cats.includes(i));S.ball=Math.floor(nm(S.ball,0,0,BALLS.length-1));S.cat=Math.floor(nm(S.cat,0,0,CATS.length-1));S.skin=Math.floor(nm(S.skin,0,0,SKINS.length-1));if(!S.skins.includes(S.skin))S.skin=0;if(!S.balls.includes(S.ball))S.ball=0;if(!S.cats.includes(S.cat))S.cat=0;
 S.skin=S.skins.includes(S.skin)?S.skin:0;S.map=Number.isInteger(S.map)&&S.map>=0&&S.map<MAPS.length?S.map:0;
 const d=X0(),x=ob(S.x)?S.x:{};S.x=Object.assign(d,x);
 S.x.st=Object.assign(X0().st,ob(x.st)?x.st:{});S.x.best=Object.assign(X0().best,ob(x.best)?x.best:{});
@@ -1809,9 +1809,9 @@ const ACH=[
 function stat(k,n=1){if(live())S.x.st[k]=(S.x.st[k]||0)+n}
 // ----- daily challenges -----
 const DT=[
-['streak3','Score 3 shots in a row',3,60,40,'streak'],['hit5','Hit 5 targets',5,50,35,'target'],['storm','Complete a shot during a storm',1,80,50,'storm'],
-['noab','Complete a level without using an ability',1,30,25,'noab'],['far','Make a shot from a very long distance (30 m+)',1,70,50,'far'],['wins5','Win 5 levels',5,60,40,'win'],
-['rings3','Pass through 3 rings or hoops',3,50,35,'ring'],['break5','Smash 5 crates or walls',5,40,30,'break'],['trick1','Complete a trick shot',1,90,60,'trick']];
+['streak3','Score 3 shots in a row',3,30,40,'streak'],['hit5','Hit 5 targets',5,25,35,'target'],['storm','Complete a shot during a storm',1,40,50,'storm'],
+['noab','Complete a level',1,15,25,'noab'],['far','Make a shot from a very long distance (30 m+)',1,35,50,'far'],['wins5','Win 5 levels',5,30,40,'win'],
+['rings3','Pass through 3 rings or hoops',3,25,35,'ring'],['break5','Smash 5 crates or walls',5,20,30,'break'],['trick1','Complete a trick shot',1,45,60,'trick']];
 function dailyCheck(){const dd=S.x.daily,dk=nowDay();if(dd.d===dk&&dd.list.length==3)return;
 let a=0;for(const c of dk)a=(a*31+c.charCodeAt(0))>>>0;const r=rs(a),pool=[...DT],list=[];
 for(let i=0;i<3;i++){const t=pool.splice(r()*pool.length|0,1)[0];list.push({id:t[0],t:t[1],g:t[2],m:t[3],x:t[4],ev:t[5],p:0,c:0,sp:i==2&&r()<.5?1:0})}
@@ -2010,7 +2010,7 @@ if(m=='classic'||m=='endless'||m=='time'){
  else if(m=='endless'){const n=G.run.n;pay=Math.round(1.5*n*mult*payMul());let ms=0;if(n%5==0)ms=Math.round(25*n/5*payMul());pay+=ms;xp=8+n;html='Round '+n+' cleared!<br>+$'+pay+(ms?'<br><small>incl. $'+ms+' milestone bonus</small>':'');
  if(lv){G.run.earned+=pay;G.run.n++;if(n>S.x.best.endless)S.x.best.endless=n}else G.run.n++}
  else{const p=Math.round(1.5*L*mult*payMul());pay=p;xp=6;G.run.i++;G.run.earned+=pay;html='Level '+G.run.i+'/5 cleared!<br>+$'+pay;
- if(G.run.i>=5){const left=Math.max(0,Math.floor(G.run.left)),tb=left*Math.max(1,Math.round(payMul())),used=120-left;pay+=tb;G.run.earned+=tb;html='Time trial complete!<br>+$'+pay+'<br><small>time bonus $'+tb+' ('+used+'s)</small>';xp=40;after='ttend';
+ if(G.run.i>=5){const left=Math.max(0,Math.floor(G.run.left)),tb=Math.max(1,Math.round(left*payMul())),used=120-left;pay+=tb;G.run.earned+=tb;html='Time trial complete!<br>+$'+pay+'<br><small>time bonus $'+tb+' ('+used+'s)</small>';xp=40;after='ttend';
   if(lv){if(!S.x.best.tt||used<S.x.best.tt){S.x.best.tt=used;html+='<br><small>New best time!</small>'}}
   card=rankFlow('tt',{L:0,used,base:30,pay,k:'time'});if(card)pay+=card.extra}}
  if(lv&&m!='classic')S.money+=pay;
@@ -2102,7 +2102,7 @@ h+='<h3>Secret levels</h3><div class="grid">'+SECRETS.map(s=>{const ok=s[4]();re
 load(){return nav('Loadout: launch platforms','cust')+`<p>Pick the platform your catapult launches from.</p>`+cosSection('plat')},
 cust(){return nav('Customize')+`<p>Everything here is cosmetic. It never changes how the game plays.</p><button data-a="lab">${ic('h_lab','sm')} Ball Laboratory</button> <button data-a="go:load">${ic('h_work','sm')} Loadout (launch platforms)</button> <button data-a="shop">Ball skins (shop)</button>`+['trail','lfx','dfx','ck','dec'].map(cosSection).join('')},
 daily(){dailyCheck();return nav('Daily challenges')+'<p>Three new challenges every day. Rewards can be claimed once.<br><span class="dcd">⏳ New challenges in <b id="dcd">--:--:--</b></span></p><div class="grid">'+S.x.daily.list.map((c,i)=>card('i:dq_'+c.ev,c.t,bar(c.p,c.g)+c.p+' / '+c.g+'<br>Reward: $'+c.m+' + '+c.x+' XP'+(c.sp?' + a special item':''),c.c?'<b>Claimed ✓</b>':bt('claim:'+i,c.p>=c.g?ic('u_gift','sm')+' Claim reward':'Claim',c.p<c.g),c.c?'on':(c.p>=c.g?'rdy':c.sp?'rare':''))).join('')+'</div>'},
-ach(){const n=Object.keys(S.x.ach).length;return nav('Achievements','prof')+`<p><b class="cu" data-v="${n}">${n}</b> / ${ACH.length} unlocked</p>${bar(n,ACH.length)}<div class="grid">`+ACH.map(a=>{const ok=S.x.ach[a[0]];return card(ok?achIc(a):'i:u_lock',a[1],a[2]+'<br><small>Reward $'+a[4]+' + '+a[5]+' XP</small>',ok?'<small>Unlocked '+ok+'</small>':'',ok?'on r'+(a[4]>=500?4:a[4]>=250?3:a[4]>=100?2:1):'locked',ok?achR(a):0)}).join('')+'</div>'},
+ach(){const n=Object.keys(S.x.ach).length;return nav('Achievements','prof')+`<p><b class="cu" data-v="${n}">${n}</b> / ${ACH.length} unlocked</p>${bar(n,ACH.length)}<div class="grid">`+ACH.map(a=>{const ok=S.x.ach[a[0]];return card(ok?achIc(a):'i:u_lock',a[1],a[2]+'<br><small>Reward $'+Math.round(a[4]*.4)+' + '+a[5]+' XP</small>',ok?'<small>Unlocked '+ok+'</small>':'',ok?'on r'+(a[4]>=500?4:a[4]>=250?3:a[4]>=100?2:1):'locked',ok?achR(a):0)}).join('')+'</div>'},
 prof(){const x=S.x,st=x.st,can=x.pl>=15,nx=Object.keys(PLREW).map(Number).find(l=>l>x.pl);
 return nav('Player profile')+`<div class="pills" style="margin:6px 0 10px">${bt('go:ach',ic('h_ach','sm')+' Achievements')}${bt('go:troph',ic('h_troph','sm')+' Trophy room')}${bt('go:coll',ic('h_coll','sm')+' Collections')}${bt('gal',ic('a_trick','sm')+' Gallery')}${bt('sx',ic('h_stats','sm')+' Statistics room')}</div><h3>Player level ${x.pl}</h3>${bar(x.xp,need(x.pl))}<p>${Math.floor(x.xp)} / ${need(x.pl)} XP${nx?'<br>Next reward at level '+nx+': '+PLREW[nx][2]:''}</p>
 <div class="grid">${card('i:u_shots','Shots','<span class="cu" data-v="'+st.shots+'">'+st.shots+'</span> fired<br><span class="cu" data-v="'+st.wins+'">'+st.wins+'</span> scored')}${card('i:u_long','Longest shot','<span class="cu" data-d="1" data-s=" m" data-v="'+st.maxd+'">'+st.maxd+' m</span>')}${card('i:u_streak','Best streak','<span class="cu" data-v="'+st.bestStreak+'">'+st.bestStreak+'</span>')}${card('i:u_perf','Perfect shots','<span class="cu" data-v="'+st.perfect+'">'+st.perfect+'</span>')}${card('i:u_targets','Targets hit','<span class="cu" data-v="'+st.targets+'">'+st.targets+'</span>')}${card('i:u_smashed','Things smashed','<span class="cu" data-v="'+st.breaks+'">'+st.breaks+'</span>')}</div>
@@ -2665,7 +2665,7 @@ $('rkGo').onclick=()=>{const f=rkNext;rkHide();clearTimeout(timer);if(f)f()};
 $('rkRep').onclick=()=>{rkHide();startReplay()};
 if(c.r>=5){puff(P,0xffd23f,100,9);cheer()}}
 function rkHide(){const el=$('rk');if(el)el.style.display='none';rkNext=null}
-function rkWorldHtml(i){const w=rkWorld(i),c=rkCounts();return `<p><b>World ranking</b><br>Ranked levels: ${w.n}/10 | Average rank: ${w.avg===undefined?'-':rkSpan(w.avg)} | S ranks: ${w.S} | A ranks: ${w.A} | Completion: ${w.pct}%<br><small>Milestones: ${RKMS.filter(m=>m[0]=='W'+i||m[0]=='S10'||m[0]=='A25'||m[0]=='ALL').map(m=>(S.x.rk.ms[m[0]]?'✅ ':'⬜ ')+m[1]+' ($'+m[3]+')').join(' | ')}<br>All worlds: ${c.S} S ranks, ${c.A} A ranks</small></p>`}
+function rkWorldHtml(i){const w=rkWorld(i),c=rkCounts();return `<p><b>World ranking</b><br>Ranked levels: ${w.n}/10 | Average rank: ${w.avg===undefined?'-':rkSpan(w.avg)} | S ranks: ${w.S} | A ranks: ${w.A} | Completion: ${w.pct}%<br><small>Milestones: ${RKMS.filter(m=>m[0]=='W'+i||m[0]=='S10'||m[0]=='A25'||m[0]=='ALL').map(m=>(S.x.rk.ms[m[0]]?'✅ ':'⬜ ')+m[1]+' ($'+Math.round(m[3]*.4)+')').join(' | ')}<br>All worlds: ${c.S} S ranks, ${c.A} A ranks</small></p>`}
 // ---------- loop ----------
 const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
 function frame(now){if(HPAUSE){requestAnimationFrame(frame);return}const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt*AB.ts;
@@ -2864,7 +2864,7 @@ for(const a of ACH)if(RWX[a[0]]&&a[7])a[7].rw=Object.assign({},a[7].rw,RWX[a[0]]
 const AC_MS=[[10,'$300 bonus',{m:300}],[25,'a special ball trail (Lightning) and $600',{m:600,item:['trail',6]}],[50,'the exclusive Golden Ball and the Collector title',{item:['skin',8],title:'col'}],[75,'the Achiever title and $3,000',{m:3000,title:'ach'}],[100,'a Legendary trophy, $6,000 and 5 Titanium',{m:6000,mat:['titanium',5],trophy:1}],[150,'a Mythical cosmetic set: Cosmic Ball, Golden aura trail and Ghost catapult',{item:['skin',9],item2:['trail',7],item3:['ck',5],m:10000,title:'myt',trophy:1}],[200,'the Ball-istic Legend title and $25,000',{m:25000,title:'leg',mat:['electric',10]}]];
 const acPts=()=>ACH.reduce((s,a)=>s+(S.x.ach[a[0]]&&a[7]?ACPT[a[7].r]:0),0);
 const acMeta=a=>a[7]||{c:'beg',r:0,g:'',b:'',p:BN(a[6]),rw:{},s:0};
-function rwText(a){const m=acMeta(a),rw=m.rw||{},t=['$'+a[4],a[5]+' XP'];if(rw.mat)t.push(rw.mat[1]+' '+LMI[rw.mat[0]].name);if(rw.item){const k=rw.item[0],L=k=='skin'?SKINS:COS[k].L;t.push((L[rw.item[1]]||['item'])[0]+' ('+(k=='ck'?'catapult skin':k=='trail'?'trail':k=='lfx'?'launch effect':k=='dfx'?'landing effect':k=='dec'?'decoration':k=='plat'?'platform':'ball skin')+')')}if(rw.title)t.push('title: '+TITLES[rw.title]);return t.join(' + ')}
+function rwText(a){const m=acMeta(a),rw=m.rw||{},t=['$'+Math.round(a[4]*.4),a[5]+' XP'];if(rw.mat)t.push(rw.mat[1]+' '+LMI[rw.mat[0]].name);if(rw.item){const k=rw.item[0],L=k=='skin'?SKINS:COS[k].L;t.push((L[rw.item[1]]||['item'])[0]+' ('+(k=='ck'?'catapult skin':k=='trail'?'trail':k=='lfx'?'launch effect':k=='dfx'?'landing effect':k=='dec'?'decoration':k=='plat'?'platform':'ball skin')+')')}if(rw.title)t.push('title: '+TITLES[rw.title]);return t.join(' + ')}
 function acGive(rw){if(!rw)return;if(rw.mat&&LMI[rw.mat[0]])labAdd(rw.mat[0],rw.mat[1],'Achievement reward');for(const k of['item','item2','item3'])if(rw[k])giveItem(rw[k][0],rw[k][1]);if(rw.title&&TITLES[rw.title]&&!S.x.ti.includes(rw.title))S.x.ti.push(rw.title)}
 let acQ=[];
 function acGrant(a){const id=a[0];if(S.x.ach[id])return;S.x.ach[id]=nowDay();const m=acMeta(a),rw=m.rw||{};const am=Math.round(a[4]*.4);S.money+=am;S.x.xp+=a[5];S.x.acr.m+=am;S.x.acr.x+=a[5];labAdd(labRoll(1),1,'Achievement reward');acGive(rw);S.x.acl.push(id);S.x.acl=S.x.acl.slice(-8);acQ.push(a)}
@@ -2969,7 +2969,6 @@ function hmDraw(anim){
  hmRes();hmDaily()}
 function hmRes(){
  const ab=S.x.ab||[],mat=Object.values(S.x.lab.mat||{}).reduce((a,b)=>a+b,0),tr=[['i:r_money','$'+S.money,'Money','Coins for the shop. Earn more by sinking shots.'],
-  ['i:r_abil',S.x.abOn.length+'/'+ab.length,'Abilities','Equipped / owned abilities. Equip them in Customize, trigger with keys 1-3 in a shot.'],
   ['i:r_mat',mat,'Materials','Lab materials for crafting balls in the Ball Lab.'],
   ['i:r_lab',Object.keys(S.x.lab.own).length,'Lab balls','Balls you have crafted in the Ball Lab.'],
   ['i:r_bparts',S.bOn.length,'Ball parts','Add-ons currently bolted on to your ball.'],
@@ -4421,13 +4420,13 @@ function autoRp(){if(!UIS.arp||ghost||G.mode!='classic')return;setTimeout(()=>{t
 Object.assign(ACT,{uiintro(){UIS.intro=UIS.intro?0:1;uiSave();redraw()},uiarp(){UIS.arp=UIS.arp?0:1;uiSave();redraw()}});
 
 // ---- in-game Loadout button ----
-(()=>{const bx=$('xbtns'),sh=$('shopBtn');if(!bx||!sh||$('xloadBtn'))return;const b=document.createElement('button');b.className='xb big';b.id='xloadBtn';b.title='Loadout: abilities and platform (L)';
+(()=>{const bx=$('xbtns'),sh=$('shopBtn');if(!bx||!sh||$('xloadBtn'))return;const b=document.createElement('button');b.className='xb big';b.id='xloadBtn';b.title='Loadout: launch platform (L)';
  b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Loadout</span>';
  b.onclick=()=>openLoadout();bx.insertBefore(b,sh)})();
 function openLoadout(){if(home||state=='fly'||state=='replay'||over)return;if(!ov.hidden&&OV&&OV[0]=='load'){ovHide();return}NS=[];ovShow('load')}
 document.addEventListener('keydown',e=>{if((e.key=='l'||e.key=='L')&&!e.ctrlKey&&!e.metaKey&&!HPAUSE&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))openLoadout()});
 
 // ---- flight abilities removed: retire their achievements, refund owned abilities ----
-(()=>{const RET=['b_abil','ca_ab','ca_ab6','ph_ab6','se_gad'];for(let i=ACH.length-1;i>=0;i--)if(RET.includes(ACH[i][0])&&!S.x.ach[ACH[i][0]])ACH.splice(i,1);
+(()=>{const RET=['b_abil','ca_ab','ca_ab6','ph_ab6','se_gad','ph_a10','ph_a100'];for(let i=ACH.length-1;i>=0;i--)if(RET.includes(ACH[i][0])&&!S.x.ach[ACH[i][0]])ACH.splice(i,1);
  if(!S.x.abRef){let r=0;for(const id of S.x.ab){const a=ABIL.find(x=>x[0]==id);if(a)r+=a[2]}S.x.abRef=1;S.x.ab=[];S.x.abOn=[];if(r>0){S.money+=r;setTimeout(()=>toast('Flight abilities were removed. Refunded $'+r+'.','#7dffb0'),2500)}save()}else{S.x.abOn=[]}})();
 </script></body></html>
