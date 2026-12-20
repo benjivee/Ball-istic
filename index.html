@@ -1329,7 +1329,7 @@ rainL.visible=fx>0&&cur.rain>.02;if(rainL.visible){rainU.uA.value=cur.rain;rainU
 snowP.visible=fx>0&&cur.snow>.02;if(snowP.visible){snowU.uA.value=cur.snow;snowU.uW.value.set(cur.wx*4,cur.wz*4);w_sg.setDrawRange(0,[0,500,1400,3000][fx])}
 splP.visible=fx>1&&cur.rain>.02;if(splP.visible){splU.uA.value=cur.rain;w_pg.setDrawRange(0,[0,0,100,260][fx])}
 const lean=.09*Math.min(1,s);trees.forEach((o,i)=>{const j=Math.sin(t*1.3+i)*(.01+.03*Math.min(1,s));o.rotation.x=uz*lean+j;o.rotation.z=-ux*lean+j})
-if(cupFlag){cupFlag.position.set(cup.x+cup.r+.3+ux*.45,cup.y+2.75,cup.z+uz*.45);cupFlag.rotation.y=-Math.atan2(uz,ux)+Math.sin(t*7)*.18*Math.min(1,s*1.5)}
+if(cupFlag){const kf=cupFlag.userData.kf||1,gp=cup.grp?cup.grp.position:{x:0,y:0,z:0};cupFlag.position.set(cup.x+cup.r+.3+ux*.45*kf-gp.x,cup.y+2.75*kf-gp.y,cup.z+uz*.45*kf-gp.z);cupFlag.rotation.y=-Math.atan2(uz,ux)+Math.sin(t*7)*.18*Math.min(1,s*1.5)}
 if(ac){if(S.set.snd){ambInit();aT+=dt;if(aT>.2){aT=0;const c=ac.currentTime,q=home?0:1;amb.wind.g.gain.setTargetAtTime(q*Math.min(.1,s*.08+cur.storm*.03),c,.4);amb.wind.fl.frequency.setTargetAtTime(250+s*500,c,.4);amb.rain.g.gain.setTargetAtTime(q*(cur.rain*.045+cur.snow*.008),c,.4)}}else if(amb){amb.wind.g.gain.value=0;amb.rain.g.gain.value=0}}
 if(now-lastHud>250){lastHud=now;wxHud()}}
 // --- settings ---
@@ -1880,7 +1880,7 @@ function cupMesh(c,col=0xff5d73){if(c.hidden)return;const L0=lvl,k0=cup,g=new R.
 try{if(c.y){const pr=c.pr||1.5;if(c.fl){mesh(cyl(pr*.9,pr,.35),0x9a8a78,c.x,c.y-.18,c.z,g);mesh(cyl(pr*.3,pr*.55,.3),0x7a6a5a,c.x,c.y-.5,c.z,g)}else mesh(cyl(pr*.87,pr,c.y),0x9a8a78,c.x,c.y/2,c.z,g)}const tin=mat(0xd9e2ea,{metalness:.7,roughness:.3,side:R.DoubleSide});
 if(gfxBad||!guard('cup',()=>(buildCup(),1)))mesh(cyl(c.r,c.r,c.h,true),tin,c.x,c.y+c.h/2,c.z,g);
 mesh(new R.TorusGeometry(c.r,.07,8,40),col,c.x,c.y+c.h,c.z,g).rotation.x=1.57;
-const kf=Math.min(2.4,Math.max(1,c.x/18));mesh(cyl(.04*kf,.04*kf,3*kf),0xffffff,c.x+c.r+.3,c.y+1.5*kf,c.z,g);const f=mesh(box(.9*kf,.5*kf,.05),col,c.x+c.r+.75*kf,c.y+2.75*kf,c.z,g);if(c===cups[0]){cupFlag=f;if(c.x>26){const bm=mesh(cyl(.1,.1,18),mat(col,{emissive:col,transparent:true,opacity:.3}),c.x,c.y+9,c.z,g);bm.castShadow=false}}}finally{lvl=L0;cup=k0}}
+const kf=Math.min(2.4,Math.max(1,c.x/18));mesh(cyl(.04*kf,.04*kf,3*kf),0xffffff,c.x+c.r+.3,c.y+1.5*kf,c.z,g);const f=mesh(box(.9*kf,.5*kf,.05),col,c.x+c.r+.75*kf,c.y+2.75*kf,c.z,g);if(c===cups[0]){f.userData.kf=kf;cupFlag=f;if(c.x>26){const bm=mesh(cyl(.1,.1,18),mat(col,{emissive:col,transparent:true,opacity:.3}),c.x,c.y+9,c.z,g);bm.castShadow=false}}}finally{lvl=L0;cup=k0}}
 // ----- what each mode builds on top of the base level -----
 function modeCup(L){const m=G.mode;
 if(GMS.includes(m)){gmCup(L);return}
