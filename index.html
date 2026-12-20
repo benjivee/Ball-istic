@@ -545,6 +545,7 @@ button:active:not(:disabled){transform:translateY(1px) scale(.985)}
 #xlv,#xpr,#xshot,#xmoney,#hud #wx,#hud #mh{background:linear-gradient(180deg,#fffaea,#ffeab8)!important}
 #xshot svg,#xshot svg *,#xpr svg,#xpr svg *{stroke:#2b1d4e}#xpr svg{color:#2b1d4e}
 .xb:disabled,.xb.go:disabled{background:linear-gradient(180deg,#efe6d2,#d9ccb0);color:#2b1d4e99;box-shadow:0 3px 0 #2b1d4e88;border-color:#2b1d4e88}
+@media(max-width:560px){#xloadBtn span{display:none}#xbtns .xb.big{min-width:0}}
 </style></head><body>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
@@ -4413,4 +4414,11 @@ function winRing(){if(!UIS.fx)return;const d=document.createElement('div');d.cla
 function autoRp(){if(!UIS.arp||ghost||G.mode!='classic')return;setTimeout(()=>{try{if(state=='done'&&rec&&rec.win&&rec.perfect&&ov.hidden&&!home){rp.cam=4;startReplay()}}catch(e){}},1600)}
 (()=>{const rb=$('rbar');if(!rb||$('rpCine'))return;const b=document.createElement('button');b.id='rpCine';b.textContent='🎬 CINEMATIC';b.onclick=()=>{rp.cam=4;startReplay()};rb.append(b)})();
 Object.assign(ACT,{uiintro(){UIS.intro=UIS.intro?0:1;uiSave();redraw()},uiarp(){UIS.arp=UIS.arp?0:1;uiSave();redraw()}});
+
+// ---- in-game Loadout button ----
+(()=>{const bx=$('xbtns'),sh=$('shopBtn');if(!bx||!sh||$('xloadBtn'))return;const b=document.createElement('button');b.className='xb big';b.id='xloadBtn';b.title='Loadout: abilities and platform (L)';
+ b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Loadout</span>';
+ b.onclick=()=>openLoadout();bx.insertBefore(b,sh)})();
+function openLoadout(){if(home||state=='fly'||state=='replay'||over)return;if(!ov.hidden&&OV&&OV[0]=='load'){ovHide();return}NS=[];ovShow('load')}
+document.addEventListener('keydown',e=>{if((e.key=='l'||e.key=='L')&&!e.ctrlKey&&!e.metaKey&&!HPAUSE&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))openLoadout()});
 </script></body></html>
