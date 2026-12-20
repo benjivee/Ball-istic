@@ -1774,14 +1774,14 @@ for(const[k,l]of L){S.x[k]=ar(S.x[k],[0],l.length);if(!S.x[k].includes(0))S.x[k]
 for(const[k,own]of[['plat','plats'],['trail','trails'],['lfx','lfxs'],['dfx','dfxs'],['ck','cks'],['dec','decs']])if(!S.x[own].includes(S.x[k]))S.x[k]=0;
 S.set=S.set&&typeof S.set=='object'?S.set:{};PH.h=PLATS[S.x.plat][2]}
 fixSave();
-const payMul=()=>(B(12)?1.12:1)*(LC&&LC.ab=='gmb'?1.5:1)*(LC?1+Math.min(.25,Math.max(-.1,(LC.st.val-5)*.05)):1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const ECON=.35,payMul=()=>ECON*(B(12)?1.12:1)*(LC&&LC.ab=='gmb'?1.5:1)*(LC?1+Math.min(.25,Math.max(-.1,(LC.st.val-5)*.05)):1),live=()=>!ghost&&G.mode!='sandbox'&&state!='replay',nowDay=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const need=l=>80+40*l;
 let toastQ=[],toastB=false;
 function toast(t,c='#ffd23f'){t=String(t).replace(/<svg[\s\S]*?<\/svg>\s*/g,'');toastQ.push([t,c]);if(!toastB)nextToast()}
 function nextToast(){const q=toastQ.shift();if(!q){toastB=false;return}toastB=true;const d=$('toast');d.textContent=q[0];d.style.color=q[1];d.classList.add('on');setTimeout(()=>{d.classList.remove('on');setTimeout(nextToast,250)},1900)}
 function giveItem(k,i){const m={trail:['trails'],lfx:['lfxs'],dfx:['dfxs'],ck:['cks'],dec:['decs'],plat:['plats']}[k];if(k=='skin'){if(!S.skins.includes(i))S.skins.push(i)}else if(m&&!S.x[m[0]].includes(i))S.x[m[0]].push(i)}
 const PLREW={5:['trail',1,'Fire trail'],10:['lfx',2,'Sparkle launch effect'],15:['ck',1,'Ocean blue catapult skin'],20:['trail',4,'Rainbow trail'],25:['dec',2,'Lantern decoration'],30:['dfx',2,'Fireworks landing effect'],40:['ck',4,'Royal gold catapult skin']};
-function addXP(n){if(!live())return;S.x.xp+=Math.round(n);S.x.sx.t.xp+=Math.round(n);while(S.x.pl<99&&S.x.xp>=need(S.x.pl)){S.x.xp-=need(S.x.pl);S.x.pl++;const l=S.x.pl,m=40*l;S.money+=m;toast('LEVEL UP! Player level '+l+'  +$'+m,'#7dffb0');const r=PLREW[l];if(r){giveItem(r[0],r[1]);toast('Unlocked: '+r[2],'#8fe3ff')}}save()}
+function addXP(n){if(!live())return;S.x.xp+=Math.round(n);S.x.sx.t.xp+=Math.round(n);while(S.x.pl<99&&S.x.xp>=need(S.x.pl)){S.x.xp-=need(S.x.pl);S.x.pl++;const l=S.x.pl,m=15*l;S.money+=m;toast('LEVEL UP! Player level '+l+'  +$'+m,'#7dffb0');const r=PLREW[l];if(r){giveItem(r[0],r[1]);toast('Unlocked: '+r[2],'#8fe3ff')}}save()}
 const ACH=[
 ['first','First Bonk','Score your first successful shot','🎯',20,30,()=>S.x.st.wins>=1],
 ['w10','Getting the Hang of It','10 successful shots','🔟',50,60,()=>S.x.st.wins>=10],
@@ -1929,7 +1929,7 @@ stat('rings');dpush('ring')}}
 if(FT.tele.length&&T>G.teleCd)for(const t of FT.tele){let go=0;for(const[a,b]of[[t.a,t.b],[t.b,t.a]])if(!go&&P.distanceTo(a)<1){go=1;evt('tele',P);P.copy(b).addScaledVector(V.clone().normalize(),1.2);G.teleCd=T+.5;evt('tele',P)}}
 for(const t of FT.tg){if(t.dead||P.distanceTo(t.pos)>=t.rad+.25)continue;t.dead=1;lvl.remove(t.obj);rec.gone.push([T,t.obj]);G.hits++;const p=t.pos.clone();
 if(t.bell){G.req.bell=0;evt('tg',p)}else{G.gone[t.id]=1;G.tgHit++;evt('tg',p);const mul=Math.min(3,1+.5*(G.hits-1)),pay=Math.round(t.rw*mul*payMul());if(live()){S.money+=pay;stat('targets');dpush('target');addXP(4)}G.tgPay+=pay;flash('+$'+pay+(mul>1?' combo x'+mul:''),'#ffd23f');ui()}}
-for(const s of FT.sec){if(s.dead||P.distanceTo(s.pos)>.8)continue;s.dead=1;lvl.remove(s.obj);rec.gone.push([T,s.obj]);evt('star',s.pos.clone());if(live()){S.x.sec[s.id]=1;S.money+=75;addXP(40);toast('⭐ Hidden star found! +$75','#ffe27a');achCheck();save();ui()}}
+for(const s of FT.sec){if(s.dead||P.distanceTo(s.pos)>.8)continue;s.dead=1;lvl.remove(s.obj);rec.gone.push([T,s.obj]);evt('star',s.pos.clone());if(live()){S.x.sec[s.id]=1;S.money+=30;addXP(40);toast('⭐ Hidden star found! +$30','#ffe27a');achCheck();save();ui()}}
 for(const z of FT.haz)if(P.x>z.x0&&P.x<z.x1&&Math.abs(P.z-z.z)<z.w&&P.y<.55){evt(z.k=='lava'?'lava':'splash',P);miss(z.k=='lava'?'Toasted!':'Splash!');return}
 for(const r of FT.ramps){if(Math.abs(P.z-r.z)>r.w||P.x<r.x0||P.x>r.x1+.3)continue;const ys=Math.min(r.h,(P.x-r.x0)/(r.x1-r.x0)*r.h);if(P.y<ys+.28&&PXV.y>ys-.1&&V.y<=3){P.y=ys+.28;const len=Math.hypot(r.h,r.x1-r.x0);bounce(-r.h/len,(r.x1-r.x0)/len,0)}}}
 function breakOb(o,nx,ny,nz){const imp=-(V.x*nx+V.y*ny+V.z*nz);if(imp<4.2)return false;
@@ -1992,12 +1992,12 @@ else if(m=='sandbox'){sbxEnter()}
 ovHide();setHome(false);reset();if(m=='sandbox')sbxPanel(true);toast(m=='sq'?'Secret challenge':MODES.find(x=>x[0]==m)[1]+' mode','#8fe3ff')}
 // ----- results -----
 function shotFx(){const d=S.x.dfx,p=P;if(d==1)puff(p,0xffe27a,50,9,'spark');else if(d==2){for(let i=0;i<5;i++){const q=p.clone();q.x+=rnd(-2,2);q.y+=2+rnd(0,3);q.z+=rnd(-2,2);puff(q,[0xff5d73,0x7dffb0,0x8fe3ff,0xffd23f,0xc07bff][i],40,9,'spark')}}else if(d==3)puff(new R.Vector3(p.x,p.y+1,p.z),0xff6fa5,30,5);else if(d>=4&&scReady)scDfx(d,p)}
-function worldDone(L){const w=Math.floor((L-1)/10);if(w>5)return;for(let i=w*10+1;i<=w*10+10;i++)if(!S.x.done[i])return;if(S.x.med['w'+w])return;S.x.med['w'+w]=nowDay();const m=150*(w+1);S.money+=m;toast('🥇 World complete: '+MAPS[WORLDS[w]][0]+'! +$'+m,'#ffd23f');addXP(120)}
+function worldDone(L){const w=Math.floor((L-1)/10);if(w>5)return;for(let i=w*10+1;i<=w*10+10;i++)if(!S.x.done[i])return;if(S.x.med['w'+w])return;S.x.med['w'+w]=nowDay();const m=60*(w+1);S.money+=m;toast('🥇 World complete: '+MAPS[WORLDS[w]][0]+'! +$'+m,'#ffd23f');addXP(120)}
 function dBase(L){return GSP&&G.mode=='classic'?Math.round(2*L*rwMul(GSP)):2*L}
 function win(wc){if(state!='fly')return;if(GMS.includes(G.mode)){gmWin(wc);return}if(G.mode=='sq'){const f=sqVerify();if(f){miss(f);return}}state='done';endRec(1);G.ck=G.ck0+T;wc=wc||cups[0];if(scReady)scWinHook(wc);const m=G.mode,mult=wc.mult||1,L=G.lv;let pay=0,xp=0,html='',first=0,after=null,card=null;const lv=live()&&m!='sq';
 const perfect=!!rec.perfect;
 if(m=='classic'||m=='endless'||m=='time'){
- if(m=='classic'){first=L==S.level;const sp=GSP,base=dBase(L),bon=Math.round(base*(rec.bonus||0)/100),ab=sp&&first?(G.tries<=1?Math.round(base*.25):(sp.par&&G.tries<=sp.par?Math.round(base*.15):0)):0;pay=Math.round(((first?(base+bon+ab)*mult:Math.ceil((base+bon)*mult*.25)))*payMul());xp=first?10+L*1.5:3;
+ if(m=='classic'){first=L==S.level;const sp=GSP,base=dBase(L),bon=Math.round(base*(rec.bonus||0)/100),ab=sp&&first?(G.tries<=1?Math.round(base*.25):(sp.par&&G.tries<=sp.par?Math.round(base*.15):0)):0;pay=Math.round(((first?(base+bon+ab)*mult:Math.ceil((base+bon)*mult*.15)))*payMul());xp=first?10+L*1.5:3;
  html='Level completed!'+(sp?' <small>('+sp.R+'/10 '+DRN[sp.R]+')</small>':'')+'<br>+$'+pay+(ab?'<br><small>incl. $'+ab+' '+(G.tries<=1?'first-try':'within par ('+sp.par+' tries)')+' bonus</small>':'')+(bon&&first?'<br><small>incl. $'+bon+' weather bonus</small>':'')+(mult>1?'<br><small>x'+mult+' bonus cup!</small>':'')+(first?'':'<br><small>replayed level: reduced reward</small>');
  if(lv){S.x.done[L]=1;if(first)S.level++;worldDone(L);G.hio=perfect&&G.tries==1&&first}
  card=rankFlow('c'+L,{L,tries:G.tries,ft:(G.ft||0)+T,wc,perfect,base:dBase(L),pay,first,k:'level'});if(card)pay+=card.extra;if(lv)S.money+=pay}
@@ -2636,7 +2636,7 @@ function rkCounts(){const b=S.x.rk.b,c=r=>Object.keys(b).filter(k=>k[0]=='c'&&b[
 function rkWorld(i){const b=S.x.rk.b,l=[];for(let n=i*10+1;n<=i*10+10;n++)if(b['c'+n]!==undefined)l.push(b['c'+n]);const avg=l.length?l.reduce((a,c)=>a+c,0)/l.length:null;
 return{n:l.length,avg:avg===null?undefined:Math.round(avg),S:l.filter(r=>r==6).length,A:l.filter(r=>r==5).length,pct:l.length*10}}
 const RKMS=[['S10','10 S ranks',()=>rkCounts().S>=10,500,100],['A25','25 A or S ranks',()=>rkCounts().SA>=25,1000,200],...WORLDS.map((w,i)=>['W'+i,'All S in '+MAPS[w][0].replace(' (low gravity)',''),()=>rkWorld(i).S==10,400*(i+1),150]),['ALL','S rank on every level',()=>rkCounts().S>=60,10000,1000]];
-function rkMilestones(){const out=[];for(const[id,name,ok,money,xp]of RKMS){if(S.x.rk.ms[id]||!ok())continue;S.x.rk.ms[id]=1;S.money+=money;addXP(xp);out.push([name,money,xp])}return out}
+function rkMilestones(){const out=[];for(const[id,name,ok,money,xp]of RKMS){if(S.x.rk.ms[id]||!ok())continue;S.x.rk.ms[id]=1;const mo=Math.round(money*.4);S.money+=mo;addXP(xp);out.push([name,mo,xp])}return out}
 function rankFlow(key,o){if(!live())return null;const k=o.k,L=o.L;let score,acc,bt=o.bt||0,bn=o.bn||0,ft=o.ft,tries=o.tries;
 if(k=='time'){acc=null;score=Math.max(0,Math.min(100,Math.round((120-o.used)/80*100)));ft=o.used;tries=null}
 else{acc=shotAcc(o);if(k=='level'){bt=FT.tg.filter(t=>!t.bell).length+FT.rings.filter(r=>r.type!='boost'&&r.type!='turn').length;bn=Math.min(bt,G.hits+G.hoops)}
@@ -2861,7 +2861,7 @@ const acMeta=a=>a[7]||{c:'beg',r:0,g:'',b:'',p:BN(a[6]),rw:{},s:0};
 function rwText(a){const m=acMeta(a),rw=m.rw||{},t=['$'+a[4],a[5]+' XP'];if(rw.mat)t.push(rw.mat[1]+' '+LMI[rw.mat[0]].name);if(rw.item){const k=rw.item[0],L=k=='skin'?SKINS:COS[k].L;t.push((L[rw.item[1]]||['item'])[0]+' ('+(k=='ck'?'catapult skin':k=='trail'?'trail':k=='lfx'?'launch effect':k=='dfx'?'landing effect':k=='dec'?'decoration':k=='plat'?'platform':'ball skin')+')')}if(rw.title)t.push('title: '+TITLES[rw.title]);return t.join(' + ')}
 function acGive(rw){if(!rw)return;if(rw.mat&&LMI[rw.mat[0]])labAdd(rw.mat[0],rw.mat[1],'Achievement reward');for(const k of['item','item2','item3'])if(rw[k])giveItem(rw[k][0],rw[k][1]);if(rw.title&&TITLES[rw.title]&&!S.x.ti.includes(rw.title))S.x.ti.push(rw.title)}
 let acQ=[];
-function acGrant(a){const id=a[0];if(S.x.ach[id])return;S.x.ach[id]=nowDay();const m=acMeta(a),rw=m.rw||{};S.money+=a[4];S.x.xp+=a[5];S.x.acr.m+=a[4];S.x.acr.x+=a[5];labAdd(labRoll(1),1,'Achievement reward');acGive(rw);S.x.acl.push(id);S.x.acl=S.x.acl.slice(-8);acQ.push(a)}
+function acGrant(a){const id=a[0];if(S.x.ach[id])return;S.x.ach[id]=nowDay();const m=acMeta(a),rw=m.rw||{};const am=Math.round(a[4]*.4);S.money+=am;S.x.xp+=a[5];S.x.acr.m+=am;S.x.acr.x+=a[5];labAdd(labRoll(1),1,'Achievement reward');acGive(rw);S.x.acl.push(id);S.x.acl=S.x.acl.slice(-8);acQ.push(a)}
 function acMile(){const n=Object.keys(S.x.ach).length;for(const[k,txt,rw]of AC_MS){if(n>=k&&!S.x.acm[k]){S.x.acm[k]=nowDay();if(rw.m){S.money+=rw.m;S.x.acr.m+=rw.m}acGive(rw);acPop({ms:1,k,txt})}}}
 function achCheck(){if(!live())return;acs();acQ=[];for(const a of ACH){if(S.x.ach[a[0]])continue;let ok=false;try{ok=!!a[6]()}catch(e){ok=false}if(ok)acGrant(a)}
  if(acQ.length){const big=acQ.filter(a=>acMeta(a).r>=3),few=acQ.length<=3;if(few)acQ.forEach(a=>acPop({a}));else{acPop({sum:acQ.length,pts:acQ.reduce((s,a)=>s+ACPT[acMeta(a).r],0)});big.slice(0,2).forEach(a=>acPop({a}))}
