@@ -4445,34 +4445,34 @@ const dNote=(T,d)=>{const sc=SCL[T.sc],o=Math.floor(d/7),i=((d%7)+7)%7;return T.
 const dF=(T,d)=>amf(dNote(T,d));
 // ---- tracks ----  sections: [name, bars, layers, phrase]   layers: K kick S snare/clap H hats O open-hat B bass P pad A arp L lead l soft-lead G generative-lead R snare-roll+riser C crash
 const MT={
-menu:{n:'Welcome Back',bpm:112,root:48,sc:'maj',prog:[0,4,5,3],start:0,col:'#ffd23f',vol:1.9,lw:'square',bw:'sawtooth',dl:.35,rv:.3,
- k:'x...x...x...x...',s:'....x.......x...',h:'..1.1.1.1.1.1.1.',o:'..x.......x.....',b:'0..0..0.0..0..1.',ap:[0,1,2,3,2,1,2,3,0,1,2,3,4,3,2,1],
+menu:{n:'Welcome Back',bpm:126,root:50,sc:'maj',prog:[0,4,5,3],start:0,col:'#ffd23f',vol:1.9,lw:'square',bw:'sawtooth',dl:.35,rv:.3,
+ k:'x...x...x...x...',s:'....x.......x...',h:'..1.1.1.1.1.1.1.',o:'..x.......x.....',b:'0.0.0.0.0.0.0.1.',ap:[0,1,2,3,2,1,2,3,0,1,2,3,4,3,2,1],
  ld:{A:[[[0,4,3],[3,4,1],[4,5,2],[6,4,2],[8,2,4]],[[0,6,3],[3,6,1],[4,7,2],[6,6,2],[8,4,4]],[[0,7,3],[3,7,1],[4,9,2],[6,7,2],[8,5,4]],[[0,5,3],[3,5,1],[4,7,2],[6,5,2],[8,3,4],[12,4,4]]]},
  sec:[['intro',4,'PAH'],['verse',8,'KSHBPA'],['hook',8,'KSHOBPAL','A'],['break',4,'PAl','A'],['hook2',8,'KSHOBPAL','A']],loop:1},
-classic:{n:'Neon Arc',bpm:128,root:57,sc:'min',prog:[0,5,2,6],start:1,col:'#7dffb0',vol:1.5,lw:'sawtooth',bw:'sawtooth',dl:.4,rv:.25,
- k:'x...x...x...x...',s:'....x.......x...',h:'1131113111311131',o:'..x...x...x...x.',b:'0..0.20.0..0.21.',ap:[0,1,2,3,2,1,2,3,0,1,2,3,4,3,2,1],
+classic:{n:'Neon Arc',bpm:140,root:55,sc:'maj',prog:[0,4,5,3],start:1,col:'#7dffb0',vol:1.5,lw:'sawtooth',bw:'sawtooth',dl:.4,rv:.25,
+ k:'x...x...x...x...',s:'....x.......x...',h:'1131113111311131',o:'..x...x...x...x.',b:'0.0.0.0.0.0.0.01'.replace(/1$/,'.'),ap:[0,1,2,3,2,1,2,3,0,1,2,3,4,3,2,1],
  ld:{A:[[[0,4,2],[3,4,2],[6,2,2],[8,4,2],[11,5,2],[14,4,2]],[[0,5,2],[3,5,2],[6,3,2],[8,5,2],[11,7,2],[14,5,2]],[[0,4,2],[3,4,2],[6,2,2],[8,4,2],[11,6,2],[14,4,2]],[[0,8,2],[3,6,2],[6,8,2],[8,10,2],[11,8,2],[14,6,2]]],
   B:[[[0,7,3],[3,9,3],[6,7,2],[8,6,2],[10,4,2],[12,6,2],[14,7,2]],[[0,9,3],[3,7,3],[6,5,2],[8,7,2],[10,9,2],[12,7,2],[14,5,2]],[[0,9,3],[3,11,3],[6,9,2],[8,6,2],[10,4,2],[12,6,2],[14,9,2]],[[0,8,3],[3,10,3],[6,8,2],[8,6,2],[10,8,2],[12,10,2],[14,11,2]]]},
  sec:[['intro',4,'PAH'],['groove',8,'KSHBAP'],['hook',8,'KSHOBAPL','A'],['build',4,'PAHR'],['drop',8,'KSHOBAPLC','B'],['break',4,'PAl','A'],['groove2',4,'KSHBA'],['hook2',8,'KSHOBAPL','B']],loop:1},
-hard:{n:'Redline',bpm:150,root:52,sc:'phr',prog:[0,1,0,6],start:1,col:'#ff8a3f',vol:1.1,lw:'sawtooth',bw:'sawtooth',dl:.3,rv:.2,
+hard:{n:'Redline',bpm:160,root:52,sc:'dor',prog:[0,3,0,4],start:1,col:'#ff8a3f',vol:1.1,lw:'sawtooth',bw:'sawtooth',dl:.3,rv:.2,
  k:'x...x..xx...x...',s:'....x.......x..x',h:'3131313131313131',o:'..x...x...x...x.',b:'0.00.0.00.0.0.00',ap:[0,2,1,2,3,2,1,2,0,2,1,2,4,3,2,1],
  ld:{A:[[[0,7,2],[2,7,1],[3,8,1],[6,7,2],[8,5,2],[11,4,1],[12,7,3]],[[0,8,2],[2,8,1],[3,9,1],[6,8,2],[8,6,2],[11,5,1],[12,8,3]],[[0,7,2],[2,7,1],[3,8,1],[6,7,2],[8,9,2],[10,8,2],[12,7,3]],[[0,6,2],[2,6,1],[3,7,1],[6,6,2],[8,4,2],[11,3,1],[12,4,3]]],
   B:[[[0,11,2],[3,11,2],[6,12,2],[8,11,2],[11,8,2],[14,7,2]],[[0,12,2],[3,12,2],[6,13,2],[8,12,2],[11,9,2],[14,8,2]],[[0,11,2],[3,11,2],[6,12,2],[8,14,4],[14,12,2]],[[0,10,2],[3,10,2],[6,11,2],[8,10,2],[11,7,2],[14,6,2]]]},
  sec:[['intro',2,'PAH'],['groove',8,'KSHBA'],['hook',8,'KSHOBAPL','A'],['build',4,'PAHR'],['drop',8,'KSHOBAPLC','B'],['break',4,'PAl','A'],['hook2',8,'KSHOBAPL','B']],loop:1},
-boss:{n:'Overclock',bpm:160,root:52,sc:'min',prog:[0,5,6,4],start:1,col:'#ff5d73',vol:1,lw:'sawtooth',bw:'sawtooth',dl:.3,rv:.22,
+boss:{n:'Overclock',bpm:170,root:52,sc:'dor',prog:[0,3,4,3],start:1,col:'#ff5d73',vol:1,lw:'sawtooth',bw:'sawtooth',dl:.3,rv:.22,
  k:'x..x..x.x..x..x.',s:'....x.......x...',h:'1313131313131313',o:'.x.x.x.x.x.x.x.x',b:'00.0.00.00.0.000',ap:[0,2,1,3,0,2,1,3,0,2,1,3,4,2,1,3],
  ld:{A:[[[0,11,4],[4,9,2],[6,11,2],[8,12,4],[12,9,4]],[[0,9,4],[4,7,2],[6,9,2],[8,11,4],[12,7,4]],[[0,10,4],[4,9,2],[6,10,2],[8,13,4],[12,10,4]],[[0,8,4],[4,7,2],[6,8,2],[8,11,4],[12,8,2],[14,9,2]]],
   B:[[[0,14,2],[2,11,2],[4,14,2],[6,11,2],[8,14,2],[10,16,2],[12,14,4]],[[0,12,2],[2,9,2],[4,12,2],[6,9,2],[8,12,2],[10,14,2],[12,12,4]],[[0,13,2],[2,10,2],[4,13,2],[6,10,2],[8,13,2],[10,15,2],[12,13,4]],[[0,11,2],[2,8,2],[4,11,2],[6,8,2],[8,11,2],[10,13,2],[12,15,4]]]},
  sec:[['intro',2,'PAHR'],['groove',8,'KSHBAP'],['hook',8,'KSHOBAPL','A'],['build',4,'PAHR'],['drop',8,'KSHOBAPLC','B'],['break',2,'PAl','A'],['drop2',8,'KSHOBAPLC','B']],loop:1},
-shop:{n:'Window Shopping',bpm:96,root:53,sc:'maj',prog:[0,5,3,4],ext:1,start:0,col:'#8fe3ff',vol:2.4,lw:'triangle',bw:'sine',dl:.45,rv:.4,
- k:'x.......x.......',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',o:'',b:'0.......0.2.....',ap:[0,2,1,3,2,3,1,2,0,2,1,3,4,3,2,1],
+shop:{n:'Window Shopping',bpm:110,root:53,sc:'maj',prog:[0,5,3,4],ext:1,start:0,col:'#8fe3ff',vol:2.4,lw:'triangle',bw:'sine',dl:.45,rv:.4,
+ k:'x...x...x...x...',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',o:'..x...x...x...x.',b:'0...0...0.2.0...',ap:[0,2,1,3,2,3,1,2,0,2,1,3,4,3,2,1],
  ld:{A:[[[0,7,6],[8,6,4]],[[0,5,6],[8,7,4]],[[0,4,6],[6,5,2],[8,7,4]],[[0,6,4],[8,4,6]]]},
  sec:[['intro',4,'PA'],['a',8,'KSHBPA'],['b',8,'KSHBPAL','A'],['c',4,'PAl','A']],loop:1},
-lab:{n:'Neutrino',bpm:118,root:50,sc:'dor',prog:[0,3,0,4],ext:1,start:0,col:'#b48cff',vol:2,lw:'square',bw:'square',dl:.5,rv:.35,
+lab:{n:'Neutrino',bpm:128,root:50,sc:'dor',prog:[0,3,0,4],ext:1,start:0,col:'#b48cff',vol:2,lw:'square',bw:'square',dl:.5,rv:.35,
  k:'x.....x...x.....',s:'....x.......x..x',h:'..1...1.1...1.1.',o:'.......x........',b:'0.0.0.0.0.0.0.0.',ap:[0,1,2,3,2,1,0,2,3,1,2],
  ld:{},gen:true,
  sec:[['intro',4,'PAG'],['a',8,'KSHBAG'],['b',8,'KSHOBAPG'],['break',4,'PAG'],['c',8,'KSHOBAG']],loop:1},
-secret:{n:'Under the Floorboards',bpm:84,root:49,sc:'phr',prog:[0,1,0,6],ext:1,start:0,col:'#9aa7ff',vol:2.8,lw:'sine',bw:'sine',dl:.55,rv:.6,
+secret:{n:'Under the Floorboards',bpm:92,root:49,sc:'phr',prog:[0,1,0,6],ext:1,start:0,col:'#9aa7ff',vol:2.8,lw:'sine',bw:'sine',dl:.55,rv:.6,
  k:'x.......x.x.....',s:'',h:'',o:'',b:'0.......1.......',ap:[0,2,3,1,4,2,3,1,0,3,2,4],
  ld:{},gen:true,
  sec:[['intro',4,'PG'],['a',8,'KBPAG'],['b',8,'KBPG'],['c',4,'PAG']],loop:1}
@@ -4533,7 +4533,7 @@ function musGen(I,t){const T=I.T,sc=T.sec[I.sec],lay=sc[2],bi=I.bar,s=I.step,sp=
  // arp
  if(has('A')&&T.ap){const ai=T.ap[s%T.ap.length],tone=[0,2,4,7,9,11][ai];iArp(I,t,dNote(T,r0+tone),has('K')?1:.7,sd*.8)}
  // lead
- if(has('L')||has('l')){const ph=T.ld[sc[3]];if(ph){const bar=ph[bi%ph.length],v=has('l')?.55:1;for(const e of bar)if(e[0]==s){iLead(I,t,dNote(T,e[1]+7),e[2]*sd*.95,v);if(I.loops>0&&has('L'))iLead(I,t+.005,dNote(T,e[1]+14),e[2]*sd*.9,.4)}}}
+ if(has('L')||has('l')){const ph=T.ld[sc[3]];if(ph){const bar=ph[bi%ph.length],v=has('l')?.55:1;for(const e of bar)if(e[0]==s){iLead(I,t,dNote(T,e[1]+7),e[2]*sd*.95,v);if(has('L')&&(I.loops>0||sc[0]!='hook'))iLead(I,t+.005,dNote(T,e[1]+14),e[2]*sd*.9,.4)}}}
  // generative lines (lab and secret): deterministic per position so every loop differs
  if(has('G')){const R=rs(I.gbar*977+s*31+(T.bpm*7)+I.loops*131),x=R();
   if(T.name=='x'){}
