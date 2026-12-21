@@ -571,11 +571,48 @@ body.pl #ov.bgmove,body.pl #ov.ovin.bgmove,body.pl #ov.ovfwd.bgmove,body.pl #ov.
 #introSkip{position:absolute;right:max(12px,2vw);bottom:max(12px,2vh);background:#0006;color:#fff;border:1px solid #fff4;border-radius:99px;padding:6px 14px;font:700 12px system-ui,sans-serif;cursor:pointer;opacity:.65}
 #introSkip:hover{opacity:1}
 @media(prefers-reduced-motion:reduce){#introStat i{animation:none;width:100%}}
+#cled{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;background:#1d2630;color:#fff;font:14px system-ui,sans-serif;touch-action:none}
+#cled[hidden]{display:none}
+#cled .ct{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px 8px;background:#2c3a4a;border-bottom:2px solid #000a}
+#cled button{font:inherit;padding:5px 9px;border:2px solid #0008;border-radius:8px;background:#e8dcc0;color:#2a1c0c;cursor:pointer;min-height:34px}
+#cled button.sel{background:#ffb347;outline:2px solid #fff}#cled button.pri{background:#ff5d73;color:#fff}#cled button.go{background:#4fd88a}#cled button.bad{background:#ff8a8a}
+#cled input,#cled select,#cled textarea{font:inherit;padding:4px 6px;border-radius:6px;border:2px solid #0008;background:#fff;color:#222;max-width:100%}
+#cled #cen{width:min(220px,38vw)}#cled #ces2{font-size:12px;opacity:.8;min-width:64px}
+#cled .cm{flex:1;display:flex;min-height:0}
+#cled .cp{display:flex;flex-direction:column;gap:4px;padding:6px;background:#26323f;overflow-y:auto;width:50px;flex:none}
+#cled .cp button{padding:2px;min-height:38px;width:38px}#cled .cp svg.ic{width:28px;height:28px}#cled .ci{font-size:20px;line-height:1}
+#cled .cc{flex:1;min-width:0;display:flex;flex-direction:column;background:#000}#cled canvas{display:block;touch-action:none}
+#cled .cs{width:250px;flex:none;overflow-y:auto;padding:8px;background:#26323f;border-left:2px solid #000a}
+#cled .cs h4{margin:4px 0 6px}#cled .cs .hint{font-size:13px;opacity:.85}
+#cled .tabs{display:flex;gap:4px;margin-bottom:6px}#cled .tabs button{flex:1}
+#cled .cf{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:13px}#cled .cf>span{width:78px;flex:none}#cled .cf input[type=range]{flex:1;min-width:0}#cled .cf input[type=number]{width:58px}
+#cled .cf.col{flex-direction:column;align-items:stretch}#cled .cf.col>span{width:auto}
+#cled .rw{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:6px 0}#cled .tg{display:flex;flex-wrap:wrap;gap:4px}#cled .tg button{padding:2px 7px;min-height:26px;font-size:12px}
+#cled img.th{width:120px;height:68px;object-fit:cover;border-radius:6px;background:#0006}
+#cled .cb{display:flex;flex-wrap:wrap;gap:12px;padding:4px 10px;background:#2c3a4a;font-size:12px}#cled .cb .ok{color:#7dffb0}#cled .cb .wn{color:#ffd23f}
+@media (max-width:760px){#cled .cm{flex-direction:column}#cled .cp{flex-direction:row;width:auto;overflow-x:auto;overflow-y:hidden;padding:4px}#cled .cp button{flex:none}
+ #cled .cs{width:auto;height:34vh;border-left:0;border-top:2px solid #000a}#cled .ct button{padding:4px 7px;min-height:32px}#cled .cc{min-height:30vh}#cled #cen{width:30vw}}
+#clbar{position:fixed;top:94px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;max-width:96vw;padding:5px 10px;background:rgba(30,20,50,.82);color:#fff;border-radius:12px;font-size:13px}
+#clbar[hidden]{display:none}#clbar button{font:inherit;padding:3px 9px;border-radius:8px;border:2px solid #0006;background:#e8dcc0;cursor:pointer}#clbar button.pri{background:#ff5d73;color:#fff}
+.df{display:inline-block;padding:1px 7px;border-radius:9px;color:#1a1020;font-size:11px;font-weight:700}
+.clg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0}
+.clc{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.45)}
+.clc .cth{position:relative;aspect-ratio:16/9;background:#2b3a2e}.clc .cth img{width:100%;height:100%;object-fit:cover;display:block}.clc .cth .df{position:absolute;left:6px;top:6px}
+.clc .cth .bd{position:absolute;right:6px;top:6px;background:#000a;color:#fff;font-size:11px;padding:1px 7px;border-radius:9px}
+.clc .noth{display:flex;align-items:center;justify-content:center;height:100%;color:#fff9}
+.clc .cbd{padding:6px 8px}.clc .cbd b{display:block}.clc small{display:block}.clc .rw,#ov .rw{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:5px 0}
+#ov .chips button.sel{background:var(--pop,#ff9f1c);color:#fff}#ov .bad{background:#ff8a8a}#ov .item.warn{background:rgba(255,210,63,.35)}
+#ov .ons{font-weight:700}#ov .ons.on{color:#14803f}#ov .ons.off{color:#a3401a}
+#ov .clinfo{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:14px}#ov .clinfo .cth.big{position:relative;aspect-ratio:16/9;background:#2b3a2e;border-radius:12px;overflow:hidden}.clinfo .cth img{width:100%;height:100%;object-fit:cover}.clinfo .cth .df{position:absolute;left:8px;top:8px}
+#ov .tgc{background:#0002;border-radius:9px;padding:1px 8px;font-size:12px}
+#ov table.clt{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}#ov .clt th,#ov .clt td{border:1px solid #0003;padding:4px 6px;text-align:left}
+#ov textarea{width:100%;box-sizing:border-box;font:12px monospace}#ov .clst label{display:inline-flex;gap:6px;align-items:center}
+@media (max-width:600px){#ov .clinfo{grid-template-columns:1fr}}
 </style></head><body><div id="intro"><div id="introStat"><b>BALL-ISTIC</b><span><i></i></span><em>LOADING</em></div><canvas id="introC"></canvas><button id="introSkip" type="button">Skip &#9656;</button></div><script>addEventListener('error',function(e){if(window.__introAlive)return;var t=e&&e.target;if((t&&t.tagName=='SCRIPT')||e instanceof ErrorEvent){var c=document.getElementById('intro');if(c)c.remove();window.__introOn=false}},true);</script>
 <div id="hud"><span class="box" id="lv"></span><span class="box" id="money"></span><span class="box" id="wx"></span><span class="box" id="mh" style="display:none"></span><button id="homeBtn">Home</button><button id="shopBtn">Shop and upgrades</button><button id="reset">Reset shot (R)</button><button id="cam">Camera (C)</button></div>
 <div id="msg"></div>
 <div class="box" id="info"><div id="sel"></div><div id="hint">Drag back and release. W/S angle, Q/E spin, Space jets.</div><div id="ctl">Angle <button data-c="a-">−</button><b id="ang">45°</b><button data-c="a+">+</button> Spin <button data-c="s-">◀</button><b id="spn">none</b><button data-c="s+">▶</button> Lift <button data-c="b-">◀</button><b id="bsv">none</b><button data-c="b+">▶</button> <button id="jetB" style="display:none">Jet</button><button id="blinkB" data-c="blink" style="display:none">Blink</button> <button data-c="hint" title="Aiming suggestion (H). Does not change the physics.">💡 Hint</button></div><div id="pw"><i></i></div></div>
-<div id="home"><div id="ver">v1.0.2</div><div id="hTop"><h1>Ball-istic</h1><div id="hTag">Fling it. Sink it. Bolt more nonsense onto it<span class="sp" data-sp="home">.</span></div></div>
+<div id="home"><div id="ver">v1.0.3</div><div id="hTop"><h1>Ball-istic</h1><div id="hTag">Fling it. Sink it. Bolt more nonsense onto it<span class="sp" data-sp="home">.</span></div></div>
 <div id="hMain"><div id="hL"><div class="hp" id="hPlayer"></div><div class="hp" id="hNav"></div></div><div id="hR"><div class="hp" id="hResP"><h4>RESOURCES</h4><div class="hres" id="hRes"></div></div><div class="hp" id="hDaily"></div></div></div>
 <div id="hBot"><div id="hLine"><span id="hLv"></span><span id="hMoney"></span></div><button id="play">PLAY</button><p id="hHint">Drag down and sideways, then release. W/S arc, Space jets, R reset, C camera.</p></div>
 <span id="stats" hidden></span><div id="hmenu" hidden><button id="bModes">Game modes</button><button id="mapsBtn">World map</button><button id="homeShop">Shop</button><button id="bLoad">Loadout</button><button id="bCust">Customize</button><button id="bDaily">Daily</button><button id="bAch">Achievements</button><button id="bProf">Profile</button><button id="bTroph">Trophy room</button><button id="bColl">Collections</button><button id="galBtn">Gallery</button><button id="wipe">New game</button></div><div id="maps" class="box" hidden></div><div id="gal" class="box" hidden></div></div>
@@ -585,7 +622,7 @@ body.pl #ov.bgmove,body.pl #ov.ovin.bgmove,body.pl #ov.ovfwd.bgmove,body.pl #ov.
 <div id="set" class="box" hidden></div><div id="gset" class="box" hidden></div><button id="gear" title="Home" aria-label="Home">🏠</button><div id="gmenu" class="box" hidden><button id="setBtn">☁ Weather</button><button id="gfxBtn">🎨 Graphics</button><button id="bSet">⚙ Settings</button></div><div id="rk" class="box"></div><div id="vig"></div><div id="fl"></div>
 <div class="box" id="travel"></div>
 <div class="box" id="shop"></div>
-<div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="lab" hidden><div id="labT" class="pn"></div><div id="labL" class="pn"></div><div id="labR" class="pn"></div><div id="labB" class="pn"></div></div><div id="sx" hidden><div id="sxT" class="pn"></div><div id="sxP" class="pn"></div><div id="sxB" class="pn"></div></div><div id="ltest" class="box" hidden></div><div id="toast"></div><div id="abar"></div>
+<div id="ov" class="box" hidden></div><div id="sbx" class="box"></div><div id="clbar" hidden></div><div id="lab" hidden><div id="labT" class="pn"></div><div id="labL" class="pn"></div><div id="labR" class="pn"></div><div id="labB" class="pn"></div></div><div id="sx" hidden><div id="sxT" class="pn"></div><div id="sxP" class="pn"></div><div id="sxB" class="pn"></div></div><div id="ltest" class="box" hidden></div><div id="toast"></div><div id="abar"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ---------- data ----------
@@ -621,7 +658,7 @@ let S={level:1,money:0,balls:[0],cats:[0],skins:[0],ball:0,cat:0,skin:0};
 var scRawS=null;try{scRawS=JSON.parse(localStorage.getItem('bonkers'))}catch(e){}
 try{Object.assign(S,JSON.parse(localStorage.getItem('bonkers')))}catch(e){}
 S.bOn=S.bOn||(S.ball?[S.ball]:[]);S.cOn=S.cOn||(S.cat?[S.cat]:[]);
-var scReady=0;const B=i=>!SQL&&S.bOn.includes(i),C=i=>!SQL&&S.cOn.includes(i),power=()=>SQL?1:S.cOn.reduce((a,i)=>a*CATS[i][3],1);
+var PWX=1,BNX=1;var scReady=0;const B=i=>!SQL&&S.bOn.includes(i),C=i=>!SQL&&S.cOn.includes(i),power=()=>PWX*(SQL?1:S.cOn.reduce((a,i)=>a*CATS[i][3],1));
 let ghost=false;const save=()=>{if(ghost)return;try{localStorage.setItem('bonkers',JSON.stringify(S))}catch(e){}};
 // ---------- sound ----------
 let ac;
@@ -1132,7 +1169,7 @@ if(sp.intro||sp.boss)toast(CHT[sp.intro||sp.t],'#fff3cf');if(G.lv>=10&&!S.x.fine
 
 var GSP=null;
 function buildLevel(){scene.remove(lvl);guard('kill',()=>gfxKill(lvl));lvl=new R.Group();scene.add(lvl);obs=[];const L=G.fl||G.lv,CL=G.mode=='classic'||G.mode=='endless'||G.mode=='time';
-GSP=(G.mode=='classic'||G.mode=='time')&&!G.dist&&!G.fl&&(!ghost||G.rsv)?lvSpec(L,S.map||0):null;grav=MAPS[S.map||0][3]*(GSP?GSP.gm:1);
+GSP=(G.mode=='classic'||G.mode=='time')&&!G.dist&&!G.fl&&(!ghost||G.rsv)?lvSpec(L,S.map||0):null;grav=MAPS[S.map||0][3]*(GSP?GSP.gm:1)*(G.mode=='sandbox'&&G.sb&&G.sb.L?G.sb.L.g:1);
 const d=GSP?GSP.d:(G.dist||Math.min(11+2.2*(L-1),46));
 cup=GSP?{x:d,z:GSP.z,y:GSP.y,r:GSP.r,h:.9,pr:GSP.pr,fl:GSP.fl}:{x:d,z:L<3?0:((L*37)%7-3)*.7,y:L>=7&&(L==7||L%3==1)?2:0,r:L==8||(L>10&&L%4==0)?.55:L<3?1:.8,h:.9};
 modeCup(L);cups=[cup];cupMesh(cup);
@@ -1151,7 +1188,7 @@ const vel=(p,yaw)=>{const s=springV(p)*massF()*(LC?(1+(LC.st.sp-5)*.02):1),e=el*
 let timer;function reset(){clearTimeout(timer);rkHide();modePrep();AB.ts=1;AB.slowT=0;document.getElementById('travel').style.display='none';document.getElementById('rbar').style.display='none';if(state=='replay')exitUI();state='aim';drag=null;aim.p=0;P.copy(start);V.set(0,0,0);buildBall();rqInit();ballM.position.copy(P);arm.rotation.z=.93;swing=0;msg.textContent='';buildLevel();wxCheck();ui();guard('lvb',lvBanner)}
 function launch(){const v=vel(aim.p,aim.yaw);if(C(8))v.multiplyScalar(.94+Math.random()*.12);launchPre(v);relJit(v);V.set(0,0,0);startRec();wxLaunch();launchPost();physBegin(v);state='fly';T=still=inCup=0;hit=false;swing=1;marker.visible=false;beep(160,.25,'sawtooth',0,620)}
 function bounce(nx,ny,nz,ovz){ovz=ovz||0;const vn=V.x*nx+V.y*ny+(V.z-ovz)*nz;if(vn>=0)return;const e=LB.on?LB.e:BALLS[[3,1,2,10].find(B)||0][4],xbm=(AB.xb&&vn<-1)?(AB.xb=0,1.8):1;if(glassCheck(vn))return;const lbm=LB.on?labBounce(vn):1;if(lbm<0)return;
-const eN=vn<-.8?Math.min(1.05,e*gBnc*CHB()*(ny>.9?WF.bnc:1)*xbm*lbm):0,Jn=-(1+eN)*vn,px=V.x,py=V.y,pz=V.z-ovz,
+const eN=vn<-.8?Math.min(1.05*BNX,e*gBnc*CHB()*(ny>.9?WF.bnc:1)*xbm*lbm*BNX):0,Jn=-(1+eN)*vn,px=V.x,py=V.y,pz=V.z-ovz,
 cx=WS.y*nz-WS.z*ny,cy=WS.z*nx-WS.x*nz,cz=WS.x*ny-WS.y*nx;let ux=px-.25*cx,uy=py-.25*cy,uz=pz-.25*cz;const un=ux*nx+uy*ny+uz*nz;ux-=un*nx;uy-=un*ny;uz-=un*nz;const lu=Math.hypot(ux,uy,uz);
 V.x+=Jn*nx;V.y+=Jn*ny;V.z+=Jn*nz;
 if(lu>1e-5){const K=BPc.cr,jt=Math.min(lu*K/(1+K),BPc.mu*Jn),tx=ux/lu,ty=uy/lu,tz=uz/lu,k=jt/(K*.25);V.x-=tx*jt;V.y-=ty*jt;V.z-=tz*jt;WS.x+=(ny*tz-nz*ty)*k;WS.y+=(nz*tx-nx*tz)*k;WS.z+=(nx*ty-ny*tx)*k}
@@ -1171,7 +1208,7 @@ PXV.copy(P);P.addScaledVector(V,h);qInt(h);featStep(h);if(state!='fly')return;if
 if(P.y<.25){P.y=.25;bounce(0,1,0);groundRoll(h)}
 if(!B(8)&&!(LB.dv>0))for(const o of obs){if(o.dead)continue;const oz=o.m.position.z,cx=Math.max(o.x-o.sx,Math.min(P.x,o.x+o.sx)),cy=Math.max(o.y-o.sy,Math.min(P.y,o.y+o.sy)),cz=Math.max(oz-o.sz,Math.min(P.z,oz+o.sz));let dx=P.x-cx,dy=P.y-cy,dz=P.z-cz,l=Math.hypot(dx,dy,dz);
 if(l<.25){let pen;if(l>1e-6){dx/=l;dy/=l;dz/=l;pen=.25-l}else{const c=[[P.x-(o.x-o.sx),-1,0,0],[o.x+o.sx-P.x,1,0,0],[P.y-(o.y-o.sy),0,-1,0],[o.y+o.sy-P.y,0,1,0],[P.z-(oz-o.sz),0,0,-1],[oz+o.sz-P.z,0,0,1]].sort((a,b)=>a[0]-b[0])[0];dx=c[1];dy=c[2];dz=c[3];pen=c[0]+.25}
-P.x+=dx*pen;P.y+=dy*pen;P.z+=dz*pen;if(!(o.brk&&breakOb(o,dx,dy,dz))){const vn0=-(V.x*dx+V.y*dy+V.z*dz);ob=1;bounce(dx,dy,dz,o.mv?Math.cos(performance.now()/900)*3.33:0);ob=0;if(o.sc&&scReady)scHitOb(o,vn0,dx,dy,dz)}}}if(G.dead){obs=obs.filter(o=>!o.dead);G.dead=0}
+P.x+=dx*pen;P.y+=dy*pen;P.z+=dz*pen;if(!(o.brk&&breakOb(o,dx,dy,dz))){const vn0=-(V.x*dx+V.y*dy+V.z*dz);ob=1;BNX=o.bn||1;bounce(dx,dy,dz,o.mv?(o.amp==null?Math.cos(performance.now()/900)*3.33:Math.cos(performance.now()/900*o.sp)*o.amp*o.sp*1.1111):0);BNX=1;ob=0;if(o.sc&&scReady)scHitOb(o,vn0,dx,dy,dz)}}}if(G.dead){obs=obs.filter(o=>!o.dead);G.dead=0}
 let wc=null;for(const cp of cups){if(cp.hidden)continue;cup=cp;if(cupPhys(h))wc=cp}cup=cups[0];const inside=!!wc;
 cupEntry();if(inside&&!inCup)rec.ev.push([T,'cup',P.x,P.y,P.z]);if(inside){inCup+=h}else inCup=0;
 still=V.length()<.5?still+h:0;
@@ -1184,7 +1221,7 @@ d.style.cssText=`left:${(i%2?56:4)+Math.random()*16}%;top:${14+(i>>1)*24+Math.ra
 
 // ---------- UI ----------
 const $=id=>document.getElementById(id),msg=$('msg'),shop=$('shop');
-function ui(){sxMoney();$('lv').textContent='Level '+S.level;$('money').textContent='$'+S.money;$('sel').textContent='Ball parts: '+S.bOn.length+', catapult parts: '+S.cOn.length;uiX()}
+function ui(){sxMoney();$('lv').textContent='Level '+Math.min(S.level,60);$('money').textContent='$'+S.money;$('sel').textContent='Ball parts: '+S.bOn.length+', catapult parts: '+S.cOn.length;uiX()}
 function drawShop(){shop.innerHTML='<button data-x>Close shop</button> You have $'+S.money+[['Ball add-ons',BALLS,'balls','ball'],['Catapult add-ons',CATS,'cats','cat'],['Cosmetics',SKINS,'skins','skin']].map(([t,list,own,sel])=>'<h3>'+t+'</h3><div class="grid">'+list.map((it,i)=>{if(!i&&sel!='skin')return'';const has=S[own].includes(i),on=sel=='skin'?S.skin==i:sel=='ball'?B(i):C(i),c=sel=='skin'?it[3]||0xffffff:it[2];
 return `<div class="item"><div class="dot ico rr${rarP(it[1])}">${ic((sel=='skin'?'s':sel=='cat'?'c':'b')+i)}</div><b>${it[0]}</b><br>${sel=='skin'?'Looks only.':it[sel=='ball'?5:4]}<br>${has?'Owned':it[1]>=999999?'Secret reward':'Locked, $'+it[1]}<br><button data-k="${own},${sel},${i}" ${(sel=='skin'&&on)||(!has&&S.money<it[1])?'disabled':''}>${on?(sel=='skin'?'Equipped':'Remove'):has?(sel=='skin'?'Equip':'Attach'):'Buy'}</button></div>`}).join('')+'</div>').join('')}
 shop.onclick=e=>{const d=e.target.dataset;if('x' in d){shop.style.display='none';return}if(!d.k)return;const[own,sel,i]=d.k.split(','),n=+i,list={ball:BALLS,cat:CATS,skin:SKINS}[sel];
@@ -1369,7 +1406,7 @@ if(k=='fx')S.set.fx=(S.set.fx+1)%4;else if(k=='force'){S.set.force=FORCE[(FORCE.
 $('setBtn').onclick=$('wx').onclick=()=>{drawSet();$('set').hidden=false};
 // ---------- home ----------
 let home=true,sure=false;
-function setHome(v){$('maps').hidden=true;$('gal').hidden=true;$('set').hidden=true;$('gset').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+S.level+', $'+S.money+' in the bank | Player Lv.'+S.x.pl;drawMaps();if(v&&hmOk){hmCat=null;hmDraw(0)}}
+function setHome(v){$('maps').hidden=true;$('gal').hidden=true;$('set').hidden=true;$('gset').hidden=true;home=v;sure=false;drag=null;$('wipe').textContent='New game';$('home').style.display=v?'flex':'none';$('hud').style.visibility=$('info').style.visibility=v?'hidden':'visible';shop.style.display='none';$('stats').textContent='Level '+Math.min(S.level,60)+', $'+S.money+' in the bank | Player Lv.'+S.x.pl;drawMaps();if(v&&hmOk){hmCat=null;hmDraw(0)}}
 $('mapsBtn').onclick=()=>$('maps').hidden=false;
 $('maps').onclick=e=>{if('x' in e.target.dataset){$('maps').hidden=true;return}const i=e.target.dataset.m;if(i===undefined)return;setMap(+i);reset();setHome(true)};
 $('play').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();setHome(false);beep(523,.15)};
@@ -1774,7 +1811,7 @@ const SX0=()=>({t:{sh:0,win:0,miss:0,money:0,spent:0,dist:0,time:0,comp:0,bnc:0,
 const X0=()=>({xp:0,pl:1,pres:0,done:{},ach:{},med:{},sec:{},st:{shots:0,wins:0,targets:0,streak:0,bestStreak:0,maxd:0,perfect:0,hio:0,tricks:0,abil:0,rings:0,breaks:0,allt:0},rk:{b:{},l:{},sc:{},ms:{}},lab:LAB0(),sx:SX0(),daily:{d:'',list:[],sk:0},best:{trick:0,tp:0,endless:0,tt:0},ab:[],abOn:[],plat:0,plats:[0],trails:[0],trail:0,lfxs:[0],lfx:0,dfxs:[0],dfx:0,cks:[0],ck:0,decs:[0],dec:0,mute:0,touch:0,egg:0,pq:1});
 function fixSave(){const nm=(v,d,lo=0,hi=1e12)=>(typeof v=='number'&&isFinite(v))?Math.min(hi,Math.max(lo,v)):d,
 ar=(v,d,max)=>Array.isArray(v)?[...new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<max))]:d,ob=v=>v&&typeof v=='object'&&!Array.isArray(v);
-S.level=Math.floor(nm(S.level,1,1,99999));S.money=Math.floor(nm(S.money,0));
+S.level=Math.floor(nm(S.level,1,1,61));S.money=Math.floor(nm(S.money,0));
 S.balls=ar(S.balls,[0],BALLS.length);S.cats=ar(S.cats,[0],CATS.length);S.skins=ar(S.skins,[0],SKINS.length);S.bOn=ar(S.bOn,[],BALLS.length);S.cOn=ar(S.cOn,[],CATS.length);
 if(!S.balls.includes(0))S.balls.unshift(0);if(!S.cats.includes(0))S.cats.unshift(0);if(!S.skins.includes(0))S.skins.unshift(0);
 S.bOn=S.bOn.filter(i=>S.balls.includes(i));S.cOn=S.cOn.filter(i=>S.cats.includes(i));S.ball=Math.floor(nm(S.ball,0,0,BALLS.length-1));S.cat=Math.floor(nm(S.cat,0,0,CATS.length-1));S.skin=Math.floor(nm(S.skin,0,0,SKINS.length-1));if(!S.skins.includes(S.skin))S.skin=0;if(!S.balls.includes(S.ball))S.ball=0;if(!S.cats.includes(S.cat))S.cat=0;
@@ -2008,7 +2045,7 @@ else if(m=='trick'&&G.req)t=(G.req.hoops?'Hoops '+G.hoops+'/'+G.req.hoops+' ':''
 e.textContent=t;e.style.display=t?'':'none'}
 let deckH=-1;function modePrep(){PH.h=(G.mode=='sq'&&SCQ[G.sq]&&SCQ[G.sq].lock)?SCQ[G.sq].lock.ph:PLATS[S.x.plat][2];if(deckH!==PH.h&&typeof buildDeck=='function'&&deck){deckH=PH.h;guard('deck',buildDeck)}start.y=1.6+PH.h;if(!ghost){G.fl=0;G.dist=0}else{G.fl=G.rf||0;G.dist=G.rd||0}
 let m=G.mode;if(m!='sq')SQL=0;if((m=='endless'||m=='time')&&!G.run){G.mode=m='classic';G.follow=true}
-if(m=='classic'){if(G.follow)G.lv=S.level}
+if(m=='classic'){if(G.follow)G.lv=Math.min(S.level,60)}
 else if(m=='trick'){G.plan=trickPlan(G.lv);G.dist=G.plan.d}
 else if(m=='target'){G.lv=G.round;G.dist=28}
 else if(m=='endless'){G.lv=G.run.n;G.dist=Math.min(8+1.6*(G.run.n-1),44);G.fl=G.run.n+5}
@@ -2017,11 +2054,11 @@ else if(m=='sandbox'){G.dist=G.sb.cup.x}
 else if(m=='sq'){G.lv=1;G.dist=SCQ[G.sq].x;const lk=SCQ[G.sq].lock;SQL=lk?1:0;if(lk)el=lk.el}
 if(!ghost&&G.mode=='classic'&&G.lv<1)G.lv=1;gmPrep()}
 function startMode(m,opt={}){if(G.mode=='sandbox'&&m!='sandbox')sbxExit();if(GMS.includes(m)){gmStart(m);return}G.mode=m;G.run=null;G.follow=m=='classic';G.ck=0;G.special=0;G.secret=0;
-if(m=='classic'){G.lv=opt.lv||S.level;G.follow=!opt.lv||opt.lv==S.level}
+if(m=='classic'){G.lv=opt.lv||Math.min(S.level,60);G.follow=!opt.lv||opt.lv==S.level}
 else if(m=='trick'){G.lv=opt.lv||Math.min(S.x.best.trick+1,99);G.special=opt.special||0;G.secret=opt.secret||0}
 else if(m=='target'){G.round=opt.round||Math.max(1,S.x.best.tp+1);G.gone={};G.tgHit=0;G.ammo=3;G.secret=opt.secret||0}
 else if(m=='endless')G.run={n:1,lives:3,earned:0};
-else if(m=='time')G.run={lv0:Math.max(1,S.level-4),i:0,left:120,earned:0,sum:0};
+else if(m=='time')G.run={lv0:Math.min(56,Math.max(1,S.level-4)),i:0,left:120,earned:0,sum:0};
 else if(m=='sandbox'){sbxEnter()}
 ovHide();setHome(false);reset();if(m=='sandbox')sbxPanel(true);toast(m=='sq'?'Secret challenge':MODES.find(x=>x[0]==m)[1]+' mode','#8fe3ff')}
 // ----- results -----
@@ -2033,7 +2070,7 @@ const perfect=!!rec.perfect;
 if(m=='classic'||m=='endless'||m=='time'){
  if(m=='classic'){first=L==S.level;const sp=GSP,base=dBase(L),bon=Math.round(base*(rec.bonus||0)/100),ab=sp&&first?(G.tries<=1?Math.round(base*.25):(sp.par&&G.tries<=sp.par?Math.round(base*.15):0)):0;pay=Math.round(((first?(base+bon+ab)*mult:Math.ceil((base+bon)*mult*.15)))*payMul());xp=first?10+L*1.5:3;
  html='Level completed!'+(sp?' <small>('+sp.R+'/10 '+DRN[sp.R]+')</small>':'')+'<br>+$'+pay+(ab?'<br><small>incl. $'+ab+' '+(G.tries<=1?'first-try':'within par ('+sp.par+' tries)')+' bonus</small>':'')+(bon&&first?'<br><small>incl. $'+bon+' weather bonus</small>':'')+(mult>1?'<br><small>x'+mult+' bonus cup!</small>':'')+(first?'':'<br><small>replayed level: reduced reward</small>');
- if(lv){S.x.done[L]=1;if(first)S.level++;worldDone(L);G.hio=perfect&&G.tries==1&&first}
+ if(lv){S.x.done[L]=1;if(first&&S.level<61)S.level++;worldDone(L);G.hio=perfect&&G.tries==1&&first}
  card=rankFlow('c'+L,{L,tries:G.tries,ft:(G.ft||0)+T,wc,perfect,base:dBase(L),pay,first,k:'level'});if(card)pay+=card.extra;if(lv)S.money+=pay}
  else if(m=='endless'){const n=G.run.n;pay=Math.round(1.5*n*mult*payMul());let ms=0;if(n%5==0)ms=Math.round(25*n/5*payMul());pay+=ms;xp=8+n;html='Round '+n+' cleared!<br>+$'+pay+(ms?'<br><small>incl. $'+ms+' milestone bonus</small>':'');
  if(lv){G.run.earned+=pay;G.run.n++;if(n>S.x.best.endless)S.x.best.endless=n}else G.run.n++}
@@ -2119,7 +2156,7 @@ const d=k=='plat'?it[3]:k=='ck'?`<span style="color:${it[2]}">■■■</span>`:
 b=own?bt('eq:'+k+':'+i,on?'Equipped':k=='plat'?'Use':'Equip',on):pr<0?'<small>Reward only</small>':bt('buy:'+k+':'+i,'Buy $'+pr,S.money<pr);
 return card('i:'+CK[k]+i,it[0],d,b,on?'on':'',rarP(pr))}).join('')+'</div>'}
 const SCR={
-modes(){const b=S.x.best,info={classic:'Level '+S.level,trick:'Best trick shot: '+b.trick,target:'Best round: '+b.tp,endless:'Best round: '+b.endless,time:'Best time: '+(b.tt?b.tt+'s':'none')};
+modes(){const b=S.x.best,info={classic:'Level '+Math.min(S.level,60),trick:'Best trick shot: '+b.trick,target:'Best round: '+b.tp,endless:'Best round: '+b.endless,time:'Best time: '+(b.tt?b.tt+'s':'none')};
 return nav('Game modes')+'<div class="grid">'+MODES.map(m=>card('i:mo_'+m[0],m[1],m[3]+'<br><small>'+(m[0]=='sandbox'?'Free play':info[m[0]])+'</small>',bt('mode:'+m[0],'Play'))).join('')+'</div>'},
 worlds(){const un=unlocked();return nav('World map')+'<div class="grid">'+WORLDS.map((w,i)=>{const ok=i<un,done=[...Array(10)].filter((_,j)=>S.x.done[i*10+j+1]||i*10+j+1<S.level).length,cur=(S.map||0)==w;
 return card('i:w'+i,MAPS[w][0].replace(' (low gravity)',''),WTXT[i]+'<br><small>'+(ok?'Levels cleared: '+done+'/10'+(S.x.med['w'+i]?' 🥇':'')+' | S: '+rkWorld(i).S+' A: '+rkWorld(i).A+' | Avg '+(rkWorld(i).avg===undefined?'-':RK[rkWorld(i).avg]):'Reach level '+(i*10+1)+' to unlock')+'</small>',ok?bt('levels:'+i,'Levels')+bt('setworld:'+i,cur?'✓ Here':'Go here',cur):'🔒',ok?cur?'on':'':'locked')}).join('')+'</div>'},
@@ -2202,7 +2239,7 @@ document.body.classList.toggle('fxoff',!UIS.fx);
 const RAR=[['COMMON','#7a7a8c'],['UNCOMMON','#2a9d8f'],['RARE','#2a7fd4'],['EPIC','#9b4dd8'],['LEGENDARY','#e08a00']],rarOf=p=>p>=999999?4:p>=1000?4:p>=400?3:p>=100?2:p>=20?1:0;
 // mode cards
 const MODEX={classic:['#ffd23f','#ff5d73','★☆☆☆☆','Money + XP every level, rank rewards','🏞️',['🎯','☁️']],trick:['#9b8cff','#ff5d73','★★★★☆','Big trick-shot bonuses and medals','🤹',['⭕','🔔']],target:['#7dffb0','#2a9d8f','★★★☆☆','More money for smaller targets','🎪',['🎯','🎈']],endless:['#4aa8ff','#7b3fe4','★★★★☆','Milestone bonuses every few rounds','♾️',['🏃','💨']],time:['#ff9f1c','#e23a5a','★★★☆☆','Faster clears pay more','⏱️',['⏳','⚡']],sandbox:['#cfe8ff','#4aa8ff','★☆☆☆☆','No money changes. Pure experimenting','🧪',['🔧','✨']]};
-SCR.modes=function(){const b=S.x.best,info={classic:'Level '+S.level,trick:'Best trick shot: '+b.trick,target:'Best round: '+b.tp,endless:'Best round: '+b.endless,time:'Best time: '+(b.tt?b.tt+'s':'none')};
+SCR.modes=function(){const b=S.x.best,info={classic:'Level '+Math.min(S.level,60),trick:'Best trick shot: '+b.trick,target:'Best round: '+b.tp,endless:'Best round: '+b.endless,time:'Best time: '+(b.tt?b.tt+'s':'none')};
 return nav('Game modes')+'<p>Pick a mode. Each card shows how hard it is and what it pays.</p><div class="mgrid">'+MODES.map((m,i)=>{const x=MODEX[m[0]],lock=x[6];return`<div class="mc${lock?' locked':''}" style="--g1:${x[0]};--g2:${x[1]};--i:${i}"><div class="mca"><span class="big">${ic('mo_'+m[0])}</span><span class="sm" style="left:12%;top:16%">${x[5][0]}</span><span class="sm" style="right:12%;bottom:22%;animation-delay:-1.5s">${x[5][1]}</span></div><div class="lk">🔒<br>${lock||''}</div><div class="mcb"><h4>${m[1]}</h4><p>${m[3]}</p><div class="mcm"><span class="dif" title="Difficulty">${x[2]}</span><span class="rwd">💰 ${x[3]}</span></div><div class="mcm"><span>${m[0]=='sandbox'?'Free play':info[m[0]]}</span></div>${bt('mode:'+m[0],'▶ Play',!!lock)}</div></div>`}).join('')+'</div>'};
 // settings: menu sound/effects
 const _set=SCR.set;SCR.set=function(){let h=_set();return h.replace('</div><p><small>Controls',card('i:u_msnd','Menu sounds','Hover, click, purchase and reward sounds in menus. Volume: '+['Low','Medium','High'][UIS.vol],bt('uisnd',UIS.snd?'On (click to turn off)':'Off (click to turn on)')+bt('uivol','Change volume'))+card('i:u_mfx','Menu effects','Animated menu backgrounds, transitions and particles. Turn off on slow devices.',bt('uifx',UIS.fx?'On (click to turn off)':'Off (click to turn on)'))+'</div><p><small>Controls')};
@@ -2252,7 +2289,7 @@ $('mapsBtn').textContent='World map';$('bSet').onclick=()=>ovShow('set');
 let SBX={};try{const j=JSON.parse(localStorage.getItem('bonkersSbx'));if(j&&typeof j=='object'&&!Array.isArray(j))SBX=j}catch(e){}
 const sbxSaveAll=()=>{try{localStorage.setItem('bonkersSbx',JSON.stringify(SBX));return true}catch(e){return false}};
 let SBsnap=null;
-const sbxClean=l=>{const o=l&&typeof l=='object'?l:{},c=o.cup||{},num=(v,d)=>typeof v=='number'&&isFinite(v)?v:d;return{name:String(o.name||'').slice(0,24),cup:{x:Math.min(60,Math.max(5,num(c.x,20))),z:Math.min(14,Math.max(-14,num(c.z,0))),y:0,r:.8,h:.9},items:(Array.isArray(o.items)?o.items:[]).filter(it=>Array.isArray(it)&&typeof it[0]=='string'&&it.slice(1).every(v=>typeof v=='number'&&isFinite(v))).slice(0,80)}};
+const sbxClean=l=>{if(l&&l.L)return l;const o=l&&typeof l=='object'?l:{},c=o.cup||{},num=(v,d)=>typeof v=='number'&&isFinite(v)?v:d;return{name:String(o.name||'').slice(0,24),cup:{x:Math.min(60,Math.max(5,num(c.x,20))),z:Math.min(14,Math.max(-14,num(c.z,0))),y:0,r:.8,h:.9},items:(Array.isArray(o.items)?o.items:[]).filter(it=>Array.isArray(it)&&typeof it[0]=='string'&&it.slice(1).every(v=>typeof v=='number'&&isFinite(v))).slice(0,80)}};
 function sbxEnter(){SBsnap=JSON.stringify(S);ghost=true;S.balls=BALLS.map((b,i)=>i);S.cats=CATS.map((b,i)=>i);S.skins=SKINS.map((b,i)=>i);S.money=999999;G.sb=sbxClean(G.sb);G.edit=true;G.tool='crate';G.ty=0;G.tele=null}
 function sbxExit(){if(!SBsnap)return;labTestEnd();G.edit=false;ghost=false;const s=JSON.parse(SBsnap);for(const k of Object.keys(S))delete S[k];Object.assign(S,s);SBsnap=null;$('sbx').style.display='none';G.mode='classic';G.follow=true;buildCat()}
 const SBT=[['crate','📦','Crate (breakable)'],['wall','🧱','Wall'],['plat','▬','Platform'],['ramp','◢','Ramp'],['hoop','⭕','Hoop'],['boost','🟠','Boost ring'],['turn','🔵','Lift ring'],['tele','🌀','Portal pair'],['magp','🧲','Magnet (pull)'],['magn','🚫','Magnet (push)'],['target','🎯','Target'],['barrel','🛢️','Explosive barrel'],['cup2','🥤','Extra cup'],['cup','🏁','Move main cup'],['del','🗑️','Delete']];
@@ -2698,7 +2735,7 @@ function rkWorldHtml(i){const w=rkWorld(i),c=rkCounts();return `<p><b>World rank
 const look=new R.Vector3(8,1,0),want=new R.Vector3();let last=performance.now(),acc=0;
 function frame(now){if(HPAUSE){requestAnimationFrame(frame);return}{const cp=FPSL[S.gfx.fps|0];if(cp){const iv=1000/cp;if(now<fNext-2){requestAnimationFrame(frame);return}fNext+=iv;if(now>fNext)fNext=now}}const dt=Math.min(.05,(now-last)/1000);last=now;acc+=dt*AB.ts;
 anim.forEach(f=>f(now));modeTick(dt,now);
-for(const o of obs)if(o.mv)o.m.position.z=Math.sin(now/900)*3;
+for(const o of obs)if(o.mv)o.m.position.z=(o.bz||0)+(o.amp==null?Math.sin(now/900)*3:Math.sin(now/900*o.sp)*o.amp);
 {const hh=1/(PHZ[S.x.pq]||240);while(acc>hh){acc-=hh;if(state=='fly'){stepN(hh);recT+=hh;if(recT>=1/60-1e-9){recT-=1/60;if(state=='fly')recF()}}}}ctTick(dt);pdFrame(dt);
 if(state!='aim'&&state!='replay'){ballM.position.copy(P);ballM.quaternion.set(RQ[0],RQ[1],RQ[2],RQ[3])}else if(state=='aim'){const A=arm.rotation.z,th=-aim.yaw,dx=-1.45*(Math.sin(A)-Math.sin(.93)),dy=1.45*(Math.cos(A)-Math.cos(.93));ballM.position.set(P.x+dx*Math.cos(th),P.y+dy,P.z-dx*Math.sin(th))}
 ballM.scale.y+=((S.skin==1?.9:1)-ballM.scale.y)*.15;trailTick(dt);
@@ -2994,7 +3031,7 @@ function hmDailyLeft(){try{dailyCheck();return S.x.daily.list.filter(c=>!c.c).le
 function hmDraw(anim){
  const n=$('hNav'),need_=need(S.x.pl),xp=Math.min(100,Math.round(S.x.xp/need_*100));
  $('hPlayer').innerHTML='<div class="hpt"><div class="hav">'+S.x.pl+'</div><div style="flex:1"><b>Player level '+S.x.pl+(S.x.title&&TITLES[S.x.title]?' · '+TITLES[S.x.title]:'')+'</b><div class="hxp"><i style="width:'+xp+'%"></i></div><small>'+Math.floor(S.x.xp)+' / '+need_+' XP</small></div></div>'+
-  '<div class="hrow"><span>'+ic('r_money','sm')+'</span><b>$'+S.money+'</b></div><div class="hrow"><span>'+ic('r_map','sm')+'</span><span>Game level <b>'+S.level+'</b></span></div><div class="hrow pd"><span>'+ic('r_ball','sm')+'</span><span>Ball: <b>'+hmBall()+'</b></span></div><div class="hrow pd"><span>'+ic('r_cparts','sm')+'</span><span>Catapult: <b>'+hmCata()+'</b></span></div>';
+  '<div class="hrow"><span>'+ic('r_money','sm')+'</span><b>$'+S.money+'</b></div><div class="hrow"><span>'+ic('r_map','sm')+'</span><span>Game level <b>'+Math.min(S.level,60)+'</b></span></div><div class="hrow pd"><span>'+ic('r_ball','sm')+'</span><span>Ball: <b>'+hmBall()+'</b></span></div><div class="hrow pd"><span>'+ic('r_cparts','sm')+'</span><span>Catapult: <b>'+hmCata()+'</b></span></div>';
  $('hLv').innerHTML=ic('r_lv','sm')+' Level '+S.level;$('hMoney').innerHTML=ic('r_money','sm')+' $'+S.money;
  if(!hmCat){n.className='hp main';n.innerHTML='<h4>MENU <button class="hsrch" data-k2="1">🔍 Search</button></h4>'+Object.entries(HM).map(([k,c])=>'<button class="hcat" data-k="'+k+'" style="--c:'+c[3]+'"><span class="hi">'+ico(c[0])+'</span><span class="ht"><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="hc">›</span></button>').join('')}
  else{const c=HM[hmCat];n.className='hp';n.innerHTML='<div class="hsh"><button class="hback" data-k="">◀ Menu</button><h4 style="margin:0">'+c[1]+'</h4></div>'+c[4].map((o,i)=>'<button class="hopt" data-o="'+i+'" style="--c:'+c[3]+'"><span class="hi">'+ico(o[0])+'</span><span class="ht"><b>'+o[1]+'</b><small>'+o[3]()+'</small></span></button>').join('')}
@@ -3911,12 +3948,12 @@ function uiA11y(){const b=document.body.classList;b.toggle('ts1',UIS.ts==1);b.to
 // ---------- Play ----------
 SCR.mplay=function(){const un=unlocked(),nx=un<WORLDS.length?'Next world opens at level '+(un*10+1):'Every world is open',w=hmWorld();
  return nav('Play')+mgrid([
-  card('i:hc_play','Continue game','Classic mode, level '+S.level+' ('+stg_(S.level)+').',bt('mcont','Continue'),'rdy'),
+  card('i:hc_play','Continue game','Classic mode, level '+Math.min(S.level,60)+' ('+stg_(Math.min(S.level,60))+').',bt('mcont','Continue'),'rdy'),
   card('i:h_chal','Level selection','Pick any level you have reached in '+MAPS[WORLDS[w]][0].replace(' (low gravity)','')+'.',bt('levels:'+w,'Choose level')),
   card('i:h_modes','Game modes',GMORD.length+' modes: '+GMORD.map(i=>GMD[i].n).join(', ')+'.<br><small>'+GMORD.filter(gmOpen).length+' of '+GMORD.length+' unlocked, plus Trick Shot, Target Practice, Time Trial and Sandbox.</small>',bt('go:modes','Open')),
   card('i:h_maps','World map',un+' of '+WORLDS.length+' worlds open.<br><small>'+nx+'.</small>',bt('go:worlds','Open')),
   card('i:mo_endless','Endless mode','The cup keeps moving farther. Three lives.',bt('mode:endless','Start')),
-  card('i:mo_sandbox','Custom levels','Build, save and test your own levels in the sandbox.',bt('mode:sandbox','Open builder')),
+  card('i:mo_sandbox','Sandbox','Build, test and share your own levels. Official levels are never touched.',bt('mode:sandbox','Open sandbox')),
   card('i:h_daily','Daily challenges',hmDailyLeft()+' left to claim today.',bt('go:daily','Open'))])};
 // ---------- Career ----------
 SCR.career=function(tab){tab=tab||'over';const L=S.level,un=unlocked(),w=Math.min(5,Math.floor((L-1)/10)),st=S.x.st,b=S.x.best,done=n=>S.x.done[n]||n<S.level,nd=need(S.x.pl);
@@ -4336,7 +4373,7 @@ function gmEnd(title){const g=G.gm;if(!g)return;const id=g.id,b=gmS().b[id];gmBe
 SCR.gmend=function(h,id){return'<div style="text-align:center;padding:20px">'+h+'<p>'+bt('again:'+id,'▶ Play again')+' '+bt('go:modes','Game modes')+' '+bt('menu','Menu')+'</p></div>'};
 // ---- Game Modes menu ----
 function gmRecTxt(id){const b=id=='classic'?null:id=='endless'?null:gmS().b[id];
- if(id=='classic')return'Level '+S.level+' · best streak '+S.x.st.bestStreak;if(id=='endless')return'Best round: '+S.x.best.endless;
+ if(id=='classic')return'Level '+Math.min(S.level,60)+' · best streak '+S.x.st.bestStreak;if(id=='endless')return'Best round: '+S.x.best.endless;
  if(id=='dist')return'Best '+b.dist+' m · best run '+b.run+' m';if(id=='tatk')return'Best '+b.n+' levels · '+b.pts+' pts';
  return'Best level '+b.n+' · '+b.pts+' pts'}
 SCR.modes=function(){const gs=gmS(),cardM=(id,i)=>{const m=GMD[id],lock=gmOpen(id)?'':'Reach Classic level '+m.u,hasD=GMS.includes(id),df=gs.d[id];
@@ -4460,7 +4497,7 @@ function openLoadout(){if(home||state=='fly'||state=='replay'||over)return;if(!o
 document.addEventListener('keydown',e=>{if((e.key=='l'||e.key=='L')&&!e.ctrlKey&&!e.metaKey&&!HPAUSE&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))openLoadout()});
 
 // ---- flight abilities removed: retire their achievements, refund owned abilities ----
-(()=>{const RET=['b_abil','ca_ab','ca_ab6','ph_ab6','se_gad','ph_a10','ph_a100'];for(let i=ACH.length-1;i>=0;i--)if(RET.includes(ACH[i][0])&&!S.x.ach[ACH[i][0]])ACH.splice(i,1);
+(()=>{const RET=['ex_l100','ex_l150','b_abil','ca_ab','ca_ab6','ph_ab6','se_gad','ph_a10','ph_a100'];for(let i=ACH.length-1;i>=0;i--)if(RET.includes(ACH[i][0])&&!S.x.ach[ACH[i][0]])ACH.splice(i,1);
  if(!S.x.abRef){let r=0;for(const id of S.x.ab){const a=ABIL.find(x=>x[0]==id);if(a)r+=a[2]}S.x.abRef=1;S.x.ab=[];S.x.abOn=[];if(r>0){S.money+=r;setTimeout(()=>toast('Flight abilities were removed. Refunded $'+r+'.','#7dffb0'),2500)}save()}else{S.x.abOn=[]}})();
 
 // ================= ORIGINAL SOUNDTRACK ENGINE (v2) =================
@@ -4770,4 +4807,464 @@ function loop(now){if(dead)return;requestAnimationFrame(loop);const dt=Math.min(
 requestAnimationFrame(loop);
 window.__introAdvance=dt=>{if(!dead)frameIx(dt)};window.__introState=()=>({st,tWait,ta,ti,shown,frags:F.length,alive:F.filter(f=>!f.dead).length,dead,pn});
 })();
+/* BALL-ISTIC community level format: types, limits, sanitiser, checks, codec.
+   One file shared by the game (inlined into index.html) and the level server (require). Pure data, no code is ever executed from a level. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.LVF=factory()})(typeof self!=='undefined'?self:this,function(){
+'use strict';
+const VER=1,MAXO=150,MAXB=24000,MAXTAG=5,NMAX=28,DMAX=240;
+const DIFF=['Easy','Normal','Hard','Very Hard','Extreme','Impossible'];
+const CATS=['Classic','Puzzle','Precision','Obstacle Course','Trick Shot','Distance','Just for Fun'];
+const TAGS=['bounce','moving','walls','ramps','precision','power','distance','trick','chaos','puzzle','short','long','destructible','portals','magnets','beginner'];
+const WX=['auto','sunny','windy','rainy','snowy','stormy','foggy'];
+// field: [key,label,min,max,step,default]
+const T={
+ plat:{n:'Platform',cap:80,f:[['y','Height',.5,14,.5,3],['l','Length',1,14,.5,4],['w','Width',1,12,.5,3]]},
+ wall:{n:'Wall',cap:60,f:[['h','Height',.5,8,.5,2.4],['w','Width',.6,12,.5,3]]},
+ ramp:{n:'Ramp',cap:30,f:[['l','Length',2,12,.5,5],['h','Rise',.5,6,.5,1.8],['w','Width',1,8,.5,3]]},
+ crate:{n:'Crate (destructible)',cap:60,f:[['y','Height',0,10,.5,0],['s','Size',.3,1.2,.1,.5]]},
+ barrel:{n:'Explosive barrel',cap:20,f:[]},
+ mover:{n:'Moving obstacle',cap:12,f:[['y','Height',1,9,.5,3],['l','Length',.6,6,.5,2.6],['w','Width',1,8,.5,3.2],['amp','Travel',1,8,.5,3],['spd','Speed',.4,3,.1,1]]},
+ bounce:{n:'Bouncy surface',cap:30,f:[['y','Height',.3,9,.5,1],['l','Length',1,8,.5,3],['w','Width',1,8,.5,3],['bn','Bounciness',1.2,2.4,.1,1.7]]},
+ hoop:{n:'Hoop',cap:20,f:[['y','Height',2,10,.5,3.5],['r','Radius',.8,2.5,.1,1.4]]},
+ boost:{n:'Boost ring',cap:12,f:[['y','Height',2,10,.5,3.5],['r','Radius',.8,2,.1,1.3]]},
+ turn:{n:'Lift ring',cap:12,f:[['y','Height',2,10,.5,3.5],['r','Radius',.8,2,.1,1.3]]},
+ tele:{n:'Portal pair',cap:4,f:[['y','Height A',2,10,.5,3],['x2','Exit X',-10,120,.5,20],['z2','Exit Z',-30,30,.5,0],['y2','Height B',2,10,.5,3]]},
+ magp:{n:'Magnet (pull)',cap:8,f:[['r','Range',2,8,.5,4]]},
+ magn:{n:'Magnet (push)',cap:8,f:[['r','Range',2,8,.5,4]]},
+ target:{n:'Target',cap:20,f:[['y','Height',1.2,10,.5,3],['r','Radius',.4,1.2,.1,.7]]},
+ cup2:{n:'Bonus cup',cap:4,f:[['r','Radius',.5,1.2,.1,.7]]}
+};
+const XR=[-10,115],ZR=[-30,30];
+const clamp=(v,a,b,d)=>{v=+v;if(!isFinite(v))v=d;return Math.min(b,Math.max(a,v))};
+const snap=(v,s)=>Math.round(v/s)*s;
+const str=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f<>`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+const r1=v=>Math.round(v*100)/100;
+function defaults(t){const o={t};for(const f of T[t].f)o[f[0]]=f[5];return o}
+function cleanObj(r){if(!r||typeof r!=='object'||!T[r.t])return null;const o={t:r.t,x:r1(clamp(r.x,XR[0],XR[1],20)),z:r1(clamp(r.z,ZR[0],ZR[1],0))};for(const f of T[r.t].f)o[f[0]]=r1(clamp(r[f[0]],f[2],f[3],f[5]));return o}
+function sanitise(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+ const c=raw.cup&&typeof raw.cup==='object'?raw.cup:{},st=raw.st&&typeof raw.st==='object'?raw.st:{},rec=raw.rec&&typeof raw.rec==='object'?raw.rec:{};
+ const L={v:VER,n:str(raw.n,NMAX)||'Untitled level',d:str(raw.d,DMAX),df:Math.round(clamp(raw.df,0,5,1)),cat:CATS.includes(raw.cat)?raw.cat:CATS[0],
+  tg:(Array.isArray(raw.tg)?raw.tg:[]).filter((t,i,a)=>TAGS.includes(t)&&a.indexOf(t)===i).slice(0,MAXTAG),
+  map:Math.round(clamp(raw.map,0,5,0)),wx:WX.includes(raw.wx)?raw.wx:'auto',g:r1(clamp(raw.g,.3,2,1)),pw:r1(clamp(raw.pw,.5,1.5,1)),sh:Math.round(clamp(raw.sh,0,50,0)),
+  st:{x:r1(clamp(st.x,-5,30,0)),z:r1(clamp(st.z,-20,20,0))},rec:{b:Math.round(clamp(rec.b,0,40,0)),c:Math.round(clamp(rec.c,0,40,0))},
+  cup:{x:r1(clamp(c.x,5,115,30)),z:r1(clamp(c.z,ZR[0],ZR[1],0)),y:r1(clamp(c.y,0,6,0)),r:r1(clamp(c.r,.5,1.6,.8)),fl:c.fl?1:0},o:[]};
+ if(Array.isArray(raw.o)){const cnt={};for(const r of raw.o){if(L.o.length>=MAXO)break;const o=cleanObj(r);if(!o)continue;cnt[o.t]=(cnt[o.t]||0)+1;if(cnt[o.t]>T[o.t].cap)continue;L.o.push(o)}}
+ if(raw.vr&&typeof raw.vr==='object'){L.vr={p:r1(clamp(raw.vr.p,0,1.2,0)),e:r1(clamp(raw.vr.e,5,85,45)),y:Math.round(clamp(raw.vr.y,-.5,.5,0)*1e4)/1e4}}
+ if(JSON.stringify(L).length>MAXB)return null;return L}
+// problems that stop publishing (errors) or just deserve a look (warns)
+function check(L){const er=[],wr=[];if(!L)return{er:['Level data is not valid.'],wr};
+ const dx=L.cup.x-L.st.x,dz=L.cup.z-L.st.z,d=Math.hypot(dx,dz);
+ if(dx<6)er.push('The cup must be at least 6 m in front of the catapult.');else if(d>75)er.push('The cup is too far away (max 75 m).');
+ if(!L.n||L.n==='Untitled level')wr.push('Give your level a name.');
+ for(const o of L.o){const rx=o.x-L.st.x,rz=o.z-L.st.z;if(Math.abs(rx)<1.6&&Math.abs(rz)<1.6&&(o.t!=='plat'||o.y>.5)){er.push('An object is blocking the catapult.');break}}
+ for(const o of L.o){if(Math.hypot(o.x-L.cup.x,o.z-L.cup.z)<L.cup.r+.3&&['wall','crate','barrel','plat','bounce','mover'].includes(o.t)&&(!L.cup.y||o.y<L.cup.y+1)){wr.push('An object sits on top of the cup.');break}}
+ if(L.o.length===0)wr.push('The level has no obstacles. Add some to make it interesting.');
+ if(L.o.length>=MAXO)wr.push('The level is at the object limit.');
+ return{er,wr}}
+// ---- share code: BL1.<base64url(json)> or BL1z.<base64url(deflate(json))> ----
+const b64u=b=>{let s='';const a=new Uint8Array(b);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a};
+async function pipe(bytes,S){const s=new S('deflate-raw'),w=s.writable.getWriter();w.write(bytes);w.close();return new Uint8Array(await new Response(s.readable).arrayBuffer())}
+async function encode(L){const j=new TextEncoder().encode(JSON.stringify(L));if(typeof CompressionStream==='function'){try{return'BL1z.'+b64u(await pipe(j,CompressionStream))}catch(e){}}return'BL1.'+b64u(j)}
+async function decode(code){try{code=String(code||'').replace(/\s+/g,'');if(code.length>60000)return null;const m=/^BL1(z?)\.([A-Za-z0-9_-]+)$/.exec(code);if(!m)return null;let b=unb64u(m[2]);if(m[1]){if(typeof DecompressionStream!=='function')return null;b=await pipe(b,DecompressionStream);}
+ if(b.length>MAXB*2)return null;return sanitise(JSON.parse(new TextDecoder().decode(b)))}catch(e){return null}}
+return{VER,MAXO,MAXB,DIFF,CATS,TAGS,WX,T,XR,ZR,clamp,snap,str,defaults,cleanObj,sanitise,check,encode,decode}});
+
+
+/* ================= Level editor + community levels (v1.0.3) ================= */
+const LVF=window.LVF;
+const CLD=['Easy','Normal','Hard','Very Hard','Extreme','Impossible'],CLDC=['#4fd88a','#9be35a','#ffd23f','#ff9f1c','#ff5d73','#b13cff'];
+const CLE=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CLN=(v,d=0)=>{v=+v;return isFinite(v)?v:d};
+let CLZ={v:1,name:'',uid:'',lv:{},imp:{},st:{},likes:{},rep:{}};
+try{const j=JSON.parse(localStorage.getItem('bonkersCL'));if(j&&typeof j=='object'&&!Array.isArray(j))Object.assign(CLZ,j)}catch(e){}
+for(const k of['lv','imp','st','likes','rep'])if(!CLZ[k]||typeof CLZ[k]!='object'||Array.isArray(CLZ[k]))CLZ[k]={};
+CLZ.name=LVF.str(CLZ.name,16).replace(/[^\w \-.]/g,'')||('Player'+(1000+Math.floor(Math.random()*9000)));
+if(typeof CLZ.uid!='string'||CLZ.uid.length<8||CLZ.uid.length>40)CLZ.uid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const THR=/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]{20,30000}$/;
+const clId=()=>'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const idOK=s=>typeof s=='string'&&/^[A-Za-z0-9_-]{3,24}$/.test(s);
+(function clean(){const lv={};let n=0;for(const k of Object.keys(CLZ.lv)){const r=CLZ.lv[k];if(!r||!idOK(k)||n>=60)continue;const L=LVF.sanitise(r.L);if(!L)continue;n++;lv[k]={id:k,L,at:CLN(r.at,Date.now()),ed:CLN(r.ed,Date.now()),st:r.st=='p'?'p':'d',pid:idOK(r.pid)?r.pid:'',key:typeof r.key=='string'?r.key.slice(0,64):'',pat:CLN(r.pat,0),th:THR.test(r.th)?r.th:'',ver:typeof r.ver=='string'?r.ver.slice(0,12):'',pub:r.pub=='online'?'online':r.pub=='local'?'local':''}}CLZ.lv=lv;
+ const im={};n=0;for(const k of Object.keys(CLZ.imp)){const r=CLZ.imp[k];if(!r||!idOK(k)||n>=100)continue;const L=LVF.sanitise(r.L);if(!L)continue;n++;im[k]={id:k,L,by:LVF.str(r.by,16),th:THR.test(r.th)?r.th:'',at:CLN(r.at,Date.now()),pid:idOK(r.pid)?r.pid:''}}CLZ.imp=im})();
+const clSave=()=>{try{localStorage.setItem('bonkersCL',JSON.stringify(CLZ));return true}catch(e){return false}};
+const clHash=L=>{const s=JSON.stringify([L.o,L.cup,L.st,L.g,L.pw,L.map,L.wx]);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const clSrv=()=>String(UIS.clServer||window.CL_SERVER||'').trim().replace(/\/+$/,'');
+const CLNET={ok:null,msg:''};
+async function clApi(path,opt){const b=clSrv();if(!/^https?:\/\//.test(b))throw new Error('No level server set');const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+ try{const r=await fetch(b+path,Object.assign({signal:c.signal,headers:{'Content-Type':'application/json'}},opt));let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(String(j.error||('Server error '+r.status)).slice(0,120));return j}
+ catch(e){if(e.name=='AbortError')throw new Error('Server did not answer');throw e}finally{clearTimeout(t)}}
+async function clPing(){if(!clSrv()){CLNET.ok=false;CLNET.msg='No level server set';return}try{const j=await clApi('/health');CLNET.ok=!!(j&&j.ok);CLNET.msg=CLNET.ok?'Connected':'Server not ready'}catch(e){CLNET.ok=false;CLNET.msg=e.message}if(OV&&/^cl/.test(OV[0]))redraw()}
+// summary from any source -> safe object
+const clSum=r=>{r=r&&typeof r=='object'?r:{};const id=String(r.id||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);return{id,n:LVF.str(r.n,28)||'Untitled level',by:LVF.str(r.by,16),d:LVF.str(r.d,240),df:Math.round(LVF.clamp(r.df,0,5,1)),cat:LVF.CATS.includes(r.cat)?r.cat:LVF.CATS[0],tg:(Array.isArray(r.tg)?r.tg:[]).filter(t=>LVF.TAGS.includes(t)).slice(0,5),pl:Math.max(0,Math.floor(CLN(r.pl))),lk:Math.max(0,Math.floor(CLN(r.lk))),cm:Math.max(0,Math.floor(CLN(r.cm))),sh:Math.max(0,Math.floor(CLN(r.sh))),at:CLN(r.at),th:THR.test(r.th)?r.th:'',ft:r.ft?1:0,src:r.src||'srv',pub:r.pub||''}};
+const sumOwn=r=>{const s=CLZ.st[r.id]||{};return{id:r.id,n:r.L.n,by:CLZ.name,d:r.L.d,df:r.L.df,cat:r.L.cat,tg:r.L.tg,pl:s.s||0,lk:CLZ.likes[r.id]?1:0,cm:s.c||0,sh:s.a||0,at:r.pat||r.ed,th:r.th,ft:0,src:'own',pub:r.pub}};
+const sumImp=r=>{const s=CLZ.st[r.id]||{};return{id:r.id,n:r.L.n,by:r.by||'Unknown',d:r.L.d,df:r.L.df,cat:r.L.cat,tg:r.L.tg,pl:s.s||0,lk:CLZ.likes[r.id]?1:0,cm:s.c||0,sh:s.a||0,at:r.at,th:r.th,ft:0,src:'imp'}};
+// level thumbnail (top-down sketch) as a small jpeg
+function clThumb(L){try{const c=document.createElement('canvas');c.width=176;c.height=100;const g=c.getContext('2d'),W=176,H=100,x0=Math.min(L.st.x,L.cup.x)-4,x1=Math.max(L.st.x,L.cup.x)+8,sc=Math.min(W/(x1-x0),H/36),ox=(W-(x1-x0)*sc)/2;
+ const gr=g.createLinearGradient(0,0,0,H);const wd=[['#9fdcff','#79c15a'],['#ffe3b0','#e5bd72'],['#e3f1fb','#f4f8ff'],['#0b1030','#454a5c'],['#5a1c2a','#3a2b2b'],['#a5e6ff','#e8d49a']][L.map]||['#9fdcff','#79c15a'];gr.addColorStop(0,wd[0]);gr.addColorStop(1,wd[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const X=x=>ox+(x-x0)*sc,Z=z=>H/2+(z-(L.st.z+L.cup.z)/2)*sc;
+ g.fillStyle='rgba(255,255,255,.22)';g.fillRect(0,H/2-4*sc,W,8*sc);
+ for(const o of L.o){const f=clFp(o);g.fillStyle=CLCOL[o.t]||'#999';g.fillRect(X(f[0]),Z(f[2]),Math.max(2,(f[1]-f[0])*sc),Math.max(2,(f[3]-f[2])*sc))}
+ g.fillStyle='#fff';g.beginPath();g.arc(X(L.cup.x),Z(L.cup.z),Math.max(4,L.cup.r*sc*1.3),0,7);g.fill();g.fillStyle='#ff3b4d';g.beginPath();g.arc(X(L.cup.x),Z(L.cup.z),Math.max(2.4,L.cup.r*sc*.8),0,7);g.fill();
+ g.fillStyle='#5a3a1a';g.fillRect(X(L.st.x)-4,Z(L.st.z)-4,9,8);g.fillStyle='#ffd23f';g.beginPath();g.arc(X(L.st.x)+1,Z(L.st.z),3,0,7);g.fill();
+ return c.toDataURL('image/jpeg',.55)}catch(e){return''}}
+const CLCOL={plat:'#8d99a6',wall:'#b4553d',ramp:'#c9a36a',crate:'#c58a4a',barrel:'#d9421c',mover:'#e0457b',bounce:'#35e08a',hoop:'#ffd23f',boost:'#ff8a1a',turn:'#2fd6ff',tele:'#b35bff',magp:'#4aa3ff',magn:'#ff5a5a',target:'#ff3b4d',cup2:'#ffc928'};
+function clFp(o){const t=o.t;
+ if(t=='plat'||t=='mover'||t=='bounce')return[o.x-o.l/2,o.x+o.l/2,o.z-o.w/2,o.z+o.w/2];
+ if(t=='wall')return[o.x-.3,o.x+.3,o.z-o.w/2,o.z+o.w/2];
+ if(t=='ramp')return[o.x,o.x+o.l,o.z-o.w/2,o.z+o.w/2];
+ if(t=='crate')return[o.x-o.s,o.x+o.s,o.z-o.s,o.z+o.s];
+ if(t=='barrel')return[o.x-.45,o.x+.45,o.z-.45,o.z+.45];
+ if(t=='hoop'||t=='boost'||t=='turn'||t=='target')return[o.x-.25,o.x+.25,o.z-o.r,o.z+o.r];
+ if(t=='tele')return[o.x-.9,o.x+.9,o.z-.9,o.z+.9];
+ return[o.x-o.r,o.x+o.r,o.z-o.r,o.z+o.r]}
+// ---------- local lists / community source ----------
+const CLSTARTERS=[];
+function clLocalAll(){const a=[];for(const r of Object.values(CLZ.lv))if(r.st=='p')a.push(sumOwn(r));for(const r of Object.values(CLZ.imp))a.push(sumImp(r));for(const s of CLSTARTERS)a.push(s);return a}
+function clFilter(a,B){let r=a.filter(x=>!CLZ.rep[x.id]);const sec=B.sec;
+ if(CLD.map(d=>d.toLowerCase().replace(' ','')).includes(sec))r=r.filter(x=>x.df==CLD.findIndex(d=>d.toLowerCase().replace(' ','')==sec));
+ if(B.diff>=0)r=r.filter(x=>x.df==B.diff);
+ if(B.q){const q=B.q.toLowerCase();r=r.filter(x=>x.n.toLowerCase().includes(q)||x.by.toLowerCase().includes(q)||x.id.toLowerCase()==q||x.id.toLowerCase().startsWith(q))}
+ if(sec=='featured'&&!B.q)r=r.filter(x=>x.ft||x.src=='starter');
+ const so=B.sort||(sec=='liked'?'liked':sec=='recent'?'recent':sec=='trending'?'trending':'popular');
+ r.sort((a,b)=>so=='liked'?b.lk-a.lk||b.pl-a.pl:so=='recent'?b.at-a.at:so=='trending'?(b.pl+b.lk*3+b.cm)/(1+(Date.now()-b.at)/864e5/7)-(a.pl+a.lk*3+a.cm)/(1+(Date.now()-a.at)/864e5/7):b.pl-a.pl||b.lk-a.lk);return r}
+const CB={sec:'popular',q:'',diff:-1,sort:'',page:0,list:[],total:0,loading:0,err:'',src:''};
+async function clLoad(){const B=CB;B.loading=1;B.err='';const mine=B.sec;
+ try{if(clSrv()){const p=new URLSearchParams({sec:B.sec,q:B.q,diff:B.diff,sort:B.sort,page:B.page,uid:CLZ.uid});const j=await clApi('/levels?'+p);if(B.sec!=mine)return;B.list=(Array.isArray(j.levels)?j.levels:[]).slice(0,40).map(clSum).filter(x=>x.id&&!CLZ.rep[x.id]);B.total=Math.max(0,Math.floor(CLN(j.total,B.list.length)));B.src='online';CLNET.ok=true}
+  else{const a=clFilter(clLocalAll(),B);B.total=a.length;B.list=a.slice(B.page*12,B.page*12+12);B.src='local'}}
+ catch(e){B.err=e.message;B.list=[];B.total=0;B.src='error';CLNET.ok=false;CLNET.msg=e.message}
+ B.loading=0;if(OV&&OV[0]=='clbrowse')redraw()}
+// ---------- playing a level (playtest + community) ----------
+var CP={on:0,go:0,L:null,ctx:null,tries:0,hint:0};
+const clStat=id=>CLZ.st[id]||(CLZ.st[id]={s:0,a:0,c:0,bt:0,pb:0});
+function clGsb(L){const s=L.st;return{name:L.n,items:[],L,cup:{x:L.cup.x-s.x,z:L.cup.z-s.z,y:L.cup.y,r:L.cup.r,h:.9}}}
+function clPlayLevel(L,ctx){L=LVF.sanitise(L);if(!L){toast('That level is not valid','#ff5d73');return false}
+ if(typeof clEdHide=='function')clEdHide();ovHide();if(G.mode=='sandbox')sbxExit();
+ CP={on:1,go:1,L,ctx,tries:0,sess:0};G.sb=clGsb(L);
+ try{startMode('sandbox')}finally{CP.go=0}
+ G.edit=false;G.tele=null;setMap(WORLDS[L.map]||0);const wx=L.wx=='auto'?'sunny':L.wx;S.set.force=wx;try{wxSetType(wx,true)}catch(e){}PWX=L.pw;
+ ovHide();$('sbx').style.display='none';reset();clBar();
+ if(ctx.k=='play'){const s=clStat(ctx.id);s.s++;clSave();if(ctx.pid&&clSrv())clApi('/levels/'+ctx.pid+'/play',{method:'POST',body:JSON.stringify({uid:CLZ.uid})}).catch(()=>{})}
+ return true}
+function clBar(){const b=$('clbar');if(!CP.on){b.hidden=true;return}const c=CP.ctx,s=clStat(c.id||'x'),L=CP.L;b.hidden=false;
+ b.innerHTML=`<b>${CLE(L.n)}</b><span class="df" style="background:${CLDC[L.df]}">${CLD[L.df]}</span><span id="clbt">${CP.tries?'Shots: '+CP.tries:'Drag to aim and shoot'}</span>
+ <button data-c="restart">↻ Restart</button>${c.k=='test'?'<button data-c="edit" class="pri">✎ Back to editor</button>':'<button data-c="like">'+(CLZ.likes[c.id]?'♥ Liked':'♡ Like')+'</button><button data-c="info">Info</button><button data-c="leave" class="pri">Leave</button>'}`}
+$('clbar').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c,c=CP.ctx;
+ if(a=='restart'){clearTimeout(timer);reset();CP.tries=0;clBar()}
+ else if(a=='edit')clBackToEditor();
+ else if(a=='leave'||a=='info'){const id=c.id,back=c.back;clLeave();if(a=='info')ovShow('clinfo',id);else clGoBack(back)}
+ else if(a=='like'){ACT.cllike(c.id);clBar()}};
+function clLeave(){if(G.mode=='sandbox')sbxExit();clAfterExit();reset();setHome(true)}
+function clGoBack(b){if(b&&SCR[b[0]])ovShow(b[0],b[1],b[2]);else ovShow('clhub')}
+function clAfterExit(){CP.on=0;CP.go=0;PWX=1;$('clbar').hidden=true;try{setMap(S.map||0)}catch(e){}}
+{const o=sbxExit;sbxExit=function(){o();clAfterExit()}}
+// shot results
+function clShot(ok,t){if(!CP.on||G.mode!='sandbox')return;const c=CP.ctx,s=clStat(c.id||'x');CP.tries++;s.a++;
+ if(ok){s.c++;if(!s.bt||t<s.bt)s.bt=Math.round(t*100)/100;if(!CP.done){CP.done=1;if(!s.pb||CP.tries<s.pb)s.pb=CP.tries}
+  if(c.k=="test"){const r=CLZ.lv[c.id];if(r){r.ver=clHash(CP.L);r.ed=Date.now();CP.verified=1;toast('Level verified! You can publish it now.','#7dffb0')}}
+  if(c.k=='play'&&c.pid&&clSrv())clApi('/levels/'+c.pid+'/complete',{method:'POST',body:JSON.stringify({uid:CLZ.uid})}).catch(()=>{})}
+ clSave();const e=$('clbt');if(e)e.textContent='Shots: '+CP.tries+(ok?' · cleared!':'')}
+{const w=win;win=function(c){if(state=='fly'&&G.mode=='sandbox'&&CP.on)clShot(1,T);return w.apply(this,arguments)}}
+{const m=miss;miss=function(){if(state=='fly'&&G.mode=='sandbox'&&CP.on)clShot(0,0);return m.apply(this,arguments)}}
+// build level geometry from a custom level (catapult stays at the origin, everything else is shifted)
+{const ob=sbxBuild;sbxBuild=function(){const g=G.sb;if(!g||!g.L)return ob();const L=g.L,sx=L.st.x,sz=L.st.z;
+ if(L.cup.y>0)mkOb(L.cup.x-sx,L.cup.y/2-.05,L.cup.z-sz,L.cup.r+.5,L.cup.y/2,L.cup.r+.5,0x8d99a6);
+ L.o.forEach((o,i)=>{const x=o.x-sx,z=o.z-sz;switch(o.t){
+  case'plat':mkOb(x,o.y,z,o.l/2,.2,o.w/2,0x9aa6b4);break;
+  case'wall':mkOb(x,o.h/2,z,.3,o.h/2,o.w/2,0xc96b3c);break;
+  case'ramp':mkRamp(x,x+o.l,z,o.w/2,o.h);break;
+  case'crate':mkOb(x,o.y+o.s,z,o.s,o.s,o.s,crateMat(),{brk:1});break;
+  case'barrel':mkBarrel(x,z);break;
+  case'mover':mkOb(x,o.y,z,o.l/2,1.1,o.w/2,0xe0457b,{mv:1,amp:o.amp,sp:o.spd,bz:z});break;
+  case'bounce':mkOb(x,o.y,z,o.l/2,.2,o.w/2,0x35e08a,{bn:o.bn});break;
+  case'hoop':mkHoop(x,o.y,z,o.r);break;
+  case'boost':case'turn':mkRing(x,o.y,z,o.r,o.t);break;
+  case'tele':mkTele(x,o.y,z,o.x2-sx,o.y2,o.z2-sz);break;
+  case'magp':mkMag(x,z,o.r,1);break;case'magn':mkMag(x,z,o.r,-1);break;
+  case'target':mkTarget(x,o.y,z,o.r,'cl'+i,{rw:10});break;
+  case'cup2':addCup({x,z,y:0,r:o.r,mult:2});break}})}}
+// ---------- the level editor ----------
+const CE={on:0,L:null,id:'',sel:-1,tool:'select',zoom:14,vx:30,vz:0,grid:1,snap:1,undo:[],redo:[],pend:null,drag:null,ptr:new Map(),dirty:0,saveT:0,tab:'obj',raf:0,msg:''};
+let CLE_cv,CLE_cx,CLE_sv,CLE_sx;
+const CLTOOLS=['select','hand','plat','wall','ramp','crate','barrel','mover','bounce','hoop','boost','turn','tele','magp','magn','target','cup2'];
+const CLTN={select:'Select / move',hand:'Pan'};
+function clEdMake(){if($('cled'))return;const d=document.createElement('div');d.id='cled';d.hidden=true;
+ d.innerHTML=`<div class="ct"><button data-e="exit" title="Save and close">◀ Close</button><input id="cen" maxlength="28" placeholder="Level name"><span id="ces2"></span>
+ <button data-e="undo" title="Undo (Ctrl+Z)">↶</button><button data-e="redo" title="Redo (Ctrl+Y)">↷</button><button data-e="dup" title="Duplicate (Ctrl+D)">⧉</button><button data-e="del" title="Delete">🗑</button>
+ <button data-e="grid" title="Grid size"></button><button data-e="snap" title="Snap to grid"></button><button data-e="zo">−</button><button data-e="zi">+</button><button data-e="fit" title="Show whole level">⤢</button>
+ <button data-e="test" class="pri">▶ Playtest</button><button data-e="pub" class="go">Publish…</button></div>
+ <div class="cm"><div class="cp" id="cetools"></div><div class="cc"><canvas id="cec"></canvas><canvas id="ces"></canvas></div><div class="cs" id="ceside"></div></div><div class="cb" id="ceb"></div>`;
+ document.body.appendChild(d);CLE_cv=$('cec');CLE_cx=CLE_cv.getContext('2d');CLE_sv=$('ces');CLE_sx=CLE_sv.getContext('2d');
+ $('cetools').innerHTML=CLTOOLS.map(t=>`<button data-t="${t}" title="${CLTN[t]||LVF.T[t].n}">${t=='select'?'<span class="ci">⌖</span>':t=='hand'?'<span class="ci">✋</span>':ic('sb_'+t,'sm')}</button>`).join('');
+ d.addEventListener('click',clEdClick);d.addEventListener('input',clEdInput);d.addEventListener('change',clEdChange);
+ CLE_cv.addEventListener('pointerdown',cePD);CLE_cv.addEventListener('pointermove',cePM);CLE_cv.addEventListener('pointerup',cePU);CLE_cv.addEventListener('pointercancel',cePU);CLE_cv.addEventListener('wheel',e=>{e.preventDefault();ceZoomAt(e.deltaY<0?1.12:1/1.12,e.offsetX,e.offsetY)},{passive:false});
+ CLE_cv.addEventListener('contextmenu',e=>e.preventDefault());
+ $('cen').addEventListener('input',e=>{ceBegin();CE.L.n=LVF.str(e.target.value,28);clEdDirty()});$('cen').addEventListener('change',()=>ceEnd());
+ new ResizeObserver(()=>ceResize()).observe(d.querySelector('.cc'))}
+const ceSnap=()=>JSON.stringify(CE.L);
+function ceBegin(){if(CE.pend==null)CE.pend=ceSnap()}
+function ceEnd(){if(CE.pend!=null){if(CE.pend!==ceSnap()){CE.undo.push(CE.pend);if(CE.undo.length>80)CE.undo.shift();CE.redo=[]}CE.pend=null}}
+function ceCommit(fn){ceBegin();fn();ceEnd();clEdDirty();ceSide()}
+function ceRestore(s){CE.L=JSON.parse(s);if(CE.sel>=CE.L.o.length)CE.sel=-1;clEdDirty();ceSide();$('cen').value=CE.L.n;ceDraw()}
+function ceUndo(){ceEnd();if(!CE.undo.length)return;CE.redo.push(ceSnap());ceRestore(CE.undo.pop())}
+function ceRedo(){ceEnd();if(!CE.redo.length)return;CE.undo.push(ceSnap());ceRestore(CE.redo.pop())}
+function clEdDirty(){CE.dirty=1;$('ces2').textContent='Saving…';clearTimeout(CE.saveT);CE.saveT=setTimeout(clEdSave,700);ceDraw()}
+function clEdSave(){clearTimeout(CE.saveT);if(!CE.on||!CE.L||!CLZ.lv[CE.id])return;const r=CLZ.lv[CE.id],L=LVF.sanitise(CE.L);if(!L)return;r.L=L;r.ed=Date.now();if(r.ver&&r.ver!==clHash(L))r.ver='';r.th=clThumb(L);CE.dirty=0;const ok=clSave();$('ces2').textContent=ok?'Saved ✓':'⚠ Could not save';ceStatus()}
+function clEdOpen(id){clEdMake();if(!CLZ.lv[id])return;const r=CLZ.lv[id];CE.id=id;CE.L=JSON.parse(JSON.stringify(r.L));CE.undo=[];CE.redo=[];CE.sel=-1;CE.tool='select';CE.pend=null;CE.dirty=0;CE.tab='obj';CE.on=1;
+ ovHide();$('sbx').style.display='none';$('cled').hidden=false;$('cen').value=CE.L.n;$('ces2').textContent='Saved ✓';ceResize();ceFit();ceSide();ceTools();ceStatus()}
+function clEdHide(){const d=$('cled');if(d&&!d.hidden){clEdSave();d.hidden=true}CE.on=0}
+function clEdClose(){clEdSave();clEdHide();ovShow('clmine')}
+// canvas / view helpers
+function ceResize(){if(!CE.on)return;const p=CLE_cv.parentElement,w=p.clientWidth,h=p.clientHeight,sh=Math.min(84,Math.round(h*.18)),dp=Math.min(devicePixelRatio||1,2);if(w<10||h<10)return;
+ CLE_cv.style.width=w+'px';CLE_cv.style.height=(h-sh)+'px';CLE_cv.width=w*dp;CLE_cv.height=(h-sh)*dp;CLE_sv.style.width=w+'px';CLE_sv.style.height=sh+'px';CLE_sv.width=w*dp;CLE_sv.height=sh*dp;CE.dp=dp;CE.W=w;CE.H=h-sh;CE.SH=sh;ceDraw()}
+const ceX=x=>(x-CE.vx)*CE.zoom+CE.W/2,ceZ=z=>(z-CE.vz)*CE.zoom+CE.H/2,ceWX=px=>(px-CE.W/2)/CE.zoom+CE.vx,ceWZ=py=>(py-CE.H/2)/CE.zoom+CE.vz;
+function ceFit(){const L=CE.L;let x0=Math.min(L.st.x,L.cup.x)-4,x1=Math.max(L.st.x,L.cup.x)+6;for(const o of L.o){const f=clFp(o);x0=Math.min(x0,f[0]);x1=Math.max(x1,f[1])}CE.vx=(x0+x1)/2;CE.vz=(L.st.z+L.cup.z)/2;CE.zoom=Math.max(4,Math.min(40,(CE.W||600)/(x1-x0+4)));ceDraw()}
+function ceZoomAt(f,px,py){const wx=ceWX(px),wz=ceWZ(py);CE.zoom=Math.max(3,Math.min(60,CE.zoom*f));CE.vx=wx-(px-CE.W/2)/CE.zoom;CE.vz=wz-(py-CE.H/2)/CE.zoom;ceDraw()}
+const ceSn=v=>CE.snap?Math.round(v/CE.grid)*CE.grid:Math.round(v*100)/100;
+function ceDraw(){if(!CE.on||CE.raf)return;CE.raf=requestAnimationFrame(()=>{CE.raf=0;ceDraw2()})}
+function ceDraw2(){if(!CE.on||!CE.W)return;const g=CLE_cx,dp=CE.dp,L=CE.L,W=CE.W,H=CE.H;g.setTransform(dp,0,0,dp,0,0);g.fillStyle='#2b3a2e';g.fillRect(0,0,W,H);
+ // play field
+ const zt=ceZ(-30),zb=ceZ(30);g.fillStyle='#35503a';g.fillRect(0,Math.max(0,zt),W,Math.min(H,zb)-Math.max(0,zt));
+ const gs=CE.grid*CE.zoom>=7?CE.grid:CE.grid*Math.ceil(7/(CE.grid*CE.zoom));g.lineWidth=1;
+ const x0=Math.floor(ceWX(0)/gs)*gs,x1=ceWX(W),z0=Math.floor(ceWZ(0)/gs)*gs,z1=ceWZ(H);
+ for(let x=x0;x<=x1;x+=gs){const m=Math.abs(x/5-Math.round(x/5))<1e-6;g.strokeStyle=m?'rgba(255,255,255,.28)':'rgba(255,255,255,.1)';const px=Math.round(ceX(x))+.5;g.beginPath();g.moveTo(px,0);g.lineTo(px,H);g.stroke();if(m&&CE.zoom>6){g.fillStyle='rgba(255,255,255,.55)';g.font='10px sans-serif';g.fillText(Math.round(x-L.st.x)+'m',px+2,10)}}
+ for(let z=z0;z<=z1;z+=gs){const m=Math.abs(z/5-Math.round(z/5))<1e-6;g.strokeStyle=m?'rgba(255,255,255,.28)':'rgba(255,255,255,.1)';const py=Math.round(ceZ(z))+.5;g.beginPath();g.moveTo(0,py);g.lineTo(W,py);g.stroke()}
+ g.strokeStyle='rgba(255,210,63,.5)';g.setLineDash([6,5]);g.beginPath();g.moveTo(ceX(L.st.x),ceZ(L.st.z));g.lineTo(ceX(L.cup.x),ceZ(L.cup.z));g.stroke();g.setLineDash([]);
+ L.o.forEach((o,i)=>{ceDrawObj(g,o,i==CE.sel)});
+ // cup
+ const cs=CE.sel=='cup';g.fillStyle='#fff';g.beginPath();g.arc(ceX(L.cup.x),ceZ(L.cup.z),Math.max(6,L.cup.r*CE.zoom*1.25),0,7);g.fill();g.fillStyle='#ff3b4d';g.beginPath();g.arc(ceX(L.cup.x),ceZ(L.cup.z),Math.max(4,L.cup.r*CE.zoom),0,7);g.fill();if(cs){g.strokeStyle='#ffd23f';g.lineWidth=3;g.beginPath();g.arc(ceX(L.cup.x),ceZ(L.cup.z),Math.max(9,L.cup.r*CE.zoom*1.5),0,7);g.stroke()}
+ g.fillStyle='#fff';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText('CUP'+(L.cup.y?' +'+L.cup.y+'m':''),ceX(L.cup.x),ceZ(L.cup.z)-Math.max(10,L.cup.r*CE.zoom*1.4));
+ // start
+ const ss=CE.sel=='start',sx=ceX(L.st.x),sz=ceZ(L.st.z);g.fillStyle='#5a3a1a';g.fillRect(sx-12,sz-9,24,18);g.fillStyle='#ffd23f';g.beginPath();g.arc(sx+3,sz,6,0,7);g.fill();g.fillStyle='#fff';g.fillText('START',sx,sz-13);if(ss){g.strokeStyle='#ffd23f';g.lineWidth=3;g.strokeRect(sx-15,sz-12,30,24)}
+ g.textAlign='start';
+ // side strip
+ const s=CLE_sx;s.setTransform(dp,0,0,dp,0,0);const SH=CE.SH;s.fillStyle='#1f2a3a';s.fillRect(0,0,W,SH);const ys=(SH-12)/12,gy=SH-6;s.fillStyle='#4c7a45';s.fillRect(0,gy,W,6);
+ const Y=y=>gy-y*ys;s.font='9px sans-serif';
+ L.o.forEach((o,i)=>{const f=clFp(o);let y0=0,y1=1;const t=o.t;if(t=='plat'||t=='bounce'){y0=o.y-.2;y1=o.y+.2}else if(t=='mover'){y0=o.y-1.1;y1=o.y+1.1}else if(t=='wall'){y1=o.h}else if(t=='ramp'){y1=o.h}else if(t=='crate'){y0=o.y;y1=o.y+o.s*2}else if(t=='barrel'){y1=1.2}else if(t=='magp'||t=='magn'){y1=.1}else if(t=='cup2'){y1=.5}else{y0=o.y-(o.r||.9);y1=o.y+(o.r||.9)}
+  s.fillStyle=CLCOL[t]||'#999';s.globalAlpha=i==CE.sel?1:.8;if(t=='ramp'){s.beginPath();s.moveTo(ceX(f[0]),Y(0));s.lineTo(ceX(f[1]),Y(0));s.lineTo(ceX(f[1]),Y(y1));s.closePath();s.fill()}else s.fillRect(ceX(f[0]),Y(y1),Math.max(2,(f[1]-f[0])*CE.zoom),Math.max(2,(y1-y0)*ys));s.globalAlpha=1;if(i==CE.sel){s.strokeStyle='#ffd23f';s.lineWidth=2;s.strokeRect(ceX(f[0]),Y(y1),Math.max(2,(f[1]-f[0])*CE.zoom),Math.max(2,(y1-y0)*ys))}});
+ s.fillStyle='#fff';s.fillRect(ceX(L.cup.x)-4,Y(L.cup.y)-6,8,6);s.fillText('side view',4,10)}
+function ceDrawObj(g,o,sel){const f=clFp(o),x=ceX(f[0]),z=ceZ(f[2]),w=Math.max(4,(f[1]-f[0])*CE.zoom),h=Math.max(4,(f[3]-f[2])*CE.zoom),c=CLCOL[o.t]||'#999',t=o.t;g.lineWidth=2;
+ if(t=='mover'){g.fillStyle='rgba(224,69,123,.18)';g.fillRect(x,ceZ(o.z-o.amp-o.w/2),w,(o.amp*2+o.w)*CE.zoom)}
+ if(t=='tele'){const bx=ceX(o.x2),bz=ceZ(o.z2);g.strokeStyle='rgba(179,91,255,.7)';g.setLineDash([4,4]);g.beginPath();g.moveTo(ceX(o.x),ceZ(o.z));g.lineTo(bx,bz);g.stroke();g.setLineDash([]);g.fillStyle='#35d0ff';g.beginPath();g.arc(bx,bz,Math.max(6,.9*CE.zoom),0,7);g.fill();g.fillStyle='#fff';g.font='9px sans-serif';g.fillText('B',bx-3,bz+3);g.fillStyle=c;g.beginPath();g.arc(ceX(o.x),ceZ(o.z),Math.max(6,.9*CE.zoom),0,7);g.fill();g.fillStyle='#fff';g.fillText('A',ceX(o.x)-3,ceZ(o.z)+3)}
+ else if(t=='magp'||t=='magn'||t=='cup2'||t=='target'){g.fillStyle=c;g.globalAlpha=t=='target'?1:.45;if(t=='target'||t=='hoop'){g.fillRect(x,z,w,h)}else{g.beginPath();g.arc(ceX(o.x),ceZ(o.z),o.r*CE.zoom,0,7);g.fill()}g.globalAlpha=1}
+ else if(t=='ramp'){g.fillStyle=c;const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#e8d3a8');gr.addColorStop(1,'#8d6a3a');g.fillStyle=gr;g.fillRect(x,z,w,h)}
+ else if(t=='hoop'||t=='boost'||t=='turn'){g.fillStyle=c;g.fillRect(x,z,Math.max(5,w),h)}
+ else{g.fillStyle=c;g.fillRect(x,z,w,h);g.strokeStyle='rgba(0,0,0,.35)';g.strokeRect(x+.5,z+.5,w-1,h-1)}
+ if(CE.zoom>9&&o.y!=null&&t!='cup2'){g.fillStyle='rgba(0,0,0,.65)';g.font='bold 9px sans-serif';g.fillText((t=='wall'?o.h:o.y)+'m',x+2,z+10)}
+ if(sel){g.strokeStyle='#ffd23f';g.lineWidth=3;g.strokeRect(x-2,z-2,w+4,h+4);g.fillStyle='#ffd23f';g.fillRect(x+w-3,z+h-3,10,10)}}
+function ceHit(mx,my){const wx=ceWX(mx),wz=ceWZ(my),L=CE.L,pad=7/CE.zoom;
+ if(Math.hypot(wx-L.cup.x,wz-L.cup.z)<Math.max(L.cup.r*1.25,pad*1.4))return'cup';
+ if(Math.abs(wx-L.st.x)<1.1+pad&&Math.abs(wz-L.st.z)<.9+pad)return'start';
+ for(let i=L.o.length-1;i>=0;i--){const o=L.o[i],f=clFp(o);if(wx>=f[0]-pad&&wx<=f[1]+pad&&wz>=f[2]-pad&&wz<=f[3]+pad)return i;if(o.t=='tele'&&Math.hypot(wx-o.x2,wz-o.z2)<.9+pad)return i}
+ return-1}
+const ceObj=()=>CE.sel=='cup'?CE.L.cup:CE.sel=='start'?CE.L.st:typeof CE.sel=='number'&&CE.sel>=0?CE.L.o[CE.sel]:null;
+function ceHandleHit(mx,my){if(typeof CE.sel!='number'||CE.sel<0)return false;const o=CE.L.o[CE.sel];if(!['plat','mover','bounce','wall','ramp','crate','hoop','boost','turn','target','magp','magn','cup2'].includes(o.t))return false;const f=clFp(o);return Math.abs(mx-ceX(f[1]))<12&&Math.abs(my-ceZ(f[3]))<12}
+function ceResizeTo(o,wx,wz){const t=o.t,F=LVF.T[t].f,rng=k=>F.find(f=>f[0]==k),cl=(k,v)=>{const r=rng(k);return r?Math.round(Math.min(r[3],Math.max(r[2],v))*10)/10:v};
+ if(t=='plat'||t=='mover'||t=='bounce'){o.l=cl('l',2*Math.abs(ceSn(wx)-o.x)||o.l);o.w=cl('w',2*Math.abs(ceSn(wz)-o.z)||o.w)}
+ else if(t=='ramp'){o.l=cl('l',ceSn(wx)-o.x);o.w=cl('w',2*Math.abs(ceSn(wz)-o.z))}
+ else if(t=='wall')o.w=cl('w',2*Math.abs(ceSn(wz)-o.z));
+ else if(t=='crate')o.s=cl('s',Math.max(Math.abs(wx-o.x),Math.abs(wz-o.z)));
+ else o.r=cl('r',Math.hypot(wx-o.x,wz-o.z)||o.r)}
+function cePD(e){CE.ptr.set(e.pointerId,{x:e.offsetX,y:e.offsetY});CLE_cv.setPointerCapture(e.pointerId);
+ if(CE.ptr.size==2){const[a,b]=[...CE.ptr.values()];CE.drag={k:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};return}
+ const mx=e.offsetX,my=e.offsetY;CE.down={x:mx,y:my,moved:0};
+ if(e.button==1||e.button==2||CE.tool=='hand'||e.shiftKey&&CE.tool=='select'&&false){CE.drag={k:'pan',x:mx,y:my,vx:CE.vx,vz:CE.vz};return}
+ if(CE.tool=='select'){if(ceHandleHit(mx,my)){ceBegin();CE.drag={k:'resize'};return}
+  const h=ceHit(mx,my);if(h!==-1){CE.sel=h;ceBegin();const o=ceObj();CE.drag={k:'move',ox:ceWX(mx)-o.x,oz:ceWZ(my)-o.z};ceSide();ceDraw();return}
+  CE.sel=-1;ceSide();CE.drag={k:'pan',x:mx,y:my,vx:CE.vx,vz:CE.vz};ceDraw();return}
+ CE.drag={k:'pan',x:mx,y:my,vx:CE.vx,vz:CE.vz,place:1}}
+function cePM(e){const p=CE.ptr.get(e.pointerId);if(!p)return;p.x=e.offsetX;p.y=e.offsetY;const d=CE.drag;if(!d)return;const mx=e.offsetX,my=e.offsetY;
+ if(CE.down&&Math.hypot(mx-CE.down.x,my-CE.down.y)>6)CE.down.moved=1;
+ if(d.k=='pinch'&&CE.ptr.size==2){const[a,b]=[...CE.ptr.values()],nd=Math.hypot(a.x-b.x,a.y-b.y),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;ceZoomAt(nd/d.d,cx,cy);CE.vx-=(cx-d.mx)/CE.zoom;CE.vz-=(cy-d.my)/CE.zoom;d.d=nd;d.mx=cx;d.my=cy;return}
+ if(d.k=='pan'){if(CE.down&&!CE.down.moved)return;CE.vx=d.vx-(mx-d.x)/CE.zoom;CE.vz=d.vz-(my-d.y)/CE.zoom;ceDraw();return}
+ const o=ceObj();if(!o)return;
+ if(d.k=='move'){const nx=ceSn(ceWX(mx)-d.ox),nz=ceSn(ceWZ(my)-d.oz);if(CE.sel=='cup'){o.x=Math.min(115,Math.max(5,nx));o.z=Math.min(30,Math.max(-30,nz))}else if(CE.sel=='start'){o.x=Math.min(30,Math.max(-5,nx));o.z=Math.min(20,Math.max(-20,nz))}else{o.x=Math.min(115,Math.max(-10,nx));o.z=Math.min(30,Math.max(-30,nz))}CE.dirtyMove=1;ceDraw()}
+ else if(d.k=='resize'){const ow=ceWX(mx),oz=ceWZ(my);ceResizeTo(o,ow,oz);ceDraw()}}
+function cePU(e){CE.ptr.delete(e.pointerId);const d=CE.drag;if(CE.ptr.size<2&&d&&d.k=='pinch'){CE.drag=null;return}if(CE.ptr.size)return;CE.drag=null;
+ if(d&&(d.k=='move'||d.k=='resize')){if(CE.pend!=null&&CE.pend!==ceSnap()){ceEnd();clEdDirty()}else CE.pend=null;ceSide();return}
+ if(d&&d.k=='pan'&&d.place&&CE.down&&!CE.down.moved&&CE.tool!='select'&&CE.tool!='hand'){cePlace(e.offsetX,e.offsetY)}}
+function cePlace(mx,my){const t=CE.tool,L=CE.L;if(!LVF.T[t])return;const n=L.o.filter(o=>o.t==t).length;if(L.o.length>=LVF.MAXO){toast('Level is full ('+LVF.MAXO+' objects)','#ff5d73');return}if(n>=LVF.T[t].cap){toast('Limit reached: '+LVF.T[t].cap+' '+LVF.T[t].n.toLowerCase()+'s','#ff5d73');return}
+ ceCommit(()=>{const o=LVF.defaults(t);o.x=ceSn(ceWX(mx));o.z=ceSn(ceWZ(my));if(t=='tele'){o.x2=o.x+8;o.z2=o.z}const c=LVF.cleanObj(o);L.o.push(c);CE.sel=L.o.length-1});ceDraw()}
+function ceDel(){if(typeof CE.sel=='number'&&CE.sel>=0){ceCommit(()=>{CE.L.o.splice(CE.sel,1);CE.sel=-1})}else if(CE.sel=='cup'||CE.sel=='start')toast('The cup and the catapult cannot be deleted','#ffd23f')}
+function ceDup(){if(typeof CE.sel!='number'||CE.sel<0)return;const L=CE.L;if(L.o.length>=LVF.MAXO){toast('Level is full','#ff5d73');return}const o=L.o[CE.sel];if(L.o.filter(q=>q.t==o.t).length>=LVF.T[o.t].cap){toast('Limit reached for this object','#ff5d73');return}ceCommit(()=>{const c=LVF.cleanObj(Object.assign({},o,{x:o.x+Math.max(1,CE.grid),z:o.z+Math.max(1,CE.grid)}));if(c.x2!=null)c.x2+=1;L.o.push(c);CE.sel=L.o.length-1});ceDraw()}
+function ceTools(){document.querySelectorAll('#cetools button').forEach(b=>b.classList.toggle('sel',b.dataset.t==CE.tool));$('cled').querySelector('[data-e=grid]').textContent='Grid '+CE.grid;$('cled').querySelector('[data-e=snap]').textContent=CE.snap?'Snap ✓':'Snap ✗'}
+function ceStatus(){const L=CE.L,r=CLZ.lv[CE.id],ck=LVF.check(LVF.sanitise(L)),v=r&&r.ver&&r.ver===clHash(LVF.sanitise(L)||L);$('ceb').innerHTML=`<span>${L.o.length}/${LVF.MAXO} objects</span><span>Cup ${Math.round(L.cup.x-L.st.x)} m away</span><span class="${v?'ok':'wn'}">${v?'✔ Verified (you cleared it)':'Not verified: playtest and clear it to publish'}</span>${ck.er.concat(ck.wr).slice(0,2).map(x=>'<span class="wn">⚠ '+CLE(x)+'</span>').join('')}<span>${CE.msg}</span>`}
+// side panel
+function ceField(k,lab,min,max,step,val,extra=''){return`<label class="cf"><span>${lab}</span><input type="range" data-f="${k}" min="${min}" max="${max}" step="${step}" value="${val}" ${extra}><input type="number" data-n="${k}" min="${min}" max="${max}" step="${step}" value="${val}" ${extra}></label>`}
+function ceSide(){const L=CE.L,el=$('ceside');if(!el)return;let h=`<div class="tabs"><button data-e="tab:obj" class="${CE.tab=='obj'?'sel':''}">Object</button><button data-e="tab:lvl" class="${CE.tab=='lvl'?'sel':''}">Level</button></div>`;
+ if(CE.tab=='obj'){const o=ceObj();
+  if(!o)h+=`<p class="hint">Pick a tool on the left and tap the map to place objects. Use <b>Select</b> to move things, drag the yellow corner to resize, and use the sliders here for heights and sizes.</p><p class="hint">Scroll or pinch to zoom. Drag empty space to pan.</p>`;
+  else if(CE.sel=='cup')h+=`<h4>Cup</h4>${ceField('x','X',5,115,.5,o.x)}${ceField('z','Z',-30,30,.5,o.z)}${ceField('y','Height',0,6,.5,o.y)}${ceField('r','Size',.5,1.6,.1,o.r)}`;
+  else if(CE.sel=='start')h+=`<h4>Catapult start</h4>${ceField('x','X',-5,30,.5,o.x)}${ceField('z','Z',-20,20,.5,o.z)}`;
+  else{const T=LVF.T[o.t];h+=`<h4>${T.n}</h4>${ceField('x','X',-10,115,.5,o.x)}${ceField('z','Z',-30,30,.5,o.z)}`+T.f.map(f=>ceField(f[0],f[1],f[2],f[3],f[4],o[f[0]])).join('')+`<div class="rw"><button data-e="dup">Duplicate</button><button data-e="del" class="bad">Delete</button></div>`}}
+ else{const r=CLZ.lv[CE.id]||{};h+=`<label class="cf col"><span>Description</span><textarea id="ced" maxlength="240" rows="3" placeholder="What is this level about?">${CLE(L.d)}</textarea></label>
+ <label class="cf col"><span>Difficulty</span><select data-s="df">${CLD.map((d,i)=>`<option value="${i}" ${L.df==i?'selected':''}>${d}</option>`).join('')}</select></label>
+ <label class="cf col"><span>Category</span><select data-s="cat">${LVF.CATS.map(d=>`<option ${L.cat==d?'selected':''}>${d}</option>`).join('')}</select></label>
+ <div class="cf col"><span>Tags (max 5)</span><div class="tg">${LVF.TAGS.map(t=>`<button data-e="tag:${t}" class="${L.tg.includes(t)?'sel':''}">${t}</button>`).join('')}</div></div>
+ <label class="cf col"><span>Environment</span><select data-s="map">${WORLDS.map((w,i)=>`<option value="${i}" ${L.map==i?'selected':''}>${CLE(MAPS[w][0])}</option>`).join('')}</select></label>
+ <label class="cf col"><span>Weather</span><select data-s="wx">${LVF.WX.map(d=>`<option ${L.wx==d?'selected':''}>${d}</option>`).join('')}</select></label>
+ ${ceField('g','Gravity ×',.3,2,.05,L.g,'data-top="1"')}${ceField('pw','Launch power ×',.5,1.5,.05,L.pw,'data-top="1"')}
+ <label class="cf col"><span>Recommended ball</span><select data-s="rb"><option value="0">Any</option>${BALLS.map((b,i)=>`<option value="${i+1}" ${L.rec.b==i+1?'selected':''}>${CLE(b[0])}</option>`).join('')}</select></label>
+ <label class="cf col"><span>Recommended catapult</span><select data-s="rc"><option value="0">Any</option>${CATS.map((b,i)=>`<option value="${i+1}" ${L.rec.c==i+1?'selected':''}>${CLE(b[0])}</option>`).join('')}</select></label>
+ <div class="cf col"><span>Thumbnail</span><div class="rw"><img class="th" src="${CLE(r.th||'')}" alt=""><button data-e="thumb">Refresh</button></div></div>`}
+ el.innerHTML=h}
+function clEdInput(e){const t=e.target;if(!CE.on)return;
+ if(t.dataset.f||t.dataset.n){const k=t.dataset.f||t.dataset.n,top=t.dataset.top;ceBegin();let o=top?CE.L:ceObj();if(!o)return;let v=+t.value;if(!isFinite(v))return;
+  if(CE.sel=='cup'&&!top||CE.sel=='start'&&!top||top||o){o[k]=Math.round(v*100)/100}
+  const lab=t.parentElement;lab.querySelectorAll('input').forEach(i=>{if(i!==t)i.value=v});clEdDirty()}
+ else if(t.id=='ced'){ceBegin();CE.L.d=LVF.str(t.value,240);clEdDirty()}}
+function clEdChange(e){const t=e.target;if(!CE.on)return;
+ if(t.dataset.f||t.dataset.n||t.id=='ced'){ceEnd();const o=ceObj();if(o&&CE.sel!='cup'&&CE.sel!='start'&&typeof CE.sel=='number'){const c=LVF.cleanObj(Object.assign({},o));if(c)Object.assign(o,c)}clEdDirty();ceSide();return}
+ const s=t.dataset.s;if(s){ceCommit(()=>{const L=CE.L,v=t.value;if(s=='df')L.df=+v;else if(s=='cat')L.cat=v;else if(s=='map')L.map=+v;else if(s=='wx')L.wx=v;else if(s=='rb')L.rec.b=+v;else if(s=='rc')L.rec.c=+v})}}
+function clEdClick(e){const b=e.target.closest('[data-e],[data-t]');if(!b||!CE.on)return;
+ if(b.dataset.t){CE.tool=b.dataset.t;if(CE.tool!='select')CE.sel=-1;ceTools();ceSide();ceDraw();return}
+ const[a,x]=b.dataset.e.split(':');
+ if(a=='exit')clEdClose();else if(a=='undo')ceUndo();else if(a=='redo')ceRedo();else if(a=='dup')ceDup();else if(a=='del')ceDel();
+ else if(a=='grid'){const G2=[.5,1,2];CE.grid=G2[(G2.indexOf(CE.grid)+1)%3];ceTools();ceDraw()}else if(a=='snap'){CE.snap=!CE.snap;ceTools()}
+ else if(a=='zo')ceZoomAt(1/1.25,CE.W/2,CE.H/2);else if(a=='zi')ceZoomAt(1.25,CE.W/2,CE.H/2);else if(a=='fit')ceFit();
+ else if(a=='tab'){CE.tab=x;ceSide()}
+ else if(a=='tag'){ceCommit(()=>{const t=CE.L.tg,i=t.indexOf(x);if(i>=0)t.splice(i,1);else if(t.length<5)t.push(x);else toast('Up to 5 tags','#ffd23f')})}
+ else if(a=='thumb'){clEdSave();ceSide()}
+ else if(a=='test')clTestPlay();else if(a=='pub'){clEdSave();clEdHide();ovShow('clpub',CE.id)}}
+function clTestPlay(){clEdSave();const L=LVF.sanitise(CE.L),ck=LVF.check(L);if(!L||ck.er.length){toast(ck.er[0]||'Level is not valid','#ff5d73');return}CE.keep=1;clPlayLevel(L,{k:'test',id:CE.id})}
+function clBackToEditor(){const id=CE.id;clLeave();CE.on=0;ovHide();clEdOpen(id)}
+window.addEventListener('keydown',e=>{if(!CE.on||$('cled').hidden)return;const tg=e.target,typing=tg&&(tg.tagName=='INPUT'&&tg.type!='range'||tg.tagName=='TEXTAREA'||tg.tagName=='SELECT');if(typing){if(e.key=='Escape')tg.blur();return}e.stopPropagation();
+ const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(c&&k=='z'){e.preventDefault();e.shiftKey?ceRedo():ceUndo()}else if(c&&k=='y'){e.preventDefault();ceRedo()}else if(c&&k=='d'){e.preventDefault();ceDup()}
+ else if(k=='delete'||k=='backspace'){e.preventDefault();ceDel()}else if(k=='escape'){CE.tool='select';CE.sel=-1;ceTools();ceSide();ceDraw()}
+ else if(k.startsWith('arrow')&&ceObj()){e.preventDefault();const o=ceObj(),s=CE.grid;ceBegin();if(k=='arrowleft')o.x-=s;if(k=='arrowright')o.x+=s;if(k=='arrowup')o.z-=s;if(k=='arrowdown')o.z+=s;ceEnd();clEdDirty();ceSide()}},true);
+// ---------- screens: hub, my levels, community, info, publish, stats ----------
+Object.assign(CATC,{clhub:'#38d6b8',clmine:'#38d6b8',clbrowse:'#ff9f1c',clinfo:'#ff9f1c',clpub:'#4fd88a',clstats:'#b58cff',clcode:'#4aa8ff',clcreator:'#ff9f1c',clreport:'#ff5d73'});
+const clAgo=t=>{if(!t)return'never';const d=(Date.now()-t)/1000;return d<90?'just now':d<5400?Math.round(d/60)+' min ago':d<129600?Math.round(d/3600)+' h ago':Math.round(d/86400)+' days ago'};
+let CF='';const CLI={};
+const clDiffTag=d=>`<span class="df" style="background:${CLDC[d]}">${CLD[d]}</span>`;
+const clTh=s=>s.th?`<img src="${s.th}" alt="">`:'<div class="noth">No preview</div>';
+const clCard=(s,btns,badge)=>`<div class="clc"><div class="cth">${clTh(s)}${clDiffTag(s.df)}${badge?'<span class="bd">'+badge+'</span>':''}</div><div class="cbd"><b>${CLE(s.n)}</b><small>by <a data-a="clcreator:${encodeURIComponent(s.by)}">${CLE(s.by)}</a> · ${CLE(s.cat)}</small><small>▶ ${s.pl} plays · ♥ ${s.lk}${s.cm?' · ✔ '+s.cm:''}</small><div class="rw">${btns}</div></div></div>`;
+const clHost=()=>{try{return new URL(clSrv()).host}catch(e){return''}};
+function clStatusHtml(){if(!clSrv())return`<span class="ons off">○ Online community not connected</span> <small>Levels are saved on this device and can be shared with codes. Add a level server below to publish for other players.</small>`;
+ return CLNET.ok===true?`<span class="ons on">● Online: connected to ${CLE(clHost())}</span>`:CLNET.ok===false?`<span class="ons off">● Server not reachable: ${CLE(CLNET.msg)}</span>`:`<span class="ons">… checking ${CLE(clHost())}</span>`}
+SCR.clhub=function(){const mine=Object.values(CLZ.lv),pubN=mine.filter(r=>r.st=='p').length;
+ return nav('Sandbox')+`<p>Build levels, test them with the real physics and share them. Official campaign levels are never changed by anything here.</p>
+ <div class="item clst">${clStatusHtml()}<div class="rw"><label>Creator name <input id="clnm" maxlength="16" value="${CLE(CLZ.name)}"></label><button data-a="clname">Save name</button></div>
+ <div class="rw"><label>Level server <input id="clsrv" placeholder="https://your-server.example" value="${CLE(UIS.clServer||'')}"></label><button data-a="clsrvset">Save server</button></div></div>
+ <div class="grid">`+[
+ ['cl_create','Create Level','Start a fresh level in the editor.',bt('clnew','New level')],
+ ['cl_mine','My Levels',mine.length+' saved · '+pubN+' published.',bt('go:clmine','Open')],
+ ['cl_pub','Published Levels','Levels shared by players.',bt('clsec:popular','Browse')],
+ ['cl_feat','Featured Levels','Hand-picked and starter levels.',bt('clsec:featured','See featured')],
+ ['cl_search','Search Levels','Find by name, creator or ID.',bt('clsec:search','Search')],
+ ['cl_edit','Level Editor','Jump back into your latest level.',bt('cleditor','Open editor')],
+ ['cl_stats','Level Statistics','Attempts, clears and best times.',bt('go:clstats','View stats')]].map(c=>card('i:'+c[0],c[1],c[2],c[3])).join('')+`</div>
+ <div class="item"><b>Import a level</b><br><small>Paste a share code or share link.</small><br><textarea id="clcode" rows="2" placeholder="BL1z...."></textarea><br>${bt('climport','Import')}</div>`};
+SCR.clmine=function(tab){tab=tab||'all';const a=Object.values(CLZ.lv).filter(r=>tab=='all'||(tab=='draft'?r.st=='d':r.st=='p')).sort((x,y)=>y.ed-x.ed);
+ return nav('My Levels')+`<div class="rw chips">${[['all','All'],['draft','Drafts'],['pub','Published']].map(t=>`<button class="${tab==t[0]?'sel':''}" data-a="clmine:${t[0]}">${t[1]}</button>`).join('')}${bt('clnew','＋ New level')}</div>
+ ${a.length?'<div class="clg">'+a.map(r=>{const s=sumOwn(r),c=clStat(r.id),ver=r.ver&&r.ver===clHash(r.L),chg=r.pub=='online'&&r.ph&&r.ph!==clFull(r.L);
+  const badge=r.st=='p'?(r.pub=='online'?'Published online':'Shared on this device'):'Draft';
+  return clCard(s,`<button data-a="cledit:${r.id}">Edit</button><button data-a="cldupe:${r.id}">Duplicate</button><button data-a="clpubs:${r.id}">${r.st=='p'?(chg?'Update':'Manage'):'Publish'}</button><button data-a="clcode:${r.id}">Code</button><button class="bad" data-a="cldel:${r.id}">${CF=='del'+r.id?'Really delete?':'Delete'}</button>`,badge)+`<!---->`}).join('')+'</div>':'<p>No levels here yet. Make your first one!</p>'}
+ <p><small>Autosaved on this device. ${Object.keys(CLZ.lv).length}/60 levels.</small></p>`};
+SCR.clbrowse=function(){const B=CB,secs=[['featured','Featured'],['popular','Most Popular'],['liked','Most Liked'],['recent','Recently Published'],['trending','Trending'],...CLD.map(d=>[d.toLowerCase().replace(' ',''),d]),['search','Search']];
+ const info=B.src=='online'?'':B.src=='error'?`<div class="item warn">Could not reach the level server: ${CLE(B.err)}. Showing nothing from online.</div>`:`<div class="item warn">${clSrv()?'':'Online community is not connected, so this list only shows levels on this device (your published levels, imported codes and the starter levels). '}<a data-a="clhub">Set up a server</a> or import a code to add more.</div>`;
+ return nav('Community Levels')+`<div class="rw chips">${secs.map(s=>`<button class="${B.sec==s[0]?'sel':''}" data-a="clsec:${s[0]}">${s[1]}</button>`).join('')}</div>
+ <div class="rw"><input id="clq" placeholder="Search name, creator or ID" value="${CLE(B.q)}" maxlength="28"><button data-a="clsearch">🔍 Search</button>${['','popular','liked','recent'].map((s,i)=>`<button class="${B.sort==s?'sel':''}" data-a="clsort:${s}">${['Default','Popular','Liked','Newest'][i]}</button>`).join('')}</div>
+ <div class="rw chips"><small>Difficulty:</small><button class="${B.diff<0?'sel':''}" data-a="cldiff:-1">All</button>${CLD.map((d,i)=>`<button class="${B.diff==i?'sel':''}" data-a="cldiff:${i}" style="border-color:${CLDC[i]}">${d}</button>`).join('')}</div>${info}
+ ${B.loading?'<p>Loading…</p>':B.list.length?'<div class="clg">'+B.list.map(s=>clCard(s,`<button class="pri" data-a="clplay:${s.id}">▶ Play</button><button data-a="clinfo:${s.id}">Info</button>`,s.src=='own'?'Yours':s.src=='starter'?'Starter':'')).join('')+'</div>':'<p>No levels found.</p>'}
+ <div class="rw"><button data-a="clpage:-1" ${B.page<1?'disabled':''}>◀ Prev</button><small>Page ${B.page+1} of ${Math.max(1,Math.ceil(B.total/12))} · ${B.total} levels</small><button data-a="clpage:1" ${(B.page+1)*12>=B.total?'disabled':''}>Next ▶</button></div>`};
+function clFind(id){const o=CLZ.lv[id];if(o)return Object.assign(sumOwn(o),{L:o.L,own:1,rec:o});const i=CLZ.imp[id];if(i)return Object.assign(sumImp(i),{L:i.L,imp:1});const st=CLSTARTERS.find(s=>s.id==id);if(st)return Object.assign({},st,{L:st.L});if(CLI[id])return CLI[id];const b=CB.list.find(s=>s.id==id);return b||null}
+SCR.clinfo=function(id){const s=clFind(id);if(!s)return nav('Level')+'<p>Level not found.</p>';const st=CLZ.st[id]||{},liked=CLZ.likes[id];
+ return nav(CLE(s.n))+`<div class="clinfo"><div class="cth big">${clTh(s)}${clDiffTag(s.df)}</div><div><h3>${CLE(s.n)}</h3><p>by <a data-a="clcreator:${encodeURIComponent(s.by)}">${CLE(s.by)}</a> · ${CLE(s.cat)} · ID <code>${CLE(s.id)}</code></p><p>${CLE(s.d)||'<i>No description.</i>'}</p>
+ <p>${s.tg.map(t=>'<span class="tgc">'+CLE(t)+'</span>').join(' ')}</p>
+ <p>▶ ${s.pl} plays · ♥ ${s.lk} likes · ✔ ${s.cm} clears${s.sh?' · '+Math.round(100*s.cm/Math.max(1,s.sh))+'% of shots score':''} · published ${clAgo(s.at)}</p>
+ ${st.a?`<p><small>Your record: ${st.a} shots, ${st.c} cleared${st.bt?', best time '+st.bt+'s':''}${st.pb?', best in '+st.pb+' shot'+(st.pb>1?'s':''):''}</small></p>`:''}
+ <div class="rw"><button class="pri" data-a="clplay:${id}">▶ Play</button><button data-a="cllike:${id}">${liked?'♥ Liked':'♡ Like'}</button>${s.own?`<button data-a="cledit:${id}">Edit</button>`:`<button data-a="clsave:${id}">${s.imp?'Saved ✓':'Save to my device'}</button><button class="bad" data-a="clreport:${id}">Report</button>`}<button data-a="clcode:${id}">Share code</button></div></div></div>`};
+SCR.clcode=function(id){const s=clFind(id);if(!s||!s.L)return nav('Share')+'<p>Not available.</p>';return nav('Share level')+`<p>Anyone can import this code in the Sandbox menu. It only contains the level layout, nothing else.</p><textarea id="clout" rows="6" readonly>${CLE(CLCODE[id]||'Encoding…')}</textarea><div class="rw"><button class="pri" data-a="clcopy:${id}">Copy code</button><button data-a="clcopyl:${id}">Copy link</button></div><p><small>${CLE(s.n)}</small></p>`};
+const CLCODE={};
+SCR.clpub=function(id){const r=CLZ.lv[id];if(!r)return nav('Publish')+'<p>Level not found.</p>';const L=LVF.sanitise(r.L),ck=LVF.check(L),ver=r.ver&&L&&r.ver===clHash(L);
+ const rows=[[L&&L.n&&L.n!=='Untitled level','Level has a name'],[!!(L&&L.d),'Level has a description (recommended)',1],[!ck.er.length,ck.er[0]||'Start and cup positions are valid'],[!!L&&L.o.length<=LVF.MAXO,'Object count within limits'],[ver,'You have cleared it yourself (open the editor, press Playtest and score)'],[!!r.th,'Thumbnail created']];
+ const bad=rows.some(x=>!x[0]&&!x[2]),online=!!clSrv();const chg=r.pub=='online'&&r.ph&&r.ph!==clFull(r.L);
+ return nav('Publish level')+`<h3>${CLE(L?L.n:'Level')}</h3><div class="item">${rows.map(x=>`<div>${x[0]?'✅':x[2]?'⚠️':'❌'} ${CLE(x[1])}</div>`).join('')}${ck.wr.map(w=>'<div>⚠️ '+CLE(w)+'</div>').join('')}</div>
+ <p>${r.st=='p'?`Status: <b>${r.pub=='online'?'Published online':'Shared on this device only'}</b>${chg?' · you have unpublished changes':''}`:'Status: draft'}</p>
+ <div class="item warn">${online?'Publishing sends the level layout, name, description and creator name to '+CLE(clHost())+'.':'No level server is set, so publishing only adds this level to your own community shelf on this device. Other players cannot see it. To publish for everyone, add a level server in the Sandbox menu, or share the level with a code.'}</div>
+ <div class="rw"><button data-a="cledit:${id}">✎ Back to editor</button>${r.st=='p'?`<button class="pri" data-a="clpubgo:${id}" ${bad?'disabled':''}>${r.pub=='online'?'Update online level':online?'Publish online':'Update'}</button><button class="bad" data-a="clunpub:${id}">Unpublish</button>`:`<button class="pri" data-a="clpubgo:${id}" ${bad?'disabled':''}>${online?'Publish online':'Publish on this device'}</button>`}<button data-a="clcode:${id}">Share code</button></div>`};
+SCR.clstats=function(){const ids=Object.keys(CLZ.st).filter(k=>CLZ.st[k].a||CLZ.st[k].s),T=ids.reduce((t,k)=>{const s=CLZ.st[k];t.a+=s.a;t.c+=s.c;t.s+=s.s;return t},{a:0,c:0,s:0});
+ return nav('Level Statistics')+`<p>These numbers are only for custom levels. Campaign stats are separate.</p><div class="grid"><div class="item"><b>${T.s}</b><br>levels played</div><div class="item"><b>${T.a}</b><br>shots fired</div><div class="item"><b>${T.c}</b><br>successful shots</div><div class="item"><b>${T.a?Math.round(100*T.c/T.a):0}%</b><br>completion rate</div></div>
+ ${ids.length?`<table class="clt"><tr><th>Level</th><th>Attempts</th><th>Shots</th><th>Cleared</th><th>%</th><th>Best time</th><th>Personal best</th></tr>${ids.map(k=>{const s=CLZ.st[k],f=clFind(k);return`<tr><td>${CLE(f?f.n:'(removed)')}</td><td>${s.s}</td><td>${s.a}</td><td>${s.c}</td><td>${s.a?Math.round(100*s.c/s.a):0}%</td><td>${s.bt?s.bt+'s':'–'}</td><td>${s.pb?s.pb+' shot'+(s.pb>1?'s':''):'–'}</td></tr>`}).join('')}</table>`:'<p>Play or playtest a custom level to see stats.</p>'}`};
+SCR.clcreator=function(n){n=decodeURIComponent(n||'');const l=clLocalAll().filter(s=>s.by==n),rem=(CLCR[n]||[]).filter(s=>!l.some(q=>q.id==s.id)),a=l.concat(rem);
+ return nav(CLE(n))+`<p>${a.length} level${a.length==1?'':'s'} · ♥ ${a.reduce((t,s)=>t+s.lk,0)} likes · ▶ ${a.reduce((t,s)=>t+s.pl,0)} plays</p>${a.length?'<div class="clg">'+a.map(s=>clCard(s,`<button class="pri" data-a="clplay:${s.id}">▶ Play</button><button data-a="clinfo:${s.id}">Info</button>`)).join('')+'</div>':'<p>No levels found.</p>'}`};
+const CLCR={};
+SCR.clreport=function(id){return nav('Report level')+`<p>Why are you reporting this level?</p><div class="grid">${['Inappropriate name or text','Spam','Broken or impossible','Offensive thumbnail','Other'].map((r,i)=>`<button data-a="clrep:${id}:${i}">${r}</button>`).join('')}</div><p><small>Reported levels are hidden for you right away.</small></p>`};
+const clFull=L=>{const s=JSON.stringify(L);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+// ---------- actions ----------
+const clOwnCount=()=>Object.keys(CLZ.lv).length;
+function clNewRec(L,over){const id=clId();CLZ.lv[id]=Object.assign({id,L,at:Date.now(),ed:Date.now(),st:'d',pid:'',key:'',pat:0,th:clThumb(L),ver:'',pub:'',ph:''},over);return id}
+function clHubOpen(){clPing();ovShow('clhub')}
+Object.assign(ACT,{
+ clhub(){clHubOpen()},
+ clmine(t){ovShow('clmine',t||'all')},
+ clnew(){if(clOwnCount()>=60){toast('You can keep up to 60 levels. Delete one first.','#ff5d73');return}const L=LVF.sanitise({n:'My level '+(clOwnCount()+1),cup:{x:30,z:0}}),id=clNewRec(L);clSave();clEdOpen(id)},
+ cleditor(){const a=Object.values(CLZ.lv).sort((x,y)=>y.ed-x.ed);if(a.length)clEdOpen(a[0].id);else ACT.clnew()},
+ cledit(id){if(CLZ.lv[id])clEdOpen(id)},
+ cldupe(id){const r=CLZ.lv[id];if(!r)return;if(clOwnCount()>=60){toast('You can keep up to 60 levels','#ff5d73');return}const L=JSON.parse(JSON.stringify(r.L));L.n=(L.n+' copy').slice(0,28);clNewRec(L,{ver:r.ver});clSave();toast('Duplicated','#7dffb0');redraw()},
+ async cldel(id){const r=CLZ.lv[id];if(!r)return;if(CF!=='del'+id){CF='del'+id;redraw();setTimeout(()=>{if(CF=='del'+id){CF='';OV&&OV[0]=='clmine'&&redraw()}},4000);return}CF='';
+  if(r.pub=='online'&&r.pid){try{await clApi('/levels/'+encodeURIComponent(r.pid)+'?key='+encodeURIComponent(r.key)+'&uid='+encodeURIComponent(CLZ.uid),{method:'DELETE'})}catch(e){if(!/not found/i.test(e.message)){toast('Could not remove the online copy: '+e.message+'. Level kept.','#ff5d73');return}}}
+  delete CLZ.lv[id];delete CLZ.st[id];delete CLZ.likes[id];clSave();toast('Deleted','#ffd23f');redraw()},
+ clsec(s){CB.sec=s;CB.page=0;if(s!='search')CB.q='';if(!CLD.map(d=>d.toLowerCase().replace(' ','')).includes(s))CB.diff=-1;CB.loading=1;ovShow('clbrowse');clLoad()},
+ clsearch(){const e=$('clq');CB.q=LVF.str(e?e.value:'',28);CB.page=0;CB.sec='search';CB.loading=1;redraw();clLoad()},
+ clsort(s){CB.sort=s;CB.page=0;CB.loading=1;redraw();clLoad()},
+ cldiff(d){CB.diff=+d;CB.page=0;CB.loading=1;redraw();clLoad()},
+ clpage(d){CB.page=Math.max(0,CB.page+(+d));CB.loading=1;redraw();clLoad()},
+ async clinfo(id){ovShow('clinfo',id);if(clSrv()&&/^S/.test(id)&&!CLI[id])await clFetchInfo(id)},
+ async clplay(id){const f=clFind(id);let L=f&&f.L,pid='';
+  if(!L){if(!clSrv()){toast('Level not available','#ff5d73');return}try{toast('Loading level…','#8fe3ff');const j=await clApi('/levels/'+encodeURIComponent(id));L=LVF.sanitise(j.level);CLI[id]=Object.assign(clSum(j),{L,th:THR.test(j.th)?j.th:''});pid=id}catch(e){toast('Could not load: '+e.message,'#ff5d73');return}}
+  if(!CLZ.lv[id]&&/^S[A-Za-z0-9_-]{3,}$/.test(id))pid=id;else if(CLZ.imp[id]&&CLZ.imp[id].pid)pid=CLZ.imp[id].pid;
+  const back=OV?[OV[0],OV[1],OV[2]]:['clhub'];clPlayLevel(L,{k:'play',id,pid,back})},
+ cllike(id){const on=!CLZ.likes[id];if(on)CLZ.likes[id]=1;else delete CLZ.likes[id];clSave();const f=CB.list.find(s=>s.id==id)||CLI[id];if(f)f.lk=Math.max(0,f.lk+(on?1:-1));
+  const r=CLZ.imp[id],pid=(CLZ.lv[id]||{}).pid||(r&&r.pid)||(!CLZ.lv[id]&&!r&&clSrv()?id:'');if(pid&&clSrv())clApi('/levels/'+encodeURIComponent(pid)+'/like',{method:'POST',body:JSON.stringify({uid:CLZ.uid,on:on?1:0})}).catch(e=>toast('Like not sent: '+e.message,'#ffd23f'));
+  if(OV&&/^cl/.test(OV[0]))redraw()},
+ clsave(id){const f=clFind(id);if(!f||!f.L||f.own){return}if(CLZ.imp[id]){toast('Already saved','#8fe3ff');return}if(Object.keys(CLZ.imp).length>=100){toast('Saved levels are full (100)','#ff5d73');return}CLZ.imp[id]={id,L:f.L,by:f.by,th:f.th||clThumb(f.L),at:f.at||Date.now(),pid:/^S/.test(id)?id:''};clSave();toast('Saved to this device','#7dffb0');redraw()},
+ clreport(id){ovShow('clreport',id)},
+ clrep(id,i){const why=['Inappropriate name or text','Spam','Broken or impossible','Offensive thumbnail','Other'][+i]||'Other';CLZ.rep[id]=Date.now();clSave();if(clSrv()&&/^S/.test(id))clApi('/levels/'+encodeURIComponent(id)+'/report',{method:'POST',body:JSON.stringify({uid:CLZ.uid,why})}).catch(()=>{});toast('Reported. This level is now hidden for you.','#ffd23f');CB.loading=1;ovShow('clbrowse');clLoad()},
+ async clcode(id){ovShow('clcode',id);const f=clFind(id);if(f&&f.L){CLCODE[id]=await LVF.encode(f.L);if(OV&&OV[0]=='clcode')redraw()}},
+ clcopy(id){const c=CLCODE[id];if(c)clCopy(c)},
+ clcopyl(id){const c=CLCODE[id];if(c)clCopy(location.href.split('#')[0]+'#lv='+c)},
+ async climport(x,y,raw){const t=raw||($('clcode')||{}).value||'';let c=String(t).trim();const m=/lv=([^&\s]+)/.exec(c);if(m)c=decodeURIComponent(m[1]);
+  const L=await LVF.decode(c);if(!L){toast('That code is not a valid level','#ff5d73');return}
+  const id='I'+clFull(L);if(!CLZ.imp[id]){if(Object.keys(CLZ.imp).length>=100){toast('Saved levels are full (100)','#ff5d73');return}CLZ.imp[id]={id,L,by:'Imported',th:clThumb(L),at:Date.now(),pid:''};clSave()}toast('Level imported','#7dffb0');ovShow('clinfo',id)},
+ clname(){const v=LVF.str(($('clnm')||{}).value,16).replace(/[^\w \-.]/g,'').trim();if(!v){toast('Pick a name','#ffd23f');return}CLZ.name=v;clSave();toast('Creator name saved','#7dffb0')},
+ clsrvset(){const v=String(($('clsrv')||{}).value||'').trim().replace(/\/+$/,'');if(v&&!/^https?:\/\/[^\s<>"']{3,200}$/.test(v)){toast('Enter a full address like https://example.com','#ff5d73');return}UIS.clServer=v;uiSave();CLNET.ok=null;toast(v?'Server saved. Checking…':'Server cleared','#8fe3ff');clPing();redraw()},
+ clpubs(id){ovShow('clpub',id)},
+ async clpubgo(id){const r=CLZ.lv[id];if(!r)return;const L=LVF.sanitise(r.L),ck=LVF.check(L);
+  if(!L||ck.er.length){toast(ck.er[0]||'Level is not valid','#ff5d73');return}if(!L.n||L.n=='Untitled level'){toast('Give your level a name first','#ff5d73');return}if(!(r.ver&&r.ver===clHash(L))){toast('Clear the level yourself first (Playtest)','#ff5d73');return}
+  r.th=clThumb(L);
+  if(clSrv()){try{toast('Publishing…','#8fe3ff');const body={uid:CLZ.uid,creator:CLZ.name,level:L,th:r.th};let j;
+    if(r.pid&&r.pub=='online')j=await clApi('/levels/'+encodeURIComponent(r.pid),{method:'PUT',body:JSON.stringify(Object.assign(body,{key:r.key}))});
+    else{j=await clApi('/levels',{method:'POST',body:JSON.stringify(body)});r.pid=String(j.id||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);r.key=String(j.key||'').slice(0,64);if(!r.pid)throw new Error('Server sent no ID')}
+    r.st='p';r.pub='online';r.pat=r.pat||Date.now();r.ph=clFull(r.L);clSave();toast('Published online! ID '+r.pid,'#7dffb0');ovShow('clpub',id)}catch(e){toast('Publish failed: '+e.message,'#ff5d73')}}
+  else{r.st='p';r.pub='local';r.pat=Date.now();r.ph=clFull(r.L);clSave();toast('Saved to this device\'s shelf. Not online: no level server is set.','#ffd23f');ovShow('clpub',id)}},
+ async clunpub(id){const r=CLZ.lv[id];if(!r)return;if(r.pub=='online'&&r.pid){try{await clApi('/levels/'+encodeURIComponent(r.pid)+'?key='+encodeURIComponent(r.key)+'&uid='+encodeURIComponent(CLZ.uid),{method:'DELETE'})}catch(e){if(!/not found/i.test(e.message)){toast('Could not unpublish: '+e.message,'#ff5d73');return}}}
+  r.st='d';r.pub='';r.pid='';r.key='';r.ph='';clSave();toast('Unpublished. Your draft is kept.','#ffd23f');ovShow('clpub',id)},
+ async clcreator(n){const name=decodeURIComponent(n);ovShow('clcreator',n);if(clSrv()){try{const j=await clApi('/levels?by='+encodeURIComponent(name)+'&uid='+CLZ.uid);CLCR[name]=(j.levels||[]).slice(0,40).map(clSum).filter(s=>s.id&&!CLZ.rep[s.id]);if(OV&&OV[0]=='clcreator')redraw()}catch(e){}}}
+});
+async function clFetchInfo(id){if(!clSrv())return;try{const j=await clApi('/levels/'+encodeURIComponent(id));const L=LVF.sanitise(j.level);if(L){CLI[id]=Object.assign(clSum(j),{L,th:THR.test(j.th)?j.th:''});if(OV&&OV[0]=='clinfo')redraw()}}catch(e){}}
+function clCopy(t){const done=()=>toast('Copied!','#7dffb0');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fb());else fb();function fb(){const e=$('clout');if(e){e.value=t;e.select();try{document.execCommand('copy');done()}catch(x){toast('Select the text and copy it','#ffd23f')}}}}
+ov.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='clq'){e.preventDefault();ACT.clsearch()}});
+ov.addEventListener('keydown',e=>{if(/^cl/.test(e.target.id||''))e.stopPropagation()},true);
+{const o=startMode;startMode=function(m,opt){if(m=='sandbox'&&!CP.go&&!(LT&&LT.on)){clHubOpen();return}return o.apply(this,arguments)}}
+// share links: #lv=<code>
+(function(){const m=/[#&]lv=([^&]+)/.exec(location.hash);if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>ACT.climport(0,0,decodeURIComponent(m[1])),2800)}})();
+// icons
+IC.sb_mover=()=>iR(8,22,48,20,3,'#e0457b')+iL('M14 50H50M14 50l6-4M14 50l6 4M50 50l-6-4M50 50l-6 4',IK,2.5);
+IC.sb_bounce=()=>iR(8,40,48,10,3,'#35e08a')+iL('M20 36Q32 10 44 36',IK,3)+iL('M14 56H50',ish(0x35e08a,-.4),2);
+IC.cl_create=()=>iR(8,8,48,48,6,'#fff3c4')+iL('M32 18V46M18 32H46','#ff5d73',6);
+IC.cl_mine=()=>iR(8,16,48,38,4,'#e5bd72')+iP('M8 22V14Q8 10 12 10H24L28 16H52Q56 16 56 20V22Z','#c58a4a',2.5)+iL('M16 34H48M16 42H40',IK,2.5);
+IC.cl_pub=()=>iC(32,32,24,'#4aa8ff')+iL('M8 32H56M32 8Q16 32 32 56M32 8Q48 32 32 56',IK,2.2);
+IC.cl_feat=()=>iP('M32 6L40 24L58 26L44 38L48 56L32 46L16 56L20 38L6 26L24 24Z','#ffd23f',3);
+IC.cl_search=()=>iC(27,27,16,'#cfefff')+iL('M39 39L54 54',IK,6);
+IC.cl_edit=()=>iP('M10 54L14 38L42 10L54 22L26 50Z','#ffb347',3)+iL('M38 14L50 26',IK,3);
+IC.cl_stats=()=>iR(10,36,10,20,2,'#4fd88a')+iR(27,22,10,34,2,'#4aa8ff')+iR(44,10,10,46,2,'#b58cff');
+// starter levels that ship with the game (so Featured is never empty)
+[['B1',{n:'First Steps',d:'A gentle warm-up: clear the crates and sink the cup.',df:0,cat:'Classic',tg:['beginner','short'],cup:{x:22,z:0},o:[{t:'crate',x:11,z:0,y:0,s:.5},{t:'crate',x:11,z:1.5,y:0,s:.5},{t:'plat',x:16,z:0,y:1,l:3,w:4}]}],
+ ['B2',{n:'Bounce House',d:'Use the green pad to get over the wall.',df:1,cat:'Obstacle Course',tg:['bounce','walls'],cup:{x:34,z:0},o:[{t:'wall',x:18,z:0,h:3.5,w:8},{t:'bounce',x:12,z:0,y:.6,l:3,w:4,bn:1.8},{t:'crate',x:28,z:2,y:0,s:.5}]}],
+ ['B3',{n:'Moving Target',d:'Time your shot past the sliding block.',df:2,cat:'Precision',tg:['moving','precision'],cup:{x:28,z:0},o:[{t:'mover',x:15,z:0,y:2,l:1.2,w:4,amp:4,spd:1},{t:'hoop',x:22,z:0,y:3,r:1.6},{t:'barrel',x:31,z:3}]}]
+].forEach(([id,o])=>{const L=LVF.sanitise(o);if(L)CLSTARTERS.push({id,n:L.n,by:'Ball-istic',d:L.d,df:L.df,cat:L.cat,tg:L.tg,pl:0,lk:0,cm:0,sh:0,at:1790000000000,th:clThumb(L),ft:1,src:'starter',L})});
+
 </script></body></html>
